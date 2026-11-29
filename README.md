@@ -2,6 +2,8 @@
 
 **AiRecept** je ponovljiv AI recept u C# (.NET 8): od kratkog brifa i stvarnog weba brenda dolazi do **tri gotove Instagram objave** (slike, karusel, reel MP4 + tekstovi) i potpunog traga svih odluka. Demonstracija je napravljena za **GymBeam Hrvatska ([@gymbeamhr](https://www.instagram.com/gymbeamhr/))**, ali recept radi za bilo koji brend s webom.
 
+**Repozitorij:** https://github.com/Jure135/airecept-gymbeam (privatni – pristup na zahtjev; isti sadržaj je i u `AiRecept.zip`).
+
 | Gdje je što | |
 |---|---|
 | **Tri gotove objave** | [`runs/gymbeam-hr/06_delivery/`](runs/gymbeam-hr/06_delivery/) → `Objava_1_karusel`, `Objava_2_slika`, `Objava_3_reel-video` |
