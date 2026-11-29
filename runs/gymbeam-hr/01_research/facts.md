@@ -1,0 +1,85 @@
+# Izvori i činjenice (prikupljeno 2026-11-29 20:31)
+
+Sve ispod je pročitano iz izvora kodom (verified) ili ručno zabilježeno s Instagrama (observed) – ništa nije generirao AI.
+
+## Izvori
+
+| ID | Vrsta | Status | URL | Napomena |
+|---|---|---|---|---|
+| S1 | website | Ok | https://gymbeam.hr/ |  |
+| S2 | logo | Ok | https://gymbeam.hr/static/version170123/frontend/GymBeam/default/hr_HR/images/logo.svg |  |
+| S3 | stylesheet | Ok | https://gymbeam.hr/api/v1/fe-assets/_astro/_slug_.Cur_Or4a.css | 238 KB CSS |
+| S4 | stylesheet | Ok | https://gymbeam.hr/api/v1/fe-assets/_astro/_slug_.xTh2hX-w.css | 52 KB CSS |
+| S5 | font | Ok | https://fonts.google.com/specimen/Inter | Preuzete težine: 400, 500, 600, 700, 800, 900 (SIL OFL licenca) |
+| S6 | logo | Ok | https://gymbeam.hr/media/favicon/default/apple-touch-icon.png | Favicon / app ikona (izvor znaka za vodeni žig) |
+| S7 | product_page | Ok | https://gymbeam.hr/protein-just-whey-gymbeam.html |  |
+| S8 | product_page | Ok | https://gymbeam.hr/proteinski-chips-gymbeam.html |  |
+| S9 | product_page | Ok | https://gymbeam.hr/advent-kalendar-gymbeam.html |  |
+| S10 | instagram | Unavailable | https://www.instagram.com/gymbeamhr/ | Stranica dohvaćena, ali bez meta podataka – Instagram blokira automatsko čitanje bez prijave. |
+| S11 | manual_observation | Ok | https://www.instagram.com/gymbeamhr/ | čovjek (ručno, javni profil u pregledniku bez prijave); metoda: Otvoren https://www.instagram.com/gymbeamhr/ bez prijave; zabilježeni podaci profila, poveznice i datumi 12 javno vidljivih objava (alt tekst Instagrama), opisi i broj reakcija za objave čije su stranice bile dostupne; snimljene 3 snimke mreže objava. Instagram bez prijave prikazuje samo 12 objava, pa je uzorak 23.–29. 11. 2026. |
+
+## Činjenice
+
+| ID | Vrsta | Izvor | Provjera | Tekst |
+|---|---|---|---|---|
+| F1 | organization | S1 | verified | Opis weba (meta description): "Mi smo web trgovina s dodacima prehrani za sportaše, širokim asortimanom, brzom dostavom i fer cijenama." |
+| F2 | organization | S1 | verified | Naslov weba: "GymBeam - trgovina s prehrambenim dodacima za sportaše" |
+| F3 | organization | S1 | verified | Organizacija: GymBeam (GymBeam s.r.o.). Službeni profili: https://www.facebook.com/GymBeamHr, https://www.instagram.com/gymbeamhr, https://www.youtube.com/channel/UCyCCM8kLytNavZfohdI7kWw, https://www.tiktok.com/@gymbeam.hr |
+| F4 | brand_style | S2 | verified | Službeni logo (SVG) koristi boje: black, white |
+| F5 | brand_style | S1 | verified | Tipografija weba: CSS: font-family 'Inter' (težina dokaza 26); drugih web fontova nema |
+| F6 | brand_style | S1 | verified | Boje weba (CSS/meta): #FF4100: najčešća zasićena boja u CSS-u (28×), varijabla --color-secondary; #FF8C32: <meta name="theme-color">; #282828: najčešća tamna boja (6×); #E9E9E9: najčešća svijetla boja (24×) |
+| F7 | product | S7 | verified | P1 naziv: Just Whey Grass-Fed Protein – GymBeam; marka: GymBeam Retail; kategorija: Proteini > Whey protein sirutke > Proteinski koncentrati > Just Whey Grass-Fed Protein – GymBeam |
+| F8 | product | S7 | verified | P1: Just Whey je protein sirutke iz mlijeka krava hranjenih travom, proizveden u Njemačkoj. |
+| F9 | product | S7 | verified | P1: Najmanje 22 g bjelančevina i 6,5 g BCAA po dozi, enzimi DigeZyme® i mikronutrijenti. |
+| F10 | product | S7 | verified | P1: Laboratorijski ispitan. |
+| F11 | price | S7 | verified | P1 cijena na webu 29. 11. 2026.: 1,95 EUR – varijante: 30 g - čokoladni milkshake; 30 g - vanilija - sladoled; 30 g - bijela čokolada - kokos; 30 g - bez okusa; 30 g - slani karamel; 30 g - borovnica jogurt; 30 g - banana; 30 g - cookies & cream; 30 g - gourmet vanilla (InStock) |
+| F12 | price | S7 | verified | P1 cijena na webu 29. 11. 2026.: 26,95 EUR – varijante: 500 g - bijela čokolada - kokos; 500 g - cookies & cream; 500 g - vanilija - sladoled; 500 g - banana; 500 g - čokoladni milkshake; 500 g - bez okusa; 500 g - slani karamel (InStock) |
+| F13 | price | S7 | verified | P1 cijena na webu 29. 11. 2026.: 39,95 EUR – varijante: 1000 g - bez okusa; 1000 g - vanilija - sladoled; 1000 g - čokoladni milkshake; 1000 g - bijela čokolada - kokos; 1000 g - slani karamel; 1000 g - borovnica jogurt; 1000 g - banana; 1000 g - cookies & cream; 1000 g - gourmet vanilla (InStock) |
+| F14 | price | S7 | verified | P1 cijena na webu 29. 11. 2026.: 73,95 EUR – varijante: 2000 g - bez okusa; 2000 g - čokoladni milkshake; 2000 g - vanilija - sladoled; 2000 g - bijela čokolada - kokos; 2000 g - slani karamel; 2000 g - borovnica jogurt; 2000 g - banana; 2000 g - cookies & cream; 2000 g - gourmet vanilla (InStock) |
+| F15 | faq | S7 | verified | P1 FAQ – Koliko proteina sadrži jedna mjerica proizvoda Just Whey? → Svaka mjerica od 30 g proizvoda Just Whey Grass-Fed Protein – GymBeam pruža 22,5 g proteina. Ova veličina serviranja osmišljena je za učinkovitu nadopunu Vašeg dnevnog unosa proteina. Formula je višekomponentna mješavina koja kombinira koncentrat, izolat i hidrolizat proteina sirutke. Maksimalna preporučena dnevna doza je 90 g, što odgovara trima mjericama. |
+| F16 | faq | S7 | verified | P1 FAQ – Koje su prednosti whey proteina od krava s pašne ispaše? → Just Whey Grass-Fed Protein – GymBeam formuliran je s proteinom sirutke dobivenim od krava s pašne ispaše. Proizvod kombinira tri vrste proteina sirutke – koncentrat, izolat i hidrolizat – i obrađuje se pomoću membranske ultrafiltracije. Svako serviranje pruža 22,5 g proteina i obogaćeno je mješavinom DigeZyme® od šest probavnih enzima. Formula također uključuje cink, magnezij te vitamine B6 i E kako bi se nadopunio njezin nutritivni profil. |
+| F17 | faq | S7 | verified | P1 FAQ – Koliko vode ili mlijeka trebam koristiti za miješanje jedne mjerice proizvoda Just Whey? → Za pripremu proizvoda Just Whey Grass-Fed Protein – GymBeam, pomiješajte jednu mjericu od 30 g s 200 – 300 ml vode. Možete ga pomiješati i s mlijekom za kremastiju teksturu. Dobro protresite kako biste osigurali glatku konzistenciju. Ova količina tekućine preporučuje se za postizanje željenog okusa i teksture proteinskog shakea. |
+| F18 | faq | S7 | verified | P1 FAQ – Dolazi li Just Whey protein s mjericom? → Just Whey Grass-Fed Protein – GymBeam uključuje mjericu kako bi se osiguralo točno mjerenje preporučenog serviranja od 30 g. Korištenje priložene mjerice pomaže Vam da dosljedno pripremate svoj shake s 22,5 g proteina po serviranju, kako je navedeno u nutritivnim informacijama. Uvijek provjerite unutar pakiranja jer se mjerica može slegnuti tijekom transporta. |
+| F19 | faq | S7 | verified | P1 FAQ – Koji su glavni sastojci u proizvodu Just Whey Grass-Fed Protein? → Glavne komponente proizvoda Just Whey Grass-Fed Protein – GymBeam su mješavina koncentrata, izolata i hidrolizata proteina sirutke, svi dobiveni iz mlijeka krava s pašne ispaše. Formula je poboljšana kompleksom probavnih enzima DigeZyme®, bromelainom, esencijalnim mineralima poput cinka i magnezija te vitaminima E i B6. Također se koriste sladila poput sukraloze i steviol glikozida. |
+| F20 | faq | S7 | verified | P1 FAQ – Može li Just Whey pomoći pri mršavljenju? → Jedno serviranje proizvoda Just Whey Grass-Fed Protein – GymBeam sadrži 22,5 g proteina i 2,2 g šećera. Protein je važan makronutrijent za uravnoteženu prehranu. Ovaj proizvod je primarno formuliran za dobivanje mišićne mase i oporavak te nije zamjena za raznoliku prehranu. Svaki plan za kontrolu tjelesne težine trebao bi biti sveobuhvatan, uključujući i prehranu i vježbanje. |
+| F21 | faq | S7 | verified | P1 FAQ – Zašto protein sirutke može uzrokovati osjećaj težine ili nadutosti? → Just Whey Grass-Fed Protein – GymBeam sadrži mješavinu proteina sirutke i nije proizvod bez laktoze, što može biti čimbenik probavne osjetljivosti kod nekih pojedinaca. Za podršku probavi, formula je poboljšana s DigeZyme®, patentiranim kompleksom probavnih enzima koji uključuje laktazu. Iako je ovaj dodatak namijenjen poboljšanju tolerancije, individualne reakcije mogu varirati. Za bilo kakvu trajnu nelagodu, posavjetujte se sa svojim liječnikom ili nutricionistom. |
+| F22 | rating | S7 | verified | P1 prosječna ocjena: 4.7/5 (8565 ocjena) |
+| F23 | product | S8 | verified | P2 naziv: Proteinski čips - GymBeam; marka: GymBeam Retail; kategorija: Hrana > Snackovi > Proteinski čips i krekeri > Proteinski čips - GymBeam |
+| F24 | product | S8 | verified | P2: Proteinski čips hrskava je grickalica od slanutka i riže s proteinima graška, bez soje, glutena i prženja. |
+| F25 | product | S8 | verified | P2: Izvor je vlakana i sadrži čak 21 g proteina na 100 g čipsa. |
+| F26 | price | S8 | verified | P2 cijena na webu 29. 11. 2026.: 1,30 EUR – varijante: 40 g - morska sol; 40 g - paprika; 40 g - čili i limeta; 40 g - kiselo vrhnje i luk (InStock) |
+| F27 | price | S8 | verified | P2 cijena na webu 29. 11. 2026.: 8,30 EUR – varijante: 7 x 40 g - morska sol; 7 x 40 g - paprika; 7 x 40 g - čili i limeta (InStock) |
+| F28 | rating | S8 | verified | P2 prosječna ocjena: 4.7/5 (1430 ocjena) |
+| F29 | product | S9 | verified | P3 naziv: Adventski kalendar - GymBeam; marka: GymBeam; kategorija: Top ponude > Pokloni > Poklon paketi > Adventski kalendar - GymBeam |
+| F30 | product | S9 | verified | P3: Adventski kalendar GymBeam s 24 proizvoda marke GymBeam. |
+| F31 | product | S9 | verified | P3: Proteinske pločice i grickalice, uzorci, vitamini, shotovi i shaker. |
+| F32 | product | S9 | verified | P3: Idealan dar, ograničen broj komada. |
+| F33 | price | S9 | verified | P3 cijena na webu 29. 11. 2026.: 81,95 EUR – varijante: GymBeam paket (InStock) |
+| F34 | rating | S9 | verified | P3 prosječna ocjena: 4.7/5 (19 ocjena) |
+| IG0 | instagram_observation | S11 | observed | Instagram profil @gymbeamhr (GymBeam - Fitness, lifestyle i prehrana) na 2026-11-29: 42,2 tis. pratitelja, 33 praćenja. Bio: "🚀Najveći europski one-stop shop za svaki sport 📦Više od 10.000 proizvoda na zalihi 🥇Prehrana • Oprema • Odjeća 👉Pratite… (skraćeno)". Link: linkin.bio/gymbeamhr. Istaknute priče: Zajednica, Novosti, Članci, Recepti, Outfiti, GymBeam App, YouTube. Profilna slika: bijeli stilizirani znak G na narančasto-crvenom krugu |
+| IG1 | instagram_observation | S11 | observed | 2026-11-29 · reel · https://www.instagram.com/gymbeamhr/reel/DgUWeCrBWCo/. Vizual: Zgrada/skladište GymBeam noću s osvijetljenim logom na fasadi (alt: lighting, buildings and text). Bilješka: Behind-the-scenes / brend sadržaj. |
+| IG2 | instagram_observation | S11 | observed | 2026-11-28 · reel · suradnja: @vukojaa · https://www.instagram.com/gymbeamhr/reel/DgSvedghpra/. Vizual: Mlada žena u crnoj flis jakni sjedi kraj božićnog drvca s kutijom 'GymBeam FOR EVERY SPORT' i psom; kućno okruženje. Opis: "Ne znate što pokloniti? 🎁 Prepustite izbor svojim najmilijima! S GymBeam poklon karticom svatko može odabrati baš ono što voli: 💪 suplemente i proteine za fitness entuzijaste 🏃 sportsku opremu za rekreativce i sportaše 🥜 zdrave snackove i namirnice za one koji se žele zdravije hraniti 🧴 prirodnu kozmetiku i gelove za tuširanje 🏔️ opremu za planinarenje 🔴 maske za terapiju crvenim svjetlom …i još puno toga! Poklon kartice dostupne su u različitim vrijednostima. ✨ 🔗 Saznajte više na linku u opisu profila! #gymbeamhr #gbfit #gbwomen #gift #poklonbon #christmas #gbig" Lajkova: 105. Komentara: 2. Bilješka: Jedan komentar traži GymBeam outfit. Struktura: pitanje kao hook → lista s emojijima → CTA na link u opisu profila. |
+| IG3 | instagram_observation | S11 | observed | 2026-11-28 · photo · suradnja: @zanamari (zajednička objava) · https://www.instagram.com/zanamari/p/DgSCuv9DD_N/. Vizual: Žena u GymBeam crop topu u kuhinji drži crveni GymBeam shaker, proizvodi na pultu. Bilješka: Influencer suradnja u kućnom okruženju. |
+| IG4 | instagram_observation | S11 | observed | 2026-11-27 · reel · suradnja: @zanamari · https://www.instagram.com/gymbeamhr/reel/DgQK3B4AZ1p/. Vizual: Reel s kreatoricom i kutijom/paketom (alt: box, carton and text). Opis: "Još niste iskoristili naš Black Friday? Pa što čekate?! 👀 Više od 150 pomno odabranih proizvoda čeka vas s popustima do -80%! 🖤 #gymbeamhr #blackfriday #gbfit #gbwomen" Lajkova: 253. Komentara: 11. Bilješka: Većina komentara su emojiji za kreatoricu; jedan korisnik kritizira da proteini nisu sniženi ('Ljudima ne trebaju poklon shakeri ... već SNIŽEN PROTEIN') – publika je osjetljiva na cijenu proteina. |
+| IG5 | instagram_observation | S11 | observed | 2026-11-26 · reel · https://www.instagram.com/gymbeamhr/reel/DgNl-nPB0ZC/. Vizual: Kreatorica u kuhinji (police sa začinima) otvara adventski kalendar u crveno-bijelom uzorku s natpisom MERRY (alt: condiment, olive oil, spice, juice, carton, spice rack). Bilješka: Unboxing adventskog kalendara. |
+| IG6 | instagram_observation | S11 | observed | 2026-11-26 · reel · suradnja: @dinohrenar_fitness (Dino Hrenar / Online Coach) · https://www.instagram.com/dinohrenar_fitness/reel/DgNIw8Nx7DD/. Vizual: Muški fitness trener; prekrivni tekst 'POV: ISKORISTIO BLACK FRIDAY' bijelim podebljanim slovima na tamnom zaobljenom okviru s crvenim uskličnikom (alt: shaker and text). Bilješka: POV/meme format s trenerom. |
+| IG7 | instagram_observation | S11 | observed | 2026-11-26 · photo · https://www.instagram.com/gymbeamhr/p/DgMoJEXlyzs/. Vizual: Promo grafika za Black Friday (alt: image of text). Opis: "Ne propustite Black Friday u GymBeamu! 😉💪 #gymbeamhr #blackfriday #gbfit #gbig" Lajkova: 22. Komentara: 0. Bilješka: Grafika samog brenda bez kreatora – niži angažman. |
+| IG8 | instagram_observation | S11 | observed | 2026-11-25 · reel · https://www.instagram.com/gymbeamhr/reel/DgLBSBVv_sl/. Vizual: Kreatorica u svijetloj GymBeam trenirci predstavlja odjeću (alt: sleepwear, tracksuit bottoms, tracksuit, drawstring). Bilješka: Odjeća/outfiti. |
+| IG9 | instagram_observation | S11 | observed | 2026-11-24 · reel · https://www.instagram.com/gymbeamhr/reel/DgIca_GmRTG/. Vizual: Blagdanski reel (alt: christmas tree, card, poster, box); u mreži se vidi kreatorica s adventskim kalendarom 'GymBeam ADVENT CALENDAR – MERRY FITMAS' (zelena kutija). Bilješka: Pakiranje adventskog kalendara 2026: zelena kutija 'MERRY FITMAS'. |
+| IG10 | instagram_observation | S11 | observed | 2026-11-23 · photo · https://www.instagram.com/gymbeamhr/p/DgFHg-toTLK/. Vizual: Kreatorica jede proteinsku pločicu; prekrivni tekst dolje lijevo 'GymBeam x BOX NOW – Uživajte u besplatnoj dostavi s BOX NOW' bijelim podebljanim slovima (alt: chocolate bar, box and text). Opis: "BESPLATNA DOSTAVA UZ BOX NOW! 🚚📦 Vaše narudžbe vam stižu uz dostavu od 0 € putem BOX NOW paketomata! 🤫 Bez minimalnog iznosa narudžbe, naš mali dar vama. ✨ Blagdani su pred vratima stogs ne čekajte, opremite se na vrijeme! 🎄 #gymbeamhr #boxnow #gbfit #gbwomen" Lajkova: 25. Komentara: 0. Bilješka: Hook velikim slovima u prvom redu; persiranje. |
+| IG11 | instagram_observation | S11 | observed | 2026-11-23 · carousel · suradnja: @zanamari (zajednička objava) · https://www.instagram.com/zanamari/p/DgFAtt2DDc2/. Vizual: Kreatorica u teretani u GymBeam crop topu s ružičastom bocom (alt: image of text). |
+| IG12 | instagram_observation | S11 | observed | 2026-11-23 · reel · https://www.instagram.com/gymbeamhr/reel/DgE5xBrHI5Z/. Vizual: Prekrivni tekst 'Spakirajte sa mnom moje dnevne vitamine.' – bijele GymBeam bočice vitamina i narančasta kutijica za tablete na drvenom stolu (alt: medicine and text). Bilješka: Format 'spakirajte sa mnom' / rutina. |
+| IGN13 | instagram_observation | S11 | observed | Opće opažanje (Instagram): U 7 dana (23.–29. 11. 2026.) objavljeno je 12 objava (≈1,7 dnevno): 9 reelsa i 3 foto/karusel objave. |
+| IGN14 | instagram_observation | S11 | observed | Opće opažanje (Instagram): 5 od 12 objava su suradnje s kreatorima (@zanamari, @vukojaa, @dinohrenar_fitness); dominiraju žene kreatorice u kućnoj kuhinji ili teretani. |
+| IGN15 | instagram_observation | S11 | observed | Opće opažanje (Instagram): Reelsi s kreatorima imaju 105–253 lajka, a grafike samog brenda 22–25 lajkova (IG7, IG10). |
+| IGN16 | instagram_observation | S11 | observed | Opće opažanje (Instagram): Opisi persiraju (Ne propustite, Saznajte više, Vaše narudžbe), koriste emojije, velika slova za promo hook, liste s emojijima i CTA na link u opisu profila; 4–7 hashtagova (#gymbeamhr, #gbfit, #gbwomen, #gbig + tematski). |
+| IGN17 | instagram_observation | S11 | observed | Opće opažanje (Instagram): Vizual: stvarni ljudi s proizvodom u ruci, unboxing, prekrivni tekst bijelim podebljanim sans-serif slovima, narančasto-bijele promo grafike, blagdanski elementi (drvce, adventski kalendar MERRY FITMAS). |
+
+## Brand kit
+
+- Primarna: `#FF4100` · sekundarna: `#FF8C32` · tamna: `#282828` · svijetla: `#E9E9E9`
+- Font: Inter (CSS: font-family 'Inter' (težina dokaza 26); drugih web fontova nema)
+- #FF4100: najčešća zasićena boja u CSS-u (28×), varijabla --color-secondary
+- #FF8C32: <meta name="theme-color">
+- #282828: najčešća tamna boja (6×)
+- #E9E9E9: najčešća svijetla boja (24×)

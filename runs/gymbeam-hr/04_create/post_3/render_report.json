@@ -1,0 +1,312 @@
+[
+  {
+    "slide": 1,
+    "template": "Cover",
+    "width": 1080,
+    "height": 1920,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Prvi prozorčić: 1. prosinca",
+        "font_size": 133.82812,
+        "contrast": 7.2,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          84,
+          500,
+          934.219,
+          910.523
+        ]
+      },
+      {
+        "field": "subheadline",
+        "text": "24 dana, 24 iznenađenja",
+        "font_size": 47.75,
+        "contrast": 7.15,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          84,
+          944.523,
+          658.72534,
+          989.768
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A18"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 2,
+    "template": "Stat",
+    "width": 1080,
+    "height": 1920,
+    "texts": [
+      {
+        "field": "stat_value",
+        "text": "24",
+        "font_size": 299.6289,
+        "contrast": 6.98,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          84,
+          444,
+          477.6024,
+          727.9101
+        ]
+      },
+      {
+        "field": "stat_label",
+        "text": "proizvoda marke GymBeam",
+        "font_size": 63.53125,
+        "contrast": 7.2,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          84,
+          745.9101,
+          607.155,
+          877.2634
+        ]
+      },
+      {
+        "field": "body",
+        "text": "Jedno iznenađenje za svaki dan do Badnjaka.",
+        "font_size": 43.71875,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          136,
+          969.2634,
+          868.9081,
+          1066.6487
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A20"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 3,
+    "template": "Fact",
+    "width": 1080,
+    "height": 1920,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Što se krije iza vratašca?",
+        "font_size": 83.671875,
+        "contrast": 6.89,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          84,
+          370,
+          671.638,
+          542.9949
+        ]
+      },
+      {
+        "field": "bullet1",
+        "text": "Proteinske pločice i grickalice",
+        "font_size": 41.71875,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          210,
+          634.9949,
+          604.5355,
+          727.925
+        ]
+      },
+      {
+        "field": "bullet2",
+        "text": "Uzorci i vitamini",
+        "font_size": 41.71875,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          210,
+          757.925,
+          532.4444,
+          797.45514
+        ]
+      },
+      {
+        "field": "bullet3",
+        "text": "Shotovi i shaker",
+        "font_size": 41.71875,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          210,
+          835.925,
+          532.9536,
+          875.45514
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A21"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 4,
+    "template": "Stat",
+    "width": 1080,
+    "height": 1920,
+    "texts": [
+      {
+        "field": "stat_value",
+        "text": "81,95 €",
+        "font_size": 242.10938,
+        "contrast": 6.79,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          84,
+          444,
+          934.91986,
+          673.4081
+        ]
+      },
+      {
+        "field": "stat_label",
+        "text": "za 24 proizvoda u jednom pakiranju",
+        "font_size": 63.53125,
+        "contrast": 7.31,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          84,
+          691.4081,
+          880.4237,
+          822.7614
+        ]
+      },
+      {
+        "field": "body",
+        "text": "Idealan dar – ograničen broj komada.",
+        "font_size": 42.03125,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          136,
+          914.7614,
+          877.437,
+          954.58765
+        ]
+      },
+      {
+        "field": "footnote",
+        "text": "Cijena na gymbeam.hr 29. 11. 2026.",
+        "font_size": 23.625,
+        "contrast": 6.07,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          84,
+          1510.8073,
+          490.966,
+          1533.1929
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A22"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 5,
+    "template": "Cta",
+    "width": 1080,
+    "height": 1920,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Osigurajte svoj kalendar",
+        "font_size": 119.72656,
+        "contrast": 3.1,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          119.60724,
+          430,
+          900.39276,
+          797.26587
+        ]
+      },
+      {
+        "field": "body",
+        "text": "Idealan dar za svakoga tko trenira.",
+        "font_size": 47.75,
+        "contrast": 3.37,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          199.96307,
+          831.26587,
+          820.0369,
+          937.63086
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A18"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  }
+]

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>AiRecept – upute i osvrt</title>
+<style>
+@page { size: A4; margin: 12mm 13mm 12mm 13mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 8.9pt; line-height: 1.36; color: #1d1d1f; margin: 0; }
+h1 { font-size: 15.5pt; margin: 0 0 1mm; letter-spacing: -.01em; }
+h1 span { color: #FF4100; }
+.sub { color: #555; margin: 0 0 3mm; font-size: 8.8pt; }
+h2 { font-size: 10.2pt; margin: 3.2mm 0 1.2mm; padding-bottom: .6mm; border-bottom: 1.6px solid #FF4100; color: #111; }
+p { margin: 0 0 1.4mm; }
+ul { margin: 0 0 1.4mm 4.5mm; padding: 0; }
+li { margin: 0 0 .7mm; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.1pt; background: #f3f3f3; padding: 0 2px; border-radius: 2px; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 7.2pt; background: #f5f5f5; border-left: 3px solid #FF4100; padding: 1.6mm 2.4mm; margin: 0 0 1.6mm; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 1.6mm; font-size: 8.2pt; }
+th, td { text-align: left; vertical-align: top; padding: .9mm 1.3mm; border-bottom: 1px solid #e3e3e3; }
+th { background: #fff1ea; font-weight: 700; }
+.cols { display: flex; gap: 5mm; }
+.cols > div { flex: 1; min-width: 0; } .cols > div.wide { flex: 1.25; }
+.posts { display: flex; gap: 3mm; margin: 1mm 0 2mm; }
+.posts figure { margin: 0; flex: 1; border: 1px solid #e6e6e6; border-radius: 2mm; overflow: hidden; }
+.posts img { width: 100%; height: 41mm; object-fit: cover; object-position: top; display: block; }
+.posts figcaption { padding: 1.2mm 1.8mm; font-size: 7.8pt; color: #333; }
+.posts b { color: #FF4100; }
+.note { font-size: 7.8pt; color: #666; }
+.pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>AiRecept · <span>od Instagram brenda do tri gotove objave</span></h1>
+<p class="sub">Brend: <b>GymBeam Hrvatska – <a href="https://www.instagram.com/gymbeamhr/">instagram.com/gymbeamhr</a></b> (web gymbeam.hr). Izbor: preporučeni brend, velik i aktivan profil (42,2 tis. pratitelja, ~1,7 objava dnevno), jasan identitet (narančasta #FF4100, crni logo, font Inter) i webshop sa strukturiranim podacima – idealan test za recept koji ne smije izmišljati i mora čuvati točno pakiranje. Rješenje: C# (.NET 8) konzolna aplikacija + promptovi; model Claude Opus 5.5.</p>
+
+<div class="posts">
+  <figure><img src="../runs/gymbeam-hr/06_delivery/Objava_1_karusel/objava1_slajd_01.png" alt=""><figcaption><b>Objava 1</b> · karusel (8) · edukacija → spremanja · „Što je u jednoj mjerici?” (Just Whey)</figcaption></figure>
+  <figure><img src="../runs/gymbeam-hr/06_delivery/Objava_2_slika/objava2_slajd_01.png" alt=""><figcaption><b>Objava 2</b> · slika · angažman → komentari · „Koji okus birate? A/B/C/D” (proteinski čips)</figcaption></figure>
+  <figure><img src="../runs/gymbeam-hr/06_delivery/Objava_3_reel-video/naslovnica_reela.png" alt=""><figcaption><b>Objava 3</b> · reel MP4 16,6 s · kupnja → klik na link · adventski kalendar prije 1. 12.</figcaption></figure>
+</div>
+
+<h2>1. Kako pokrenuti i podesiti</h2>
+<div class="cols"><div class="wide">
+<pre>dotnet run --project src/AiRecept -- new mojrun --brief examples/gymbeam-hr/brief.json
+# API način (ključ samo iz okruženja):
+$env:ANTHROPIC_API_KEY="…"; dotnet run --project src/AiRecept -- run mojrun
+# bez ključa – Claude Code kao model (AGENT.md):
+dotnet run --project src/AiRecept -- run mojrun --llm agent --auto-approve</pre>
+</div><div>
+<ul>
+<li>Potrebno: .NET 8 SDK, internet; opcionalno ffmpeg (MP4). <code>new mojrun</code> bez <code>--brief</code> pokreće interaktivni brifing (web, proizvodi, publika, ciljevi, uzori, reference/slike).</li>
+<li>Postavke: <code>appsettings.json</code> / <code>AIRECEPT_*</code> / CLI (<code>--model</code>, <code>--images procedural|openai|gemini|manual</code>, <code>--from &lt;faza&gt;</code>). Primjer bez ključeva: <code>appsettings.example.json</code>, <code>.env.example</code>.</li>
+<li>Nastavak nakon prekida: ista naredba; <code>status</code>, <code>render</code>, <code>doctor</code>; testovi <code>dotnet test</code> (38).</li>
+</ul>
+</div></div>
+
+<h2>2. Faze (ulaz → rad → izlaz)</h2>
+<table>
+<tr><th>Faza</th><th>Ulaz</th><th>Što radi</th><th>Predaje dalje</th></tr>
+<tr><td>0 Brif</td><td>odgovori / brief.json, reference</td><td>provjera, kopiranje ulaza</td><td>brief.json</td></tr>
+<tr><td>1 Izvori</td><td>brif</td><td>web + stranice proizvoda (JSON-LD cijene, FAQ, slike), galerija packshotova, CSS boje i font, logo, Google Fonts, Instagram (javno + ručna opažanja) – bez AI-ja</td><td>research.json: 11 izvora, 52 činjenice, 24 slike, brand kit</td></tr>
+<tr><td>2 Analiza</td><td>+ kontaktne slike</td><td>LLM (vid): ton, publika, teme, stil, boje, prikaz proizvoda i osoba; svaka tvrdnja s ID-em dokaza</td><td>40 provjerenih tvrdnji, 4 pretpostavke, paleta, Da/Ne, prilike, nedostupni izvori</td></tr>
+<tr><td>3 Plan</td><td>+ analiza</td><td>LLM: cilj, format, koncept, obrazloženje, činjenice, CTA, rizici za 3 objave</td><td>content_plan.json</td></tr>
+<tr><td>4 Izrada</td><td>+ plan, asseti</td><td>LLM piše tekstove i art direkciju; kod komponira službene slike, logo, font, boje → PNG 1080×1350 / 1080×1920, animirani MP4</td><td>spec.json, slajdovi, reel.mp4, opis, alt tekst</td></tr>
+<tr><td>5 Provjera</td><td>spec + renderi</td><td>kod: brojke vs. činjenice, izračuni, pravila Instagrama, kontrast WCAG, prelijevanje, sigurne zone; LLM (vid) ocjene + ispravljena spec → novi render (max 2 kruga) → ljudsko odobrenje</td><td>review.json/.md</td></tr>
+<tr><td>6 Isporuka</td><td>sve</td><td>Objava_1..3, preview.html, REPORT.md, promptovi, trag svih LLM poziva</td><td>06_delivery/</td></tr>
+</table>
+
+<h2>3. Ključne odluke</h2>
+<ul>
+<li><b>Hibrid umjesto „generiraj sve”.</b> AI donosi strategiju, tekst i art direkciju; proizvod, pakiranje, etiketa i logo su <i>službene slike</i> izrezane i komponirane kodom (SkiaSharp) – generatori slika iskrivljuju etikete. AI foto pozadine su opcionalne i nikad ne sadrže proizvod ni tekst.</li>
+<li><b>Nema izmišljenih brojki ni tvrdnji.</b> FactGuard uspoređuje svaki broj (s jedinicom, „2 kg” = „2000 g”) s činjenicama; izvedeni brojevi su deklarirani izračuni koje kod provjerava (npr. 1,11 € po mjerici = 73,95 / (2000/30)). Uz cijene stoji datum provjere.</li>
+<li><b>Aktualno pakiranje.</b> Analiza je razlikovala stari dizajn kalendara (prva slika na webu) od aktualnog „MERRY FITMAS” (potvrđeno Instagramom) i promo slike s poklonima od neutralnih packshotova.</li>
+<li><b>Glas brenda iz dokaza:</b> persiranje, hook pitanjem ili velikim slovima, emojiji kao oznake, CTA „link u opisu profila”, #gymbeamhr #gbfit; najviše 5 hashtagova.</li>
+<li><b>Formati prema podacima:</b> reels dominira (9/12), ali grafike brenda imaju samo 22–25 lajkova i 0 komentara → objave s jasnim razlogom za spremanje/komentar; publika je osjetljiva na cijenu proteina → transparentna cijena po mjerici.</li>
+<li><b>Agent bridge + cache po hashu:</b> isti promptovi preko API-ja ili Claude Codea; svaki zahtjev i odgovor spremljen; nastavak od bilo koje faze; hash neovisan o CRLF/LF.</li>
+</ul>
+
+<h2>4. Provjera rezultata</h2>
+<p>Kod je u završnom stanju potvrdio: sve brojke iz činjenica ili provjerenih izračuna, 0 rizičnih tvrdnji, opis ≤ 2200 znakova, ≤ 5 hashtagova, kontrast ≥ 3:1 za velik i ≥ 4,5:1 za sitan tekst, bez prelijevanja i izlaska iz sigurnih zona reela. Vizualna provjera (model) u 2 kruga ispravila je npr. predug naslov naslovnice karusela, dvosmislenu rečenicu o cijeni, naljepnicu koja je prekrivala logo na kutiji kalendara i premalen hero proizvod u prvoj sceni reela. Završne ocjene modela: 9/10 u svim kategorijama za sve tri objave. Odobrenje: automatsko jer je izvođenje bilo neinteraktivno; ljudski komentar ide u <code>05_review/human_feedback.json</code>.</p>
+
+<h2>5. Ograničenja · što varira · što treba za ponavljanje</h2>
+<ul>
+<li>Instagram bez prijave ne daje objave kodu → 12 javnih objava (23.–29. 11. 2026.) zabilježeno je ručno (+3 snimke). Uzorak je mali i sezonski. Insights (doseg, spremanja) nisu dostupni.</li>
+<li>Demo izvođenje: LLM faze izveo je Claude Opus 5.5 u Claude Codeu kroz agent bridge (bez API ključa); API klijent (službeni Anthropic C# SDK) i OpenAI/Gemini generatori slika nisu pokrenuti uživo u ovoj demonstraciji. Pozadine su proceduralne (brand boje, znak iz logotipa).</li>
+<li>Reel je kinetička tipografija sa službenim slikama, bez glazbe (dodaje se u aplikaciji) i bez osoba. Automatski izrez može ostaviti sitan trag sjene s fotografije (vidljivo kod jednog pakiranja čipsa).</li>
+<li><b>Varira:</b> formulacije i koncepti u novom izvođenju, cijene i dostupnost na webu, Instagram uzorak. <b>Isto ostaje:</b> izvori, brand kit, predlošci, render; ponovno izvođenje istog runa koristi spremljene odgovore. <b>Potrebno:</b> .NET 8, internet, ANTHROPIC_API_KEY ili Claude Code, opcionalno ffmpeg; ljudske radnje: Instagram opažanja i odobrenje.</li>
+</ul>
+
+<h2>6. Utrošeno vrijeme i primjer vlastite dorade</h2>
+<p><b>Vrijeme:</b> oko 2,5 h ukupno za istraživanje brenda, izradu recepta (kod, promptovi, testovi) i demo izvođenje, uz AI agenta (Claude Code). <b>Odvojeno čekanje na generiranje:</b> oko 11,5 min modela (10 LLM poziva) + oko 8 min lokalnog renderiranja i videa (s ponavljanjima). Jedno čisto izvođenje recepta: oko 4 min računala + vrijeme modela.</p>
+<p><b>Primjer dorade AI prijedloga:</b> prvi automatski izbor slika i izrez dali su dva problema koja sam uočio pregledom rendera. (1) „Glavne” slike Just Wheya iz schema.org podataka su promo paketi s poklonima (čarape/majice), pa bi objava sugerirala akciju. Dodao sam prikupljanje čistih packshotova iz galerije stranice i pravilo da se A1–A4 ne koriste. (2) Izrez je „progutao” svijetlosivu etiketu, pa je kroz nju prosijavala narančasta pozadina. Algoritam sam zamijenio (prag prema šumu ruba, dva prolaza, uklanjanje sjene po stupcima) i pokrio testom. Uz to sam iz brifa i plana maknuo formulaciju „advent počinje 1. prosinca”: liturgijski advent 2026. počeo je 29. 11. Koristi se „prvi prozorčić otvara se 1. prosinca”.</p>
+
+<h2>7. Prijedlog daljnjeg unapređenja – recept koji uči</h2>
+<div class="cols"><div>
+<ul>
+<li><b>Podaci:</b> (a) ljudske odluke – odobrenja, odbijanja i komentari iz <code>human_feedback.json</code> te nalazi i dorade iz <code>review.json</code>; (b) rezultati objava preko Instagram Graph API-ja (doseg, spremanja, dijeljenja, komentari, klikovi na link; sentiment komentara); (c) metapodaci objave (cilj, format, predložak, hook, proizvod, vrijeme objave).</li>
+<li><b>Što se mijenja:</b> „memorija brenda” – pravila Da/Ne naučena iz odbijanja (npr. „bez naljepnica preko pakiranja”) automatski ulaze u system prompt; najbolje odobrene i najuspješnije objave postaju few-shot primjeri; težine predložaka, pozadina i tipova hooka prema rezultatima (multi-armed bandit po cilju); kalibracija recenzenta prema ljudskim ocjenama.</li>
+</ul>
+</div><div>
+<ul>
+<li><b>Kako dokazati da je nova verzija bolja:</b> offline evaluacija na skupu prošlih brifova – usporedba starog i novog recepta slijepim parovima (ljudi + LLM sudac kalibriran na ljudskim odobrenjima); zaštitne metrike: prolaznost FactGuarda, udio objava odobrenih bez izmjena, broj krugova dorade, kontrast/sigurne zone. Online: A/B ili naizmjenične objave s istim ciljem, metrike normirane na doseg (spremanja/doseg, komentari/doseg, CTR); promjena se usvaja tek uz statistički značajno poboljšanje i bez pada zaštitnih metrika.</li>
+<li><b>Sljedeći koraci:</b> Graph API umjesto ručnih opažanja; generirane lifestyle pozadine uz automatsku provjeru da proizvod ostane neizmijenjen; glazba i titlovi za reel; web sučelje za brifing i odobravanje.</li>
+</ul>
+</div></div>
+<p class="note">Sve brojke u objavama potječu iz izvora navedenih u <code>izvori_i_cinjenice.md</code> (stanje 29. 11. 2026.). Objave su demonstracija i nisu objavljene. Ključevi i lozinke nisu dio predaje.</p>
+
+</body>
+</html>

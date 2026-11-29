@@ -1,0 +1,654 @@
+[
+  {
+    "slide": 1,
+    "template": "Cover",
+    "width": 1080,
+    "height": 1350,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Što je u jednoj mjerici?",
+        "font_size": 131.71875,
+        "contrast": 3.37,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          270,
+          699.38477,
+          674.05237
+        ]
+      },
+      {
+        "field": "subheadline",
+        "text": "Sastav, priprema i cijena po mjerici – na jednom mjestu",
+        "font_size": 41.75,
+        "contrast": 3.3,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          708.05237,
+          499.3507,
+          854.4921
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A6"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 2,
+    "template": "Stat",
+    "width": 1080,
+    "height": 1350,
+    "texts": [
+      {
+        "field": "stat_value",
+        "text": "22,5 g",
+        "font_size": 269.6875,
+        "contrast": 3.09,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          250,
+          880.79596,
+          505.53943
+        ]
+      },
+      {
+        "field": "stat_label",
+        "text": "proteina u jednoj mjerici",
+        "font_size": 53.6875,
+        "contrast": 13.05,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          523.5394,
+          705.82465,
+          574.4104
+        ]
+      },
+      {
+        "field": "body",
+        "text": "Maksimalna preporučena dnevna doza je 90 g, odnosno tri mjerice.",
+        "font_size": 37.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          122,
+          660.4104,
+          577.67035,
+          792.3816
+        ]
+      },
+      {
+        "field": "footnote",
+        "text": "Izvor: gymbeam.hr (FAQ), 29. 11. 2026.",
+        "font_size": 23.625,
+        "contrast": 4.56,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          1234.8073,
+          522.75244,
+          1257.1929
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A6"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 3,
+    "template": "Fact",
+    "width": 1080,
+    "height": 1350,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Tri vrste sirutke u jednoj formuli",
+        "font_size": 71.53125,
+        "contrast": 13.05,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          350.23242,
+          925.7018,
+          492.40356
+        ]
+      },
+      {
+        "field": "body",
+        "text": "Koncentrat, izolat i hidrolizat proteina sirutke iz mlijeka krava s pašne ispaše, obrađeni membranskom ultrafiltracijom.",
+        "font_size": 37.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          122,
+          578.40356,
+          927.74084,
+          710.37476
+        ]
+      },
+      {
+        "field": "footnote",
+        "text": "Izvor: gymbeam.hr, opis i FAQ proizvoda",
+        "font_size": 23.625,
+        "contrast": 4.56,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          1234.8073,
+          541.6709,
+          1257.1929
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 4,
+    "template": "Fact",
+    "width": 1080,
+    "height": 1350,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Što je još u formuli?",
+        "font_size": 71.53125,
+        "contrast": 13.05,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          350.23242,
+          762.2334,
+          418.01108
+        ]
+      },
+      {
+        "field": "bullet1",
+        "text": "DigeZyme® – mješavina od šest probavnih enzima",
+        "font_size": 35.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          196,
+          504.01108,
+          924.34686,
+          583.3672
+        ]
+      },
+      {
+        "field": "bullet2",
+        "text": "Cink i magnezij",
+        "font_size": 35.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          196,
+          613.3672,
+          457.41235,
+          647.1233
+        ]
+      },
+      {
+        "field": "bullet3",
+        "text": "Vitamini B6 i E",
+        "font_size": 35.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          196,
+          691.3672,
+          440.8871,
+          725.1233
+        ]
+      },
+      {
+        "field": "footnote",
+        "text": "Napomena: Just Whey nije proizvod bez laktoze.",
+        "font_size": 23.625,
+        "contrast": 4.54,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          1234.8073,
+          633.7715,
+          1257.1929
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 5,
+    "template": "Fact",
+    "width": 1080,
+    "height": 1350,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Podrijetlo i kontrola",
+        "font_size": 71.53125,
+        "contrast": 13.05,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          350.23242,
+          754.45154,
+          418.01108
+        ]
+      },
+      {
+        "field": "bullet1",
+        "text": "Mlijeko krava s pašne ispaše",
+        "font_size": 35.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          196,
+          504.01108,
+          567.73157,
+          583.3672
+        ]
+      },
+      {
+        "field": "bullet2",
+        "text": "Proizveden u Njemačkoj",
+        "font_size": 35.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          196,
+          613.3672,
+          613.14996,
+          647.1233
+        ]
+      },
+      {
+        "field": "bullet3",
+        "text": "Laboratorijski ispitan",
+        "font_size": 35.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          196,
+          691.3672,
+          555.60724,
+          725.1233
+        ]
+      },
+      {
+        "field": "bullet4",
+        "text": "Ocjena kupaca 4,7/5 (8565 ocjena)",
+        "font_size": 35.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          196,
+          769.3672,
+          663.12585,
+          848.72327
+        ]
+      },
+      {
+        "field": "footnote",
+        "text": "Izvor: gymbeam.hr, 29. 11. 2026.",
+        "font_size": 23.625,
+        "contrast": 10.85,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          1234.8073,
+          449.83563,
+          1257.1929
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A7"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 6,
+    "template": "Steps",
+    "width": 1080,
+    "height": 1350,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Savršen shake u 3 koraka",
+        "font_size": 73.75,
+        "contrast": 12.06,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          176,
+          997.7886,
+          245.88101
+        ]
+      },
+      {
+        "field": "step1_title",
+        "text": "Odmjerite 30 g",
+        "font_size": 39.5625,
+        "contrast": 14.74,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          216,
+          333.881,
+          506.0928,
+          371.36804
+        ]
+      },
+      {
+        "field": "step1_text",
+        "text": "Mjerica je u pakiranju.",
+        "font_size": 33.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          216,
+          383.36804,
+          568.6028,
+          415.22903
+        ]
+      },
+      {
+        "field": "step2_title",
+        "text": "Dodajte 200–300 ml tekućine",
+        "font_size": 39.5625,
+        "contrast": 14.74,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          216,
+          449.22903,
+          613.34424,
+          537.3561
+        ]
+      },
+      {
+        "field": "step2_text",
+        "text": "Vodu ili mlijeko – s mlijekom je tekstura kremastija.",
+        "font_size": 33.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          216,
+          549.3561,
+          701.65796,
+          624.2571
+        ]
+      },
+      {
+        "field": "step3_title",
+        "text": "Dobro protresite",
+        "font_size": 39.5625,
+        "contrast": 14.74,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          216,
+          658.2571,
+          538.643,
+          695.7441
+        ]
+      },
+      {
+        "field": "step3_text",
+        "text": "Za glatku konzistenciju shakea.",
+        "font_size": 33.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          216,
+          707.7441,
+          720.3914,
+          739.6051
+        ]
+      },
+      {
+        "field": "footnote",
+        "text": "Izvor: gymbeam.hr (FAQ)",
+        "font_size": 23.625,
+        "contrast": 10.92,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          1234.8073,
+          364.81793,
+          1257.1929
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A6"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 7,
+    "template": "Stat",
+    "width": 1080,
+    "height": 1350,
+    "texts": [
+      {
+        "field": "stat_value",
+        "text": "1,11 €",
+        "font_size": 269.6875,
+        "contrast": 3.09,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          250,
+          737.78784,
+          505.53943
+        ]
+      },
+      {
+        "field": "stat_label",
+        "text": "za mjericu od 30 g iz pakiranja od 2 kg",
+        "font_size": 53.6875,
+        "contrast": 13.05,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          523.5394,
+          943.56793,
+          630.2454
+        ]
+      },
+      {
+        "field": "body",
+        "text": "Pakiranje od 2000 g stoji 73,95 €. Ono od 1000 g (39,95 €) izlazi 1,20 € po mjerici.",
+        "font_size": 37.625,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          122,
+          716.2454,
+          568.3743,
+          896.3766
+        ]
+      },
+      {
+        "field": "footnote",
+        "text": "Izračun: cijena ÷ broj mjerica od 30 g. Cijene na gymbeam.hr 29. 11. 2026.",
+        "font_size": 23.625,
+        "contrast": 4.52,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          76,
+          1234.8073,
+          919.1287,
+          1257.1929
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A6"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  },
+  {
+    "slide": 8,
+    "template": "Cta",
+    "width": 1080,
+    "height": 1350,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Spremite za sljedeću kupnju",
+        "font_size": 97.65625,
+        "contrast": 3.18,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          208.07178,
+          206,
+          871.9282,
+          505.56433
+        ]
+      },
+      {
+        "field": "body",
+        "text": "Pošaljite prijatelju koji uvijek pita koji protein uzeti.",
+        "font_size": 40,
+        "contrast": 3.23,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          107.01172,
+          539.56433,
+          972.9883,
+          628.6659
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A6"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  }
+]

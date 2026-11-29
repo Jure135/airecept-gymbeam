@@ -1,0 +1,251 @@
+{
+  "post_number": 1,
+  "format": "carousel",
+  "title": "Što je zapravo u jednoj mjerici? – vodič za Just Whey",
+  "slides": [
+    {
+      "index": 1,
+      "template": "cover",
+      "background": "brand_solid",
+      "ai_background_prompt": "",
+      "kicker": "Vodič za Just Whey",
+      "headline": "Što je zapravo u **jednoj mjerici**?",
+      "subheadline": "Sastav, priprema i cijena po mjerici – na jednom mjestu",
+      "body": "",
+      "bullets": [],
+      "items": [],
+      "badge": "22,5 g proteina",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [
+        "A6"
+      ],
+      "product_style": "cutout",
+      "footnote": "",
+      "cta": "",
+      "duration_seconds": 0
+    },
+    {
+      "index": 2,
+      "template": "stat",
+      "background": "light",
+      "ai_background_prompt": "",
+      "kicker": "Po mjerici od 30 g",
+      "headline": "",
+      "subheadline": "",
+      "body": "Maksimalna preporučena dnevna doza je 90 g, odnosno tri mjerice.",
+      "bullets": [],
+      "items": [],
+      "badge": "",
+      "stat_value": "22,5 g",
+      "stat_label": "proteina u jednoj mjerici",
+      "asset_ids": [
+        "A6"
+      ],
+      "product_style": "cutout",
+      "footnote": "Izvor: gymbeam.hr (FAQ), 29. 11. 2026.",
+      "cta": "",
+      "duration_seconds": 0
+    },
+    {
+      "index": 3,
+      "template": "fact",
+      "background": "light",
+      "ai_background_prompt": "",
+      "kicker": "01",
+      "headline": "Tri vrste sirutke u **jednoj** formuli",
+      "subheadline": "",
+      "body": "Koncentrat, izolat i hidrolizat proteina sirutke iz mlijeka krava s pašne ispaše, obrađeni membranskom ultrafiltracijom.",
+      "bullets": [],
+      "items": [],
+      "badge": "",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [],
+      "product_style": "none",
+      "footnote": "Izvor: gymbeam.hr, opis i FAQ proizvoda",
+      "cta": "",
+      "duration_seconds": 0
+    },
+    {
+      "index": 4,
+      "template": "fact",
+      "background": "light",
+      "ai_background_prompt": "",
+      "kicker": "02",
+      "headline": "Što je još **u formuli**?",
+      "subheadline": "",
+      "body": "",
+      "bullets": [
+        "DigeZyme® – mješavina od šest probavnih enzima",
+        "Cink i magnezij",
+        "Vitamini B6 i E"
+      ],
+      "items": [],
+      "badge": "",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [],
+      "product_style": "none",
+      "footnote": "Napomena: Just Whey nije proizvod bez laktoze.",
+      "cta": "",
+      "duration_seconds": 0
+    },
+    {
+      "index": 5,
+      "template": "fact",
+      "background": "light",
+      "ai_background_prompt": "",
+      "kicker": "03",
+      "headline": "Podrijetlo i **kontrola**",
+      "subheadline": "",
+      "body": "",
+      "bullets": [
+        "Mlijeko krava s pašne ispaše",
+        "Proizveden u Njemačkoj",
+        "Laboratorijski ispitan",
+        "Ocjena kupaca 4,7/5 (8565 ocjena)"
+      ],
+      "items": [],
+      "badge": "",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [
+        "A7"
+      ],
+      "product_style": "cutout",
+      "footnote": "Izvor: gymbeam.hr, 29. 11. 2026.",
+      "cta": "",
+      "duration_seconds": 0
+    },
+    {
+      "index": 6,
+      "template": "steps",
+      "background": "light",
+      "ai_background_prompt": "",
+      "kicker": "",
+      "headline": "Savršen shake u **3 koraka**",
+      "subheadline": "",
+      "body": "",
+      "bullets": [],
+      "items": [
+        {
+          "label": "1",
+          "title": "Odmjerite 30 g",
+          "text": "Mjerica je u pakiranju.",
+          "asset_id": ""
+        },
+        {
+          "label": "2",
+          "title": "Dodajte 200–300 ml tekućine",
+          "text": "Vodu ili mlijeko – s mlijekom je tekstura kremastija.",
+          "asset_id": ""
+        },
+        {
+          "label": "3",
+          "title": "Dobro protresite",
+          "text": "Za glatku konzistenciju shakea.",
+          "asset_id": ""
+        }
+      ],
+      "badge": "",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [
+        "A6"
+      ],
+      "product_style": "cutout",
+      "footnote": "Izvor: gymbeam.hr (FAQ)",
+      "cta": "",
+      "duration_seconds": 0
+    },
+    {
+      "index": 7,
+      "template": "stat",
+      "background": "light",
+      "ai_background_prompt": "",
+      "kicker": "Cijena po mjerici",
+      "headline": "",
+      "subheadline": "",
+      "body": "Pakiranje od 2000 g stoji 73,95 €, a od 1000 g 39,95 €, odnosno 1,20 € po mjerici.",
+      "bullets": [],
+      "items": [],
+      "badge": "",
+      "stat_value": "1,11 €",
+      "stat_label": "za mjericu od 30 g iz pakiranja od 2 kg",
+      "asset_ids": [
+        "A6"
+      ],
+      "product_style": "cutout",
+      "footnote": "Izračun: cijena ÷ broj mjerica od 30 g. Cijene na gymbeam.hr 29. 11. 2026.",
+      "cta": "",
+      "duration_seconds": 0
+    },
+    {
+      "index": 8,
+      "template": "cta",
+      "background": "brand_solid",
+      "ai_background_prompt": "",
+      "kicker": "",
+      "headline": "Spremite za **sljedeću kupnju**",
+      "subheadline": "",
+      "body": "Pošaljite prijatelju koji uvijek pita koji protein uzeti.",
+      "bullets": [],
+      "items": [],
+      "badge": "",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [
+        "A6"
+      ],
+      "product_style": "cutout",
+      "footnote": "",
+      "cta": "Link u opisu profila",
+      "duration_seconds": 0
+    }
+  ],
+  "caption": "Što je zapravo u jednoj mjerici proteina? 🤔💪\n\nSve smo spremili na jedno mjesto – bez nagađanja:\n✅ 22,5 g proteina u mjerici od 30 g\n✅ koncentrat, izolat i hidrolizat sirutke iz mlijeka krava s pašne ispaše\n✅ DigeZyme® – mješavina od šest probavnih enzima\n✅ proizveden u Njemačkoj i laboratorijski ispitan\n✅ oko 1,11 € po mjerici u pakiranju od 2 kg*\n\nSpremite objavu 🔖 da vam bude pri ruci kod sljedeće kupnje, a Just Whey Grass-Fed Protein potražite na linku u opisu profila! 🔗\n\n*Izračun iz cijene na gymbeam.hr na dan 29. 11. 2026. (73,95 € za 2000 g).",
+  "hashtags": [
+    "#gymbeamhr",
+    "#gbfit",
+    "#justwhey",
+    "#whey",
+    "#proteini"
+  ],
+  "alt_text": "Narančasta grafika GymBeam s naslovom „Što je zapravo u jednoj mjerici?” i pakiranjem Just Whey Grass-Fed Protein od 2 kg (čokoladni milkshake) uz okruglu naljepnicu „22,5 g proteina”.",
+  "calculations": [
+    {
+      "display": "1,11 €",
+      "expression": "73.95 / (2000 / 30)",
+      "fact_ids": [
+        "F14",
+        "F15"
+      ],
+      "explanation": "Cijena pakiranja od 2000 g podijeljena s brojem mjerica od 30 g."
+    },
+    {
+      "display": "1,20 €",
+      "expression": "39.95 / (1000 / 30)",
+      "fact_ids": [
+        "F13",
+        "F15"
+      ],
+      "explanation": "Cijena pakiranja od 1000 g podijeljena s brojem mjerica od 30 g."
+    }
+  ],
+  "fact_ids_used": [
+    "F7",
+    "F8",
+    "F10",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F21",
+    "F22"
+  ],
+  "design_rationale": "Hook i CTA na punoj narančastoj #FF4100 s bijelim logom i velikim znakom brenda, kao službene promo grafike; sadržajni slajdovi na svijetloj podlozi s bijelim karticama, velikim brojevima i jednom činjenicom po slajdu radi lakog čitanja i spremanja. Kroz karusel se ponavlja isti packshot Just Whey 2 kg (A6), a izračun cijene po mjerici prikazan je transparentno, s formulom i datumom."
+}

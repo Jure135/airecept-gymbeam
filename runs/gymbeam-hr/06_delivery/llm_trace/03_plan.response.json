@@ -1,0 +1,181 @@
+{
+  "strategy_note": "Tri objave rade kao mali lijevak za tjedan nakon Black Fridaya: (1) spremljivi edukativni karusel gradi povjerenje u Just Whey i odgovara na osjetljivost publike na cijenu transparentnim izračunom cijene po mjerici, (2) interaktivna slika s četiri okusa proteinskog čipsa ruši barijeru za komentar na samo jedno slovo, (3) animirani reel pretvara blagdansku namjeru u klik na link prije otvaranja prvog prozorčića adventskog kalendara 1. prosinca. Različiti ciljevi, proizvodi i formati (karusel, slika, reel), ali isti vizualni sustav brenda: #FF4100, bijeli logo, Inter i službena pakiranja.",
+  "posts": [
+    {
+      "number": 1,
+      "working_title": "Što je zapravo u jednoj mjerici? – vodič za Just Whey",
+      "goal": "education",
+      "primary_metric": "spremanja (saves), zatim dijeljenja",
+      "format": "carousel",
+      "concept": "Edukativni karusel „jedna činjenica po slajdu”: od hooka „Što je zapravo u jednoj mjerici?” preko 22,5 g proteina, tri vrste sirutke, DigeZyme® enzima i podrijetla do pripreme u tri koraka i transparentne cijene po mjerici. Završava pozivom da se objava spremi za sljedeću kupnju.",
+      "why_it_fits_brand": "U feedu nema edukacije iako web FAQ nudi bogat i provjeren sadržaj, a istaknute priče „Članci” i „Recepti” pokazuju da publika to traži [IGN13, IG0, F15–F19]. Publika je osjetljiva na cijenu proteina pa izračun cijene po mjerici iz službenih podataka daje argument vrijednosti bez izmišljanja popusta [IG4, F13, F14]. Narančasto-bijele grafike s velikim brojevima produžuju postojeći stil brenda, ali s jačim hookom i razlogom za spremanje [IGN15, IG7].",
+      "evidence": [
+        "IGN13",
+        "IG0",
+        "IG4",
+        "IG7",
+        "IGN15",
+        "F15",
+        "F16",
+        "F17"
+      ],
+      "product_ids": [
+        "P1"
+      ],
+      "fact_ids": [
+        "F7",
+        "F8",
+        "F10",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19",
+        "F21",
+        "F22"
+      ],
+      "outline": [
+        {
+          "index": 1,
+          "purpose": "hook",
+          "idea": "Naslov „Što je zapravo u jednoj mjerici?” uz packshot Just Whey 2 kg (A6) i naljepnicu „22,5 g proteina”."
+        },
+        {
+          "index": 2,
+          "purpose": "value",
+          "idea": "Veliki broj: 22,5 g proteina u mjerici od 30 g (maksimalno 90 g dnevno = tri mjerice)."
+        },
+        {
+          "index": 3,
+          "purpose": "value",
+          "idea": "Tri vrste sirutke u jednoj formuli: koncentrat, izolat i hidrolizat; membranska ultrafiltracija."
+        },
+        {
+          "index": 4,
+          "purpose": "value",
+          "idea": "DigeZyme® – mješavina od šest probavnih enzima + cink, magnezij, vitamini B6 i E; iskrena napomena da nije proizvod bez laktoze."
+        },
+        {
+          "index": 5,
+          "purpose": "proof",
+          "idea": "Podrijetlo i kontrola: mlijeko krava s pašne ispaše, proizveden u Njemačkoj, laboratorijski ispitan; ocjena 4,7/5 iz 8565 ocjena."
+        },
+        {
+          "index": 6,
+          "purpose": "value",
+          "idea": "Priprema u 3 koraka: mjerica od 30 g (u pakiranju) → 200–300 ml vode ili mlijeka → dobro protresite."
+        },
+        {
+          "index": 7,
+          "purpose": "proof",
+          "idea": "Cijena po mjerici: 2 kg pakiranje 73,95 € ≈ 1,11 € po mjerici od 30 g (izračun, cijena na webu 29. 11. 2026.)."
+        },
+        {
+          "index": 8,
+          "purpose": "cta",
+          "idea": "„Spremite za sljedeću kupnju” + ikone spremi/komentar/podijeli + link u opisu profila."
+        }
+      ],
+      "cta": "Spremite objavu za sljedeću kupnju proteina \uD83D\uDD16 – a Just Whey je na linku u opisu profila.",
+      "risks": "Rizik: zdravstvene tvrdnje (probava, mršavljenje) i netočne brojke. Zaštita: samo sastav i količine iz službenog opisa/FAQ-a, bez obećanja učinka; cijena po mjerici je deklariran izračun iz službene cijene s datumom provjere; navodi se da proizvod nije bez laktoze; koristi se čisti packshot A6/A7, ne promo paketi s poklonima (A1–A4)."
+    },
+    {
+      "number": 2,
+      "working_title": "Koji okus birate? – proteinski čips A/B/C/D",
+      "goal": "engagement",
+      "primary_metric": "komentari",
+      "format": "single_image",
+      "concept": "Jedna snažna slika s četiri službena pakiranja proteinskog čipsa označena slovima A–D (morska sol, paprika, čili i limeta, kiselo vrhnje i luk) i pitanjem „Koji okus birate?”. Odgovor je samo jedno slovo u komentaru – najniža moguća barijera za interakciju, uz ključne činjenice u opisu.",
+      "why_it_fits_brand": "Grafike brenda imaju samo 22–25 lajkova i gotovo nula komentara jer ne postavljaju pitanje [IGN15, IG7, IG10]; jednostavan odabir daje razlog za komentar i signal algoritmu. Čips je zabavan, pristupačan proizvod (1,30 € za 40 g) s ocjenom 4,7/5, savršen za razgovor bez prodajnog pritiska koji publika kritizira [F26, F28, IG4].",
+      "evidence": [
+        "IGN15",
+        "IG7",
+        "IG10",
+        "IG4",
+        "F26",
+        "F28"
+      ],
+      "product_ids": [
+        "P2"
+      ],
+      "fact_ids": [
+        "F23",
+        "F24",
+        "F25",
+        "F26",
+        "F28"
+      ],
+      "outline": [
+        {
+          "index": 1,
+          "purpose": "engagement",
+          "idea": "Naslov „Koji okus birate?”, podnaslov s ključnom činjenicom (od slanutka i riže, 21 g proteina na 100 g), mreža 2×2 sa službenim pakiranjima A9, A10, A11, A12 i oznakama A–D, poziv „Napišite slovo u komentar”."
+        }
+      ],
+      "cta": "Napišite slovo svog favorita u komentar \uD83D\uDC47",
+      "risks": "Rizik: netočan prikaz pakiranja ili izmišljeni opisi okusa. Zaštita: koriste se četiri službena packshota (uključujući drukčiji dizajn vrećice čili i limeta, A11), ne placeholder A15; nema tvrdnji o okusu ni superlativa, samo službeni opis (bez soje, glutena i prženja, izvor vlakana, 21 g proteina na 100 g); cijena s datumom samo u opisu."
+    },
+    {
+      "number": 3,
+      "working_title": "24 dana, 24 iznenađenja – adventski kalendar prije 1. prosinca",
+      "goal": "purchase_intent",
+      "primary_metric": "klikovi na link u opisu profila i posjeti profilu",
+      "format": "reel",
+      "concept": "Animirani reel bez osoba (kinetička tipografija + službena pakiranja MERRY FITMAS) u pet scena: hook „Prvi prozorčić otvara se 1. prosinca” → 24 proizvoda marke GymBeam → što se krije iza vratašca → cijena i „ograničen broj komada” → „Idealan dar” s CTA-om na link u opisu profila.",
+      "why_it_fits_brand": "Reels je dominantan format profila (9 od 12 objava) i adventski kalendar je već u fokusu (unboxing reelsi IG5, IG9), pa reel produžuje temu koju publika upravo gleda [IGN13, IG5, IG9]. Službeni opis daje gotovu priču s jasnim rokom i razlogom za kupnju – 24 proizvoda, sadržaj, „idealan dar, ograničen broj komada” [F30, F31, F32]. Blagdanski zeleno-narančasti vizual preuzet je s aktualnog pakiranja, a CTA prati brendov „link u opisu profila” [A18, IG2].",
+      "evidence": [
+        "IGN13",
+        "IG5",
+        "IG9",
+        "IG2",
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "A18",
+        "A20"
+      ],
+      "product_ids": [
+        "P3"
+      ],
+      "fact_ids": [
+        "F29",
+        "F30",
+        "F31",
+        "F32",
+        "F33"
+      ],
+      "outline": [
+        {
+          "index": 1,
+          "purpose": "hook",
+          "idea": "„Prvi prozorčić otvara se 1. prosinca” na blagdanskoj zelenoj pozadini, kutija MERRY FITMAS (A18) ulazi u kadar."
+        },
+        {
+          "index": 2,
+          "purpose": "value",
+          "idea": "Veliki broj „24” – 24 proizvoda marke GymBeam, otvoreni kalendar (A20)."
+        },
+        {
+          "index": 3,
+          "purpose": "value",
+          "idea": "Što se krije iza vratašca: proteinske pločice i grickalice, uzorci, vitamini, shotovi i shaker."
+        },
+        {
+          "index": 4,
+          "purpose": "proof",
+          "idea": "Cijena 81,95 € (cijena na webu 29. 11. 2026.) i „ograničen broj komada”."
+        },
+        {
+          "index": 5,
+          "purpose": "cta",
+          "idea": "„Idealan dar” + kutija + pill „Link u opisu profila”."
+        }
+      ],
+      "cta": "Osigurajte svoj kalendar na linku u opisu profila prije prvog prozorčića \uD83C\uDF84",
+      "risks": "Rizik: prikaz starog pakiranja, izmišljen sadržaj kutije ili netočan datum adventa. Zaštita: samo aktualno pakiranje MERRY FITMAS (A18, A20, A22), sadržaj doslovno iz službenog opisa, cijena s datumom; formulacija „prvi prozorčić 1. prosinca” umjesto „advent počinje 1. prosinca” (liturgijski advent 2026. počeo je 29. 11.); bez osoba i bez izjava kreatora."
+    }
+  ]
+}

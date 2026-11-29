@@ -1,0 +1,602 @@
+{
+  "summary": "GymBeam Hrvatska predstavlja se kao energičan „one-stop shop” za svaki sport (prehrana, oprema, odjeća) s narančastom #FF4100, crnim logotipom i fontom Inter kao prepoznatljivim znakovima. Profil je izrazito „ljudski”: većina objava su reelsi s kreatoricama i trenerima u kućnoj kuhinji ili teretani, uz povremene narančasto-bijele promo grafike. Opisi persiraju, energični su, puni emojija i uvijek vode na link u opisu profila. U promatranom tjednu (23.–29. 11. 2026.) dominiraju prodajne i blagdanske teme (Black Friday, pokloni, adventski kalendar, besplatna dostava), dok edukacije o proizvodima gotovo nema. Reakcije snažno ovise o kreatorima (105–253 lajka) u odnosu na grafike samog brenda (22–25 lajkova), a komentara je malo.",
+  "sections": [
+    {
+      "key": "positioning",
+      "title": "Pozicioniranje",
+      "claims": [
+        {
+          "text": "Web se predstavlja kao trgovina dodataka prehrani za sportaše sa „širokim asortimanom, brzom dostavom i fer cijenama”.",
+          "status": "verified",
+          "evidence": [
+            "F1",
+            "F2",
+            "S1"
+          ]
+        },
+        {
+          "text": "Na Instagramu se pozicionira šire – kao „najveći europski one-stop shop za svaki sport” s više od 10.000 proizvoda na zalihi i tri stupa: prehrana, oprema, odjeća.",
+          "status": "verified",
+          "evidence": [
+            "IG0"
+          ]
+        },
+        {
+          "text": "Ključni proizvodi za ovu kampanju su vlastite marke GymBeam: Just Whey Grass-Fed Protein, proteinski čips i adventski kalendar s 24 proizvoda marke GymBeam.",
+          "status": "verified",
+          "evidence": [
+            "F7",
+            "F23",
+            "F29",
+            "F30"
+          ]
+        },
+        {
+          "text": "Kvaliteta se može komunicirati provjerljivim činjenicama: Just Whey je proizveden u Njemačkoj, laboratorijski ispitan, a proizvodi imaju prosječnu ocjenu 4,7/5 (Just Whey iz 8565 ocjena, čips iz 1430).",
+          "status": "verified",
+          "evidence": [
+            "F8",
+            "F10",
+            "F22",
+            "F28"
+          ]
+        },
+        {
+          "text": "Vrijednost za novac je dio obećanja brenda („fer cijene”) i važan argument kupnje u ovoj publici.",
+          "status": "assumption",
+          "evidence": [
+            "F1",
+            "IG4"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "audience",
+      "title": "Publika",
+      "claims": [
+        {
+          "text": "Velik dio sadržaja cilja aktivne žene: većinom nastupaju kreatorice, a opisi koriste hashtag #gbwomen.",
+          "status": "verified",
+          "evidence": [
+            "IGN14",
+            "IG2",
+            "IG4",
+            "IG10"
+          ]
+        },
+        {
+          "text": "Publika uključuje i ozbiljnije vježbače – online trener u POV reelu i Black Friday grafika s treningom u teretani.",
+          "status": "verified",
+          "evidence": [
+            "IG6",
+            "A26"
+          ]
+        },
+        {
+          "text": "Dio publike osjetljiv je na cijenu proteina: komentar na Black Friday reel traži sniženi protein umjesto poklon shakera.",
+          "status": "verified",
+          "evidence": [
+            "IG4"
+          ]
+        },
+        {
+          "text": "U ovom razdoblju publika traži poklone: poklon kartice, adventski kalendar i poruka „Blagdani su pred vratima”.",
+          "status": "verified",
+          "evidence": [
+            "IG2",
+            "IG5",
+            "IG9",
+            "IG10"
+          ]
+        },
+        {
+          "text": "Jezgru publike čine mlađi odrasli (otprilike 18–35) koji kupuju online i prate fitness kreatore.",
+          "status": "assumption",
+          "evidence": [
+            "IG2",
+            "IG3"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tone_of_voice",
+      "title": "Ton komunikacije",
+      "claims": [
+        {
+          "text": "Brend dosljedno persira: „Ne propustite”, „Saznajte više”, „Vaše narudžbe vam stižu”.",
+          "status": "verified",
+          "evidence": [
+            "IG7",
+            "IG2",
+            "IG10",
+            "IGN16"
+          ]
+        },
+        {
+          "text": "Hook je često retoričko pitanje s emojijem: „Još niste iskoristili naš Black Friday? Pa što čekate?! \uD83D\uDC40”, „Ne znate što pokloniti? \uD83C\uDF81”.",
+          "status": "verified",
+          "evidence": [
+            "IG4",
+            "IG2"
+          ]
+        },
+        {
+          "text": "Promotivni hook piše se velikim slovima u prvom redu: „BESPLATNA DOSTAVA UZ BOX NOW! \uD83D\uDE9A\uD83D\uDCE6”.",
+          "status": "verified",
+          "evidence": [
+            "IG10"
+          ]
+        },
+        {
+          "text": "Emojiji služe kao naglasak i kao oznake u listama (\uD83D\uDCAA \uD83C\uDFC3 \uD83E\uDD5C \uD83E\uDDF4), a opis završava CTA-om prema linku u opisu profila.",
+          "status": "verified",
+          "evidence": [
+            "IG2",
+            "IGN16"
+          ]
+        },
+        {
+          "text": "Lektura nije uvijek dosljedna (npr. „stogs” umjesto „stoga”), što je prilika za kvalitetnije, pažljivo pisane opise.",
+          "status": "verified",
+          "evidence": [
+            "IG10"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "themes",
+      "title": "Teme i stupovi sadržaja",
+      "claims": [
+        {
+          "text": "Prodajne akcije i pogodnosti čine trećinu uzorka (4 od 12): Black Friday i besplatna dostava putem BOX NOW paketomata.",
+          "status": "verified",
+          "evidence": [
+            "IG4",
+            "IG6",
+            "IG7",
+            "IG10"
+          ]
+        },
+        {
+          "text": "Blagdani i pokloni su druga velika tema: poklon kartica i dva reela s adventskim kalendarom.",
+          "status": "verified",
+          "evidence": [
+            "IG2",
+            "IG5",
+            "IG9"
+          ]
+        },
+        {
+          "text": "Lifestyle s kreatorima u GymBeam odjeći (kuhinja, teretana) te rutine u formatu „spakirajte sa mnom” za vitamine.",
+          "status": "verified",
+          "evidence": [
+            "IG3",
+            "IG8",
+            "IG11",
+            "IG12"
+          ]
+        },
+        {
+          "text": "U uzorku od 12 objava nema nijedne edukativne objave o proizvodu (sastav, doziranje, priprema), iako web ima detaljan FAQ s tim podacima.",
+          "status": "verified",
+          "evidence": [
+            "IGN13",
+            "F15",
+            "F17"
+          ]
+        },
+        {
+          "text": "Istaknute priče (Zajednica, Novosti, Članci, Recepti, Outfiti, GymBeam App) pokazuju da brend ima trajne edukativne i community stupove izvan feeda.",
+          "status": "verified",
+          "evidence": [
+            "IG0"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "visual_style",
+      "title": "Vizualni stil",
+      "claims": [
+        {
+          "text": "Primarna boja je #FF4100 (najčešća zasićena boja u CSS-u), sekundarna #FF8C32 (theme-color), tamna #282828 i svijetla #E9E9E9.",
+          "status": "verified",
+          "evidence": [
+            "F6"
+          ]
+        },
+        {
+          "text": "Logo je „GymBeam” wordmark u crnoj boji (SVG); na narančastoj i tamnoj podlozi treba koristiti bijelu verziju.",
+          "status": "verified",
+          "evidence": [
+            "F4",
+            "S2"
+          ]
+        },
+        {
+          "text": "Tipografija weba je Inter; prekrivni tekst na Instagramu je bijeli podebljani sans-serif, često na tamnom zaobljenom okviru.",
+          "status": "verified",
+          "evidence": [
+            "F5",
+            "IG6",
+            "IG10",
+            "IG12"
+          ]
+        },
+        {
+          "text": "Službene promo slike proizvoda koriste jarko narančastu pozadinu s velikim poluprozirnim znakom „G” i bijelim naljepnicama – to je izvorni „grafički” stil brenda.",
+          "status": "verified",
+          "evidence": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ]
+        },
+        {
+          "text": "Fotografija dominira nad grafikom: stvarni ljudi, prirodno svjetlo, kućni interijeri; grafike su rjeđe i služe za akcije.",
+          "status": "verified",
+          "evidence": [
+            "A25",
+            "A26",
+            "A27",
+            "IGN17"
+          ]
+        },
+        {
+          "text": "Sezonski akcent: adventski kalendar 2026 dolazi u tamnozelenoj kutiji „MERRY FITMAS” s ružičasto-bež i narančastim detaljima.",
+          "status": "verified",
+          "evidence": [
+            "A18",
+            "A20",
+            "IG9"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "product_presentation",
+      "title": "Prikaz proizvoda",
+      "claims": [
+        {
+          "text": "Proizvod je najčešće u ruci kreatora ili u unboxingu (kutija, shaker, pločica, adventski kalendar).",
+          "status": "verified",
+          "evidence": [
+            "IG2",
+            "IG3",
+            "IG5",
+            "IG10"
+          ]
+        },
+        {
+          "text": "Web ima čiste packshotove na bijeloj pozadini po okusima i veličinama (npr. Just Whey 2 kg čokoladni milkshake, 500 g bez okusa, čips po okusima) – pogodni za izrezivanje bez mijenjanja pakiranja.",
+          "status": "verified",
+          "evidence": [
+            "A6",
+            "A7",
+            "A9",
+            "A10",
+            "A11",
+            "A12"
+          ]
+        },
+        {
+          "text": "Glavne (JSON-LD) slike Just Wheya prikazuju promo pakete s poklonima (čarape, majice); kao neutralna slika proizvoda sugerirale bi akciju koja možda ne vrijedi.",
+          "status": "verified",
+          "evidence": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ]
+        },
+        {
+          "text": "Prva slika adventskog kalendara (A17 „MERRY CHRISTMAS”) i otvoreni A19 prikazuju stariji dizajn; aktualno pakiranje je „MERRY FITMAS” (A18, A20, A22, A24), što potvrđuje i Instagram.",
+          "status": "verified",
+          "evidence": [
+            "A17",
+            "A19",
+            "A18",
+            "A20",
+            "A22",
+            "IG9"
+          ]
+        },
+        {
+          "text": "A15 nije fotografija proizvoda nego placeholder „COMING SOON”; čips čili i limeta (A11) ima drukčiji dizajn vrećice od ostalih okusa i mora se prikazati takav kakav je.",
+          "status": "verified",
+          "evidence": [
+            "A15",
+            "A11",
+            "A9",
+            "A10",
+            "A12"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "people_presentation",
+      "title": "Prikaz osoba",
+      "claims": [
+        {
+          "text": "Objave nose kreatorice (@zanamari, @vukojaa) i trener (@dinohrenar_fitness), često u GymBeam odjeći.",
+          "status": "verified",
+          "evidence": [
+            "IGN14",
+            "IG2",
+            "IG3",
+            "IG6"
+          ]
+        },
+        {
+          "text": "Okruženja su autentična i svakodnevna: kućna kuhinja, dnevni boravak uz božićno drvce, teretana.",
+          "status": "verified",
+          "evidence": [
+            "IG2",
+            "IG3",
+            "IG5",
+            "IG11"
+          ]
+        },
+        {
+          "text": "Prepoznatljivost bez osoba nose boja i znak brenda (bijeli G na narančastom krugu u profilnoj slici).",
+          "status": "verified",
+          "evidence": [
+            "IG0"
+          ]
+        },
+        {
+          "text": "Kreatori donose doseg, ali se njihov identitet ne smije generirati ni im se smiju pripisivati izjave – objave ovog recepta zato grade na proizvodu, tipografiji i interakciji umjesto na osobama.",
+          "status": "assumption",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "key": "formats_and_cadence",
+      "title": "Formati i ritam objavljivanja",
+      "claims": [
+        {
+          "text": "U 7 dana objavljeno je 12 objava, odnosno oko 1,7 dnevno.",
+          "status": "verified",
+          "evidence": [
+            "IGN13"
+          ]
+        },
+        {
+          "text": "Reels je dominantan format: 9 od 12 objava, uz 3 foto/karusel objave.",
+          "status": "verified",
+          "evidence": [
+            "IGN13"
+          ]
+        },
+        {
+          "text": "5 od 12 objava su zajedničke objave s kreatorima.",
+          "status": "verified",
+          "evidence": [
+            "IGN14"
+          ]
+        },
+        {
+          "text": "Jedini karusel u uzorku je lifestyle objava kreatorice; edukativnih karusela u uzorku nema.",
+          "status": "verified",
+          "evidence": [
+            "IG11",
+            "IGN13"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "engagement",
+      "title": "Angažman",
+      "claims": [
+        {
+          "text": "Reelsi s kreatorima postižu 105–253 lajka, a grafike samog brenda 22–25 lajkova.",
+          "status": "verified",
+          "evidence": [
+            "IGN15",
+            "IG2",
+            "IG4",
+            "IG7",
+            "IG10"
+          ]
+        },
+        {
+          "text": "Uz 42,2 tis. pratitelja, grafika s 22 lajka znači oko 0,05 % pratitelja koji reagiraju – grafike brenda trebaju jači razlog za interakciju.",
+          "status": "verified",
+          "evidence": [
+            "IG0",
+            "IG7"
+          ]
+        },
+        {
+          "text": "Komentara je malo (0–11) i većinom su emojiji za kreatoricu; objave rijetko postavljaju pitanje na koje je lako odgovoriti.",
+          "status": "verified",
+          "evidence": [
+            "IG4",
+            "IG7",
+            "IG10"
+          ]
+        },
+        {
+          "text": "Kritika cijene proteina u komentarima pokazuje rizik: „hard-sell” bez jasne vrijednosti može izazvati negativne reakcije.",
+          "status": "verified",
+          "evidence": [
+            "IG4"
+          ]
+        },
+        {
+          "text": "Objava s jednostavnim odabirom (npr. „napišite slovo okusa”) mogla bi značajno povećati broj komentara.",
+          "status": "assumption",
+          "evidence": [
+            "IG4",
+            "IG7"
+          ]
+        }
+      ]
+    }
+  ],
+  "voice": {
+    "address_form": "vi",
+    "traits": [
+      "energičan",
+      "prijateljski, ali persirajući",
+      "prodajno motivirajući",
+      "razigran (retorička pitanja, POV)",
+      "kratak i jasan CTA"
+    ],
+    "example_phrases": [
+      "Ne propustite Black Friday u GymBeamu! \uD83D\uDE09\uD83D\uDCAA",
+      "Još niste iskoristili naš Black Friday? Pa što čekate?! \uD83D\uDC40",
+      "Ne znate što pokloniti? \uD83C\uDF81 Prepustite izbor svojim najmilijima!",
+      "\uD83D\uDD17 Saznajte više na linku u opisu profila!",
+      "BESPLATNA DOSTAVA UZ BOX NOW! \uD83D\uDE9A\uD83D\uDCE6"
+    ],
+    "emoji_usage": "1–3 emojija kao naglasak u rečenici (\uD83D\uDE09 \uD83D\uDCAA \uD83D\uDC40 \uD83C\uDF81 ✨) i emojiji kao oznake u listama; nikad u logotipu ni u tekstu na grafici.",
+    "brand_hashtags": [
+      "#gymbeamhr",
+      "#gbfit",
+      "#gbwomen",
+      "#gbig"
+    ],
+    "caption_structure": "Hook (pitanje ili VELIKA SLOVA + emoji) → 1–3 rečenice vrijednosti ili lista s emojijima → CTA (link u opisu profila / poziv na akciju) → 4–7 hashtagova (brand + tematski)."
+  },
+  "palette": [
+    {
+      "hex": "#FF4100",
+      "role": "primary",
+      "evidence": "F6 – najčešća zasićena boja u CSS-u (28×), varijabla --color-secondary"
+    },
+    {
+      "hex": "#FF8C32",
+      "role": "secondary",
+      "evidence": "F6 – meta theme-color"
+    },
+    {
+      "hex": "#282828",
+      "role": "dark",
+      "evidence": "F6 – najčešća tamna boja u CSS-u"
+    },
+    {
+      "hex": "#E9E9E9",
+      "role": "light",
+      "evidence": "F6 – najčešća svijetla boja u CSS-u"
+    },
+    {
+      "hex": "#FFFFFF",
+      "role": "accent",
+      "evidence": "F4 – bijela verzija logotipa; bijele naljepnice na službenim promo slikama A1–A4"
+    },
+    {
+      "hex": "#274921",
+      "role": "seasonal",
+      "evidence": "A18/A22 – dominantna tamnozelena boja kutije adventskog kalendara MERRY FITMAS"
+    },
+    {
+      "hex": "#D6C1BA",
+      "role": "seasonal",
+      "evidence": "A18 – svijetli ružičasto-bež detalji pakiranja MERRY FITMAS"
+    }
+  ],
+  "dos": [
+    "Persirajte i otvorite opis hookom (pitanje ili VELIKA SLOVA s emojijem), kao u postojećim opisima.",
+    "Koristite #FF4100 kao dominantnu boju, bijeli logo na narančastoj ili tamnoj podlozi i Inter (Black/ExtraBold) za naslove.",
+    "Prikazujte isključivo aktualna službena pakiranja: Just Whey packshotove (A6, A7) i adventski kalendar MERRY FITMAS (A18, A20, A22).",
+    "Svaku tvrdnju vežite uz službeni opis ili FAQ: 22,5 g proteina po mjerici od 30 g, 21 g proteina na 100 g čipsa, 24 proizvoda u kalendaru.",
+    "Uz svaku cijenu navedite datum provjere („cijena na webu 29. 11. 2026.”).",
+    "Tražite jednu konkretnu akciju po objavi: spremanje, komentar jednim slovom ili klik na link u opisu profila.",
+    "Koristite 3–5 hashtagova: #gymbeamhr i #gbfit (+ #gbwomen kad ciljate žensku publiku) uz 1–2 tematska.",
+    "Iskoristite blagdanski kontekst (pokloni, advent), koji je u fokusu cijelog profila u ovom razdoblju."
+  ],
+  "donts": [
+    "Ne koristite promo slike Just Wheya s poklonima (A1–A4) kao neutralnu sliku proizvoda – sugeriraju akciju koja možda ne vrijedi.",
+    "Ne koristite stari dizajn adventskog kalendara (A17, A19) ni placeholder „COMING SOON” (A15).",
+    "Ne obećavajte mršavljenje ni zdravstvene učinke – FAQ izričito navodi da proizvod nije zamjena za raznoliku prehranu.",
+    "Ne izmišljajte popuste, akcije ni superlative; Black Friday je završio.",
+    "Ne generirajte niti oponašajte stvarne osobe ili kreatore i ne pripisujte im izjave.",
+    "Ne stavljajte emojije u grafike i ne pretrpavajte slajd tekstom.",
+    "Ne prelazite 5 hashtagova (ograničenje brifa)."
+  ],
+  "opportunities": [
+    {
+      "idea": "Edukativni karusel „Što je u mjerici?” za Just Whey (proteini po mjerici, tri vrste sirutke, priprema).",
+      "rationale": "Web FAQ nudi bogat i provjeren sadržaj, a u feedu edukacije nema; spremljiva objava gradi povjerenje i podupire „fer” vrijednost proizvoda.",
+      "evidence": [
+        "F15",
+        "F16",
+        "F17",
+        "IGN13",
+        "IG0"
+      ]
+    },
+    {
+      "idea": "Interaktivna objava „Koji okus birate? A, B, C ili D” s proteinskim čipsom.",
+      "rationale": "Komentari su rijetki; odgovor jednim slovom je najniža moguća barijera, a četiri okusa iste cijene (1,30 EUR) i ocjena 4,7/5 daju jasan razlog za razgovor.",
+      "evidence": [
+        "F26",
+        "F28",
+        "IG4",
+        "IG7",
+        "IG10"
+      ]
+    },
+    {
+      "idea": "Animirani reel adventskog kalendara prije otvaranja prvog prozorčića 1. prosinca.",
+      "rationale": "Reels je dominantan format, kalendar je već u fokusu profila, a 24 proizvoda, sadržaj i „ograničen broj komada” daju gotovu priču bez potrebe za osobama.",
+      "evidence": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "IG5",
+        "IG9",
+        "IGN13"
+      ]
+    },
+    {
+      "idea": "Komunikacija vrijednosti kroz cijenu po mjerici (izračun iz službene cijene i veličine mjerice).",
+      "rationale": "Publika reagira na cijenu proteina; transparentan izračun iz službenih podataka daje argument vrijednosti bez izmišljanja popusta.",
+      "evidence": [
+        "IG4",
+        "F13",
+        "F15"
+      ]
+    },
+    {
+      "idea": "Grafike brenda s jačim hookom i jasnim razlogom za interakciju.",
+      "rationale": "Grafike bez kreatora imaju 22–25 lajkova; jedna ideja po slajdu, jak naslov i poziv na spremanje/komentar mogu podići angažman.",
+      "evidence": [
+        "IGN15",
+        "IG7",
+        "IG10"
+      ]
+    }
+  ],
+  "unavailable_sources": [
+    {
+      "source": "Instagram – automatsko čitanje (S10)",
+      "reason": "Bez prijave Instagram kodu ne vraća meta podatke ni objave.",
+      "impact": "Podaci o objavama prikupljeni su ručno (S11); recept u produkciji može koristiti službeni Instagram Graph API uz pristup računu brenda."
+    },
+    {
+      "source": "Instagram – ručna opažanja (S11)",
+      "reason": "Bez prijave vidljivo je samo 12 objava (23.–29. 11. 2026.), a opisi i reakcije zabilježeni su za 4 objave.",
+      "impact": "Uzorak je mali i sezonski (Black Friday, Božić); zaključci o temama i angažmanu su indikativni, ne statistički."
+    },
+    {
+      "source": "Instagram Insights (doseg, spremanja, dijeljenja)",
+      "reason": "Dostupno samo vlasniku računa.",
+      "impact": "Angažman je procijenjen samo iz javnih lajkova i komentara; učinkovitost spremanja i dijeljenja nije mjerljiva."
+    },
+    {
+      "source": "Facebook, TikTok i YouTube (F3)",
+      "reason": "Nisu analizirani u ovom izvođenju.",
+      "impact": "Zaključci se odnose samo na Instagram i službeni web."
+    }
+  ]
+}

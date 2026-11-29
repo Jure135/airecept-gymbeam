@@ -1,0 +1,16 @@
+# Same line endings on every OS (prompt texts are hashed for the response cache)
+* text=auto eol=lf
+
+# Recipe runs are stored byte-exact: phase state (run.json) holds file hashes, so a checkout must not
+# rewrite line endings – otherwise a fresh clone would not recognise the finished demo run.
+runs/** -text
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.mp4  binary
+*.ttf  binary
+*.woff2 binary
+*.pdf  binary
+*.zip  binary

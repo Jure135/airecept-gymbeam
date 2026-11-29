@@ -1,0 +1,147 @@
+[
+  {
+    "slide": 1,
+    "template": "Grid",
+    "width": 1080,
+    "height": 1350,
+    "texts": [
+      {
+        "field": "headline",
+        "text": "Koji okus birate?",
+        "font_size": 75.75,
+        "contrast": 3.1,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          160.91046,
+          176,
+          919.08954,
+          247.7761
+        ]
+      },
+      {
+        "field": "subheadline",
+        "text": "Proteinski čips od slanutka i riže – 21 g proteina na 100 g",
+        "font_size": 40,
+        "contrast": 3.31,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          167.65625,
+          269.7761,
+          912.34375,
+          358.87766
+        ]
+      },
+      {
+        "field": "item1",
+        "text": "Morska sol",
+        "font_size": 35.71875,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          204.50302,
+          657.1322,
+          398.497,
+          690.9771
+        ]
+      },
+      {
+        "field": "item2",
+        "text": "Paprika",
+        "font_size": 35.71875,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          711.3093,
+          657.1322,
+          845.6907,
+          690.9771
+        ]
+      },
+      {
+        "field": "item3",
+        "text": "Čili i limeta",
+        "font_size": 35.71875,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          205.44482,
+          1025.6934,
+          397.55518,
+          1059.5383
+        ]
+      },
+      {
+        "field": "item4",
+        "text": "Kiselo vrhnje i luk",
+        "font_size": 35.71875,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          622.4485,
+          1025.6934,
+          934.5515,
+          1059.5383
+        ]
+      },
+      {
+        "field": "body",
+        "text": "Napišite slovo u komentar",
+        "font_size": 41.625,
+        "contrast": 3.64,
+        "required": 3,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          156,
+          1141.2793,
+          692.14545,
+          1180.7206
+        ]
+      },
+      {
+        "field": "footnote",
+        "text": "Bez soje, glutena i prženja. Izvor vlakana.",
+        "font_size": 23.148438,
+        "contrast": 14.74,
+        "required": 4.5,
+        "overflow": false,
+        "truncated": false,
+        "outside_safe_zone": false,
+        "box": [
+          94,
+          1238.6144,
+          557.0027,
+          1260.5485
+        ]
+      }
+    ],
+    "missing_assets": [],
+    "used_assets": [
+      "A9",
+      "A10",
+      "A11",
+      "A12"
+    ],
+    "logo_drawn": true,
+    "notes": []
+  }
+]

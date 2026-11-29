@@ -1,0 +1,68 @@
+{
+  "post_number": 2,
+  "format": "single_image",
+  "title": "Koji okus birate? – proteinski čips A/B/C/D",
+  "slides": [
+    {
+      "index": 1,
+      "template": "grid",
+      "background": "brand_solid",
+      "ai_background_prompt": "",
+      "kicker": "",
+      "headline": "Koji okus **birate**?",
+      "subheadline": "Proteinski čips od slanutka i riže – 21 g proteina na 100 g",
+      "body": "Napišite slovo u komentar",
+      "bullets": [],
+      "items": [
+        {
+          "label": "A",
+          "title": "Morska sol",
+          "text": "",
+          "asset_id": "A9"
+        },
+        {
+          "label": "B",
+          "title": "Paprika",
+          "text": "",
+          "asset_id": "A10"
+        },
+        {
+          "label": "C",
+          "title": "Čili i limeta",
+          "text": "",
+          "asset_id": "A11"
+        },
+        {
+          "label": "D",
+          "title": "Kiselo vrhnje i luk",
+          "text": "",
+          "asset_id": "A12"
+        }
+      ],
+      "badge": "",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [],
+      "product_style": "cutout",
+      "footnote": "Bez soje, glutena i prženja. Izvor vlakana.",
+      "cta": "",
+      "duration_seconds": 0
+    }
+  ],
+  "caption": "Samo jedan smije u košaricu… koji okus birate? 👀\n\nA – morska sol 🧂\nB – paprika 🫑\nC – čili i limeta 🌶️\nD – kiselo vrhnje i luk 🧅\n\nNapišite slovo u komentar 👇 Zanima nas koji okus vodi!\n\nProteinski čips GymBeam hrskava je grickalica od slanutka i riže s proteinima graška, bez soje, glutena i prženja. Izvor je vlakana i sadrži čak 21 g proteina na 100 g čipsa. Pakiranje od 40 g na webu stoji 1,30 € (cijena na dan 29. 11. 2026.) 🔗 Link je u opisu profila.",
+  "hashtags": [
+    "#gymbeamhr",
+    "#gbfit",
+    "#proteinskicips",
+    "#grickalice"
+  ],
+  "alt_text": "Narančasta grafika s pitanjem „Koji okus birate?” i četiri pakiranja GymBeam proteinskog čipsa označena slovima A–D: morska sol, paprika, čili i limeta te kiselo vrhnje i luk.",
+  "calculations": [],
+  "fact_ids_used": [
+    "F23",
+    "F24",
+    "F25",
+    "F26"
+  ],
+  "design_rationale": "Puna narančasta pozadina sa znakom brenda i bijelim karticama čini sliku čitljivom i u malom pregledu feeda; četiri službena pakiranja s velikim slovima A–D pretvaraju objavu u jednostavnu anketu. Pitanje je istaknuto tamnim markerom, a uputa „Napišite slovo u komentar” s ikonom komentara stoji na dnu, gdje pogled završava."
+}

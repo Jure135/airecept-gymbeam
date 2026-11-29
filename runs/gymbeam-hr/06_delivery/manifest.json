@@ -1,0 +1,641 @@
+{
+  "run_id": "gymbeam-hr",
+  "tool_version": "1.0.0",
+  "generated_at": "2026-11-29T21:07:49.0362788+01:00",
+  "brand": "GymBeam Hrvatska",
+  "instagram": "https://www.instagram.com/gymbeamhr/",
+  "llm": {
+    "provider": "agent",
+    "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+    "effort": "high"
+  },
+  "images": {
+    "provider": "procedural"
+  },
+  "phases": [
+    {
+      "name": "brief",
+      "status": "Done",
+      "duration_ms": 22,
+      "wait_ms": 0,
+      "executions": 1
+    },
+    {
+      "name": "research",
+      "status": "Done",
+      "duration_ms": 11008,
+      "wait_ms": 0,
+      "executions": 3
+    },
+    {
+      "name": "analysis",
+      "status": "Done",
+      "duration_ms": 134,
+      "wait_ms": 0,
+      "executions": 3
+    },
+    {
+      "name": "plan",
+      "status": "Done",
+      "duration_ms": 244,
+      "wait_ms": 0,
+      "executions": 2
+    },
+    {
+      "name": "create",
+      "status": "Done",
+      "duration_ms": 109692,
+      "wait_ms": 0,
+      "executions": 10
+    },
+    {
+      "name": "review",
+      "status": "Done",
+      "duration_ms": 105634,
+      "wait_ms": 0,
+      "executions": 13
+    },
+    {
+      "name": "deliver",
+      "status": "Running",
+      "duration_ms": 186,
+      "wait_ms": 0,
+      "executions": 3
+    }
+  ],
+  "llm_calls": [
+    {
+      "name": "02_analysis",
+      "phase": "analysis",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "a2a8b6deb07fb969daf713d2a8529f8b3961ab608086492f6073c0d804e7ccff",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 135915,
+      "issued_at": "2026-11-29T20:31:20.7600186+01:00",
+      "completed_at": "2026-11-29T20:33:38.2085202+01:00"
+    },
+    {
+      "name": "03_plan",
+      "phase": "plan",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "a2223a5da7fcede5abaa7395ece690ec5aac5bc509250a01b4e6f33de54d9f53",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 73530,
+      "issued_at": "2026-11-29T20:33:38.3345434+01:00",
+      "completed_at": "2026-11-29T20:34:54.3814959+01:00"
+    },
+    {
+      "name": "04_create_post1",
+      "phase": "create",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "925f64e6b2de9cd75f43d2483345c352fc3179862940171264d339a4f6e05c0b",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 72200,
+      "issued_at": "2026-11-29T20:40:58.2857403+01:00",
+      "completed_at": "2026-11-29T20:41:09.7609793+01:00"
+    },
+    {
+      "name": "04_create_post2",
+      "phase": "create",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "0c7faa61895b6c124229ea05993a86620184b3d09fca24b6d49d1e280e9396d2",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 85000,
+      "issued_at": "2026-11-29T20:41:13.0701944+01:00",
+      "completed_at": "2026-11-29T20:41:28.1367389+01:00"
+    },
+    {
+      "name": "04_create_post3",
+      "phase": "create",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "924fc41438cc3ce945e9fe991fa0a483369ed387c93c51fdee1352bb3c45cdbd",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 61158,
+      "issued_at": "2026-11-29T20:41:28.5899937+01:00",
+      "completed_at": "2026-11-29T20:43:11.2373948+01:00"
+    },
+    {
+      "name": "05_review_post1_r2",
+      "phase": "review",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "bbc913efb28fc8b8e5926d34199ff24916abd28a8a2d77529d9498fdb9484d5a",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 136666,
+      "issued_at": "2026-11-29T20:47:08.6585766+01:00",
+      "completed_at": "2026-11-29T20:49:34.4113228+01:00"
+    },
+    {
+      "name": "05_review_post1_r1",
+      "phase": "review",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "716ffcbcd57830ab1357b1ba443ac4976a26d433c659e0eac744e846a78e381f",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 48957,
+      "issued_at": "2026-11-29T20:48:18.5589631+01:00",
+      "completed_at": "2026-11-29T20:49:12.6060514+01:00"
+    },
+    {
+      "name": "05_review_post2_r1",
+      "phase": "review",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "14f343d0e9f6e10b68fd8bd68daceb8b9ee60e8e577bc02fe4494a90ddab300d",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 21796,
+      "issued_at": "2026-11-29T20:50:41.878442+01:00",
+      "completed_at": "2026-11-29T20:51:11.5144084+01:00"
+    },
+    {
+      "name": "05_review_post3_r1",
+      "phase": "review",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "67aaa53fc08c35efe62ce81c97a999f1fc09d55a6d5d56f34681a1f5b987417a",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 37296,
+      "issued_at": "2026-11-29T20:55:13.3351083+01:00",
+      "completed_at": "2026-11-29T20:56:02.2956564+01:00"
+    },
+    {
+      "name": "05_review_post3_r2",
+      "phase": "review",
+      "provider": "agent",
+      "model": "claude-opus-5-5 via Claude Code (agent bridge)",
+      "request_hash": "55b8cebddb66f14f30992a58299134345d481634ae305f27377776947a3e125b",
+      "status": "ok",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "cache_creation_tokens": 0,
+      "duration_ms": 20134,
+      "issued_at": "2026-11-29T20:56:06.0293907+01:00",
+      "completed_at": "2026-11-29T20:56:41.7700915+01:00"
+    }
+  ],
+  "generations": [
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3622,
+      "at": "2026-11-29T20:36:11.8540627+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3739,
+      "at": "2026-11-29T20:40:16.0975122+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3184,
+      "at": "2026-11-29T20:41:13.0050742+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3880,
+      "at": "2026-11-29T20:41:28.099562+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 417,
+      "at": "2026-11-29T20:41:28.5627741+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3774,
+      "at": "2026-11-29T20:41:42.9840084+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 824,
+      "at": "2026-11-29T20:41:43.8488256+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 4018,
+      "at": "2026-11-29T20:43:10.5497657+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 609,
+      "at": "2026-11-29T20:43:11.2165919+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 4148,
+      "at": "2026-11-29T20:43:15.3957526+01:00"
+    },
+    {
+      "name": "post3 reel",
+      "kind": "video",
+      "provider": "skia+ffmpeg",
+      "duration_ms": 100432,
+      "at": "2026-11-29T20:44:55.8281752+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3471,
+      "at": "2026-11-29T20:47:08.604766+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 2919,
+      "at": "2026-11-29T20:48:18.4534357+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3803,
+      "at": "2026-11-29T20:49:12.5044862+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 2694,
+      "at": "2026-11-29T20:49:15.3333099+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3468,
+      "at": "2026-11-29T20:49:29.9808918+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 4042,
+      "at": "2026-11-29T20:49:34.2935402+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 801,
+      "at": "2026-11-29T20:49:35.2831493+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3670,
+      "at": "2026-11-29T20:50:38.0092544+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 2872,
+      "at": "2026-11-29T20:50:41.0683358+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 681,
+      "at": "2026-11-29T20:50:41.7959878+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3150,
+      "at": "2026-11-29T20:51:07.916846+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 2858,
+      "at": "2026-11-29T20:51:10.985547+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 433,
+      "at": "2026-11-29T20:51:11.4726465+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 4023,
+      "at": "2026-11-29T20:51:15.5572503+01:00"
+    },
+    {
+      "name": "post3 reel",
+      "kind": "video",
+      "provider": "skia+ffmpeg",
+      "duration_ms": 82425,
+      "at": "2026-11-29T20:52:37.9827285+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3344,
+      "at": "2026-11-29T20:54:11.1105603+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 2647,
+      "at": "2026-11-29T20:54:14.0089016+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 426,
+      "at": "2026-11-29T20:54:14.4811645+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 4194,
+      "at": "2026-11-29T20:54:18.7062604+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3850,
+      "at": "2026-11-29T20:54:22.6183225+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3090,
+      "at": "2026-11-29T20:55:05.5802341+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3080,
+      "at": "2026-11-29T20:55:08.8002427+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 479,
+      "at": "2026-11-29T20:55:09.3242705+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3904,
+      "at": "2026-11-29T20:55:13.2546482+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3234,
+      "at": "2026-11-29T20:55:54.9568976+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 2623,
+      "at": "2026-11-29T20:55:57.8319779+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 434,
+      "at": "2026-11-29T20:55:58.3083631+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3905,
+      "at": "2026-11-29T20:56:02.2421253+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3661,
+      "at": "2026-11-29T20:56:05.969926+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3123,
+      "at": "2026-11-29T20:56:30.3341996+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3057,
+      "at": "2026-11-29T20:56:33.5850177+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 410,
+      "at": "2026-11-29T20:56:34.0417022+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3949,
+      "at": "2026-11-29T20:56:38.019788+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3642,
+      "at": "2026-11-29T20:56:41.7107448+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3709,
+      "at": "2026-11-29T20:56:45.4894599+01:00"
+    },
+    {
+      "name": "post3 reel",
+      "kind": "video",
+      "provider": "skia+ffmpeg",
+      "duration_ms": 72086,
+      "at": "2026-11-29T20:57:57.5763093+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 4573,
+      "at": "2026-11-29T21:01:49.497769+01:00"
+    },
+    {
+      "name": "post1 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 4637,
+      "at": "2026-11-29T21:01:54.4424883+01:00"
+    },
+    {
+      "name": "post2 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 478,
+      "at": "2026-11-29T21:01:54.9725106+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 4579,
+      "at": "2026-11-29T21:01:59.5841072+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3939,
+      "at": "2026-11-29T21:02:03.5818529+01:00"
+    },
+    {
+      "name": "post3 slides",
+      "kind": "render",
+      "provider": "skia",
+      "duration_ms": 3723,
+      "at": "2026-11-29T21:02:07.3797949+01:00"
+    },
+    {
+      "name": "post3 reel",
+      "kind": "video",
+      "provider": "skia+ffmpeg",
+      "duration_ms": 82927,
+      "at": "2026-11-29T21:03:30.3069904+01:00"
+    }
+  ],
+  "posts": [
+    {
+      "number": 1,
+      "format": "Carousel",
+      "goal": "Education",
+      "folder": "Objava_1_karusel",
+      "media": [
+        "Objava_1_karusel/objava1_slajd_01.png",
+        "Objava_1_karusel/objava1_slajd_02.png",
+        "Objava_1_karusel/objava1_slajd_03.png",
+        "Objava_1_karusel/objava1_slajd_04.png",
+        "Objava_1_karusel/objava1_slajd_05.png",
+        "Objava_1_karusel/objava1_slajd_06.png",
+        "Objava_1_karusel/objava1_slajd_07.png",
+        "Objava_1_karusel/objava1_slajd_08.png"
+      ],
+      "video": null
+    },
+    {
+      "number": 2,
+      "format": "SingleImage",
+      "goal": "Engagement",
+      "folder": "Objava_2_slika",
+      "media": [
+        "Objava_2_slika/objava2_slajd_01.png"
+      ],
+      "video": null
+    },
+    {
+      "number": 3,
+      "format": "Reel",
+      "goal": "PurchaseIntent",
+      "folder": "Objava_3_reel-video",
+      "media": [
+        "Objava_3_reel-video/kadar_01.png",
+        "Objava_3_reel-video/kadar_02.png",
+        "Objava_3_reel-video/kadar_03.png",
+        "Objava_3_reel-video/kadar_04.png",
+        "Objava_3_reel-video/kadar_05.png"
+      ],
+      "video": "Objava_3_reel-video/objava3_reel.mp4"
+    }
+  ]
+}

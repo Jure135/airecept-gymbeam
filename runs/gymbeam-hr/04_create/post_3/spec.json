@@ -1,0 +1,139 @@
+{
+  "post_number": 3,
+  "format": "reel",
+  "title": "24 dana, 24 iznenađenja – adventski kalendar prije 1. prosinca",
+  "slides": [
+    {
+      "index": 1,
+      "template": "cover",
+      "background": "festive",
+      "ai_background_prompt": "",
+      "kicker": "GymBeam adventski kalendar",
+      "headline": "Prvi prozorčić: **1. prosinca**",
+      "subheadline": "24 dana, 24 iznenađenja",
+      "body": "",
+      "bullets": [],
+      "items": [],
+      "badge": "",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [
+        "A18"
+      ],
+      "product_style": "cutout",
+      "footnote": "",
+      "cta": "",
+      "duration_seconds": 3.2
+    },
+    {
+      "index": 2,
+      "template": "stat",
+      "background": "festive",
+      "ai_background_prompt": "",
+      "kicker": "Iza vratašca",
+      "headline": "",
+      "subheadline": "",
+      "body": "Jedno iznenađenje za svaki dan do Badnjaka.",
+      "bullets": [],
+      "items": [],
+      "badge": "",
+      "stat_value": "24",
+      "stat_label": "proizvoda marke GymBeam",
+      "asset_ids": [
+        "A20"
+      ],
+      "product_style": "cutout",
+      "footnote": "",
+      "cta": "",
+      "duration_seconds": 3.2
+    },
+    {
+      "index": 3,
+      "template": "fact",
+      "background": "festive",
+      "ai_background_prompt": "",
+      "kicker": "",
+      "headline": "Što se krije **iza vratašca**?",
+      "subheadline": "",
+      "body": "",
+      "bullets": [
+        "Proteinske pločice i grickalice",
+        "Uzorci i vitamini",
+        "Shotovi i shaker"
+      ],
+      "items": [],
+      "badge": "",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [
+        "A21"
+      ],
+      "product_style": "card",
+      "footnote": "",
+      "cta": "",
+      "duration_seconds": 3.4
+    },
+    {
+      "index": 4,
+      "template": "stat",
+      "background": "festive",
+      "ai_background_prompt": "",
+      "kicker": "Cijena na webu",
+      "headline": "",
+      "subheadline": "",
+      "body": "Idealan dar – ograničen broj komada.",
+      "bullets": [],
+      "items": [],
+      "badge": "",
+      "stat_value": "81,95 €",
+      "stat_label": "za 24 proizvoda u jednom pakiranju",
+      "asset_ids": [
+        "A22"
+      ],
+      "product_style": "cutout",
+      "footnote": "Cijena na gymbeam.hr 29. 11. 2026.",
+      "cta": "",
+      "duration_seconds": 3.4
+    },
+    {
+      "index": 5,
+      "template": "cta",
+      "background": "brand_solid",
+      "ai_background_prompt": "",
+      "kicker": "",
+      "headline": "Osigurajte **svoj kalendar**",
+      "subheadline": "",
+      "body": "Idealan dar za svakoga tko trenira.",
+      "bullets": [],
+      "items": [],
+      "badge": "",
+      "stat_value": "",
+      "stat_label": "",
+      "asset_ids": [
+        "A18"
+      ],
+      "product_style": "cutout",
+      "footnote": "",
+      "cta": "Link u opisu profila",
+      "duration_seconds": 3.4
+    }
+  ],
+  "caption": "Prvi prozorčić otvara se 1. prosinca – je li Vaš kalendar spreman? 🎄\n\nGymBeam adventski kalendar skriva 24 proizvoda marke GymBeam: proteinske pločice i grickalice, uzorke, vitamine, shotove i shaker 💪 Jedno iznenađenje za svaki dan do Badnjaka ✨\n\n🎁 Idealan dar – ograničen broj komada\n💶 Cijena na webu: 81,95 € (29. 11. 2026.)\n\n🔗 Osigurajte svoj na linku u opisu profila!",
+  "hashtags": [
+    "#gymbeamhr",
+    "#gbfit",
+    "#adventskikalendar",
+    "#poklon",
+    "#christmas"
+  ],
+  "alt_text": "Animirani reel: tamnozelena blagdanska pozadina sa zvjezdicama, natpis „Prvi prozorčić otvara se 1. prosinca” i kutija GymBeam adventskog kalendara MERRY FITMAS.",
+  "calculations": [],
+  "fact_ids_used": [
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33"
+  ],
+  "design_rationale": "Scene 1–4 koriste blagdansku pozadinu u tamnozelenoj boji preuzetoj s aktualnog pakiranja MERRY FITMAS (A18) uz narančaste i ružičasto-bež akcente, a završna scena prelazi na punu narančastu brenda kao jasan potpis i poziv na akciju. Svaka scena nosi jednu ideju s malo teksta i animiranim ulaskom elemenata, a proizvod je uvijek službena slika aktualnog pakiranja (zatvorena kutija A18/A22, otvoreni kalendar A20, lifestyle A21)."
+}

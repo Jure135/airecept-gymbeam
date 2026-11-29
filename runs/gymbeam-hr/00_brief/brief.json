@@ -1,0 +1,47 @@
+{
+  "brand_name": "GymBeam Hrvatska",
+  "instagram_handle": "gymbeamhr",
+  "website_url": "https://gymbeam.hr/",
+  "why_this_brand": "Preporučeni brend iz zadatka. Velik i vrlo aktivan hrvatski profil (42,2 tis. pratitelja, ~1,7 objava dnevno) s jasnim vizualnim identitetom (narančasta, crni logo, font Inter) i webshopom sa strukturiranim podacima (cijene, FAQ, službene fotografije proizvoda) – idealan za recept koji ne smije izmišljati činjenice i mora čuvati izgled pakiranja.",
+  "product_urls": [
+    "https://gymbeam.hr/protein-just-whey-gymbeam.html",
+    "https://gymbeam.hr/proteinski-chips-gymbeam.html",
+    "https://gymbeam.hr/advent-kalendar-gymbeam.html"
+  ],
+  "extra_urls": [],
+  "audience": "Rekreativci i fitness entuzijasti od 18 do 40 godina u Hrvatskoj (žene i muškarci) koji kupuju prehranu, opremu i odjeću online. Cijene im znače (komentari o cijeni proteina), vole praktične savjete, recepte i sezonske poklone.",
+  "goals": [
+    "Objava 1: edukacija – korisna objava koju ljudi spremaju (metrika: spremanja)",
+    "Objava 2: angažman – što više komentara i reakcija (metrika: komentari)",
+    "Objava 3: interes za kupnju sezonskog proizvoda – Adventski kalendar prije 1. prosinca (metrika: klikovi na link / posjeti profilu)"
+  ],
+  "preferred_formats": [],
+  "inspiration": "Postojeće objave @gymbeamhr: reelsi s kreatorima, prekrivni tekst bijelim podebljanim slovima, narančasto-bijele promo grafike; službene promo slike proizvoda na narančastoj pozadini s velikim znakom brenda; edukativni karuseli fitness brendova (jedna tvrdnja po slajdu, jasna hijerarhija, CTA za spremanje).",
+  "constraints": "Persiranje (Vi), kao u postojećim opisima. Ne izmišljati svojstva, cijene ni izjave stvarnih osoba. Koristiti samo službene slike proizvoda (pakiranje, logo i etiketa moraju ostati točni). Bez zdravstvenih tvrdnji izvan službenih opisa. Najviše 5 hashtagova. Emojiji samo u opisu objave, ne u slikama.",
+  "campaign_context": "Objave su planirane za ponedjeljak 30. 11. 2026. i sljedeće dane, odmah nakon Black Fridaya. Adventski kalendari otvaraju se od 1. prosinca (1. 12. 2026. je utorak): 24 prozorčića do Badnjaka. Blagdanska sezona poklona.",
+  "planned_publish_date": "2026-11-30",
+  "language": "hr",
+  "post_count": 3,
+  "inputs": [
+    {
+      "kind": "instagram_observations",
+      "path": "00_brief/inputs/instagram_observations.json",
+      "description": "Ručno prikupljena opažanja 12 objava (poveznice, opisi, reakcije), 29. 11. 2026."
+    },
+    {
+      "kind": "instagram_screenshot",
+      "path": "00_brief/inputs/instagram/ig_grid_1_vrh_profila.jpg",
+      "description": "Mreža objava – vrh profila"
+    },
+    {
+      "kind": "instagram_screenshot",
+      "path": "00_brief/inputs/instagram/ig_grid_2_sredina.jpg",
+      "description": "Mreža objava – sredina"
+    },
+    {
+      "kind": "instagram_screenshot",
+      "path": "00_brief/inputs/instagram/ig_grid_3_dno.jpg",
+      "description": "Mreža objava – dno javno vidljivog dijela"
+    }
+  ]
+}
