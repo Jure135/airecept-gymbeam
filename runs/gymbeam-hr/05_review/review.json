@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-11-29T21:01:44.8217428+01:00",
+  "reviewed_at": "2026-11-30T18:04:59.9319999+01:00",
   "posts": [
     {
       "post_number": 1,
@@ -19,8 +19,24 @@
               "severity": "minor",
               "slide": 1,
               "category": "layout",
-              "description": "Naslov od šest riječi lomi se u tri reda pa je font manji nego što hook na naslovnom slajdu zaslužuje; donja lijeva trećina ostaje prazna.",
-              "fix": "Skratiti naslov na „Što je u **jednoj mjerici**?” – iste poruke, veća slova i jači „thumb-stop”.",
+              "description": "Naslov od šest riječi puni cijelu širinu pa su slova hooka manja nego što naslovni slajd dopušta.",
+              "fix": "Skratiti na „Što je u **jednoj mjerici**?” – ista poruka, veća slova i jači „thumb-stop”; alt tekst uskladiti s naslovom.",
+              "fixed": true
+            },
+            {
+              "severity": "minor",
+              "slide": 3,
+              "category": "layout",
+              "description": "Slajdovi 3 i 4 nemaju prikaz proizvoda, donja polovica ostaje prazna, a niz slajdova gubi kontinuitet (2, 5, 6 i 7 imaju pakiranje).",
+              "fix": "Dodati službeni packshot A6 (izrez) na slajdove 3 i 4.",
+              "fixed": true
+            },
+            {
+              "severity": "minor",
+              "slide": 6,
+              "category": "language",
+              "description": "Naslov drugog koraka „Dodajte 200–300 ml tekućine” lomi se tako da „tekućine” ostaje sama u retku.",
+              "fix": "Naslov „Dodajte 200–300 ml”, a u tekstu „Vode ili mlijeka – s mlijekom je tekstura kremastija.” (F17).",
               "fixed": true
             },
             {
@@ -28,13 +44,13 @@
               "slide": 7,
               "category": "language",
               "description": "Rečenica „…a od 1000 g 39,95 €, odnosno 1,20 € po mjerici” je dvosmislena – nije jasno odnosi li se 1,20 € na pakiranje od 1000 g.",
-              "fix": "Razdvojiti u dvije rečenice: „Pakiranje od 2000 g stoji 73,95 €. Ono od 1000 g (39,95 €) izlazi 1,20 € po mjerici.”",
+              "fix": "Dvije rečenice: „Pakiranje od 2000 g stoji 73,95 €. Ono od 1000 g (39,95 €) izlazi 1,20 € po mjerici.”",
               "fixed": true
             }
           ],
           "model_approved": true,
           "spec_changed": true,
-          "summary": "Karusel je dosljedan brendu (narančasta #FF4100, bijeli logo, Inter, službeni packshotovi Just Whey 2 kg i 500 g), sve brojke su provjerene u činjenicama, a oba izračuna cijene po mjerici su točna. Skraćen je naslov naslovnog slajda radi jačeg hooka i pojašnjena rečenica o cijeni na slajdu 7; blokirajućih ni većih problema nema."
+          "summary": "Karusel je dosljedan brendu (narančasta #FF4100, bijeli logo, Inter, službeni packshotovi Just Whey 2 kg i 500 g), izrezi su čisti, bilješke čitljive, sve brojke su u činjenicama, a oba izračuna cijene po mjerici su točna. Skraćen je naslov naslovnice, slajdovi 3 i 4 dobili su pakiranje, drugi korak pripreme stane u jedan redak, a rečenica o cijeni na slajdu 7 je jednoznačna. Blokirajućih ni većih problema nema."
         },
         {
           "round": 2,
@@ -49,7 +65,7 @@
           "model_issues": [],
           "model_approved": true,
           "spec_changed": false,
-          "summary": "Skraćeni naslov sada stoji u tri reda većim slovima, naljepnica „22,5 g proteina” sjedi na ramenu pakiranja ispod naslova, a rečenica o cijeni na slajdu 7 je jednoznačna. Automatske provjere su čiste; karusel je spreman za objavu."
+          "summary": "Skraćeni naslov stoji u tri reda velikim slovima i ne dodiruje oznaku iznad sebe, naljepnica „22,5 g proteina” sjedi na ramenu pakiranja ispod naslova i ne prekriva etiketu. Pakiranje Just Whey sada je na svakom slajdu pa karusel djeluje kao cjelina, redci su ujednačeni, a rečenica o cijeni na slajdu 7 je jednoznačna. Automatske provjere su čiste; karusel je spreman za objavu."
         }
       ],
       "human_revisions": [],
@@ -111,6 +127,7 @@
       },
       "final_render_issues": [],
       "final_platform_issues": [],
+      "audio": "",
       "approval": "automatski: sve provjere prošle (neinteraktivno izvođenje – ljudsko odobrenje preko human_feedback.json)"
     },
     {
@@ -126,19 +143,10 @@
             "copy_quality": 9,
             "goal_fit": 9
           },
-          "model_issues": [
-            {
-              "severity": "minor",
-              "slide": 1,
-              "category": "accuracy",
-              "description": "Na službenoj fotografiji vrećice „čili i limeta” (A11) ostao je svijetlosivi trag sjene s podloge u donjem lijevom kutu; na bijeloj kartici jedva je vidljiv.",
-              "fix": "Nije potrebna izmjena – pakiranje i etiketa su točni; ako želimo savršen izrez, za sljedeće izvođenje koristiti fotografiju bez sjene ili ručno očistiti masku.",
-              "fixed": false
-            }
-          ],
+          "model_issues": [],
           "model_approved": true,
           "spec_changed": false,
-          "summary": "Jedna jasna slika: pitanje „Koji okus birate?” s tamnim markerom, četiri službena pakiranja označena slovima A–D i uputa za komentar jednim slovom. Brojke (21 g proteina na 100 g; cijena u opisu s datumom) su provjerene, bilješka je na tamnoj podlozi čitljiva. Objava je spremna; preostala je samo kozmetička sitnica na fotografiji jednog pakiranja."
+          "summary": "Jedna jasna slika: pitanje „Koji okus birate?” s tamnim markerom, četiri službena pakiranja označena slovima A–D i uputa za komentar jednim slovom. Marker više ne dodiruje susjednu riječ ni upitnik, a pakiranje „čili i limeta” centrirano je i bez sivog traga sjene s fotografije. Brojke (21 g proteina na 100 g; cijena u opisu s datumom) su provjerene, bilješka je čitljiva. Objava je spremna."
         }
       ],
       "human_revisions": [],
@@ -162,6 +170,7 @@
       },
       "final_render_issues": [],
       "final_platform_issues": [],
+      "audio": "",
       "approval": "automatski: sve provjere prošle (neinteraktivno izvođenje – ljudsko odobrenje preko human_feedback.json)"
     },
     {
@@ -190,7 +199,7 @@
               "severity": "major",
               "slide": 1,
               "category": "layout",
-              "description": "Naslov „Prvi prozorčić otvara se 1. prosinca” zauzima četiri reda pa je hero proizvod u prvoj sekundi malen u donjem dijelu kadra – slabiji „thumb-stop” za kupovni cilj.",
+              "description": "Naslov „Prvi prozorčić otvara se 1. prosinca” zauzima četiri reda pa je proizvod u prvoj sekundi malen u donjem dijelu kadra – slabiji „thumb-stop” za kupovni cilj.",
               "fix": "Skratiti na „Prvi prozorčić: **1. prosinca**” – poruka i datum ostaju, a kutija dobiva znatno više prostora.",
               "fixed": true
             },
@@ -201,11 +210,19 @@
               "description": "„Osigurajte svoj na vrijeme” bez imenice zvuči nedovršeno izvan konteksta.",
               "fix": "„Osigurajte **svoj kalendar**” – jasan poziv na akciju uz pill „Link u opisu profila”.",
               "fixed": true
+            },
+            {
+              "severity": "minor",
+              "slide": 0,
+              "category": "other",
+              "description": "Alt tekst navodi naslov koji se skraćuje i ne spominje da reel ima zvuk.",
+              "fix": "Uskladiti alt tekst sa završnim natpisima i navesti da je podloga instrumentalna, bez govora.",
+              "fixed": true
             }
           ],
           "model_approved": true,
           "spec_changed": true,
-          "summary": "Reel dosljedno koristi tamnozelenu boju s aktualnog pakiranja MERRY FITMAS uz narančastu brenda, a svi podaci (24 proizvoda, sadržaj, cijena 81,95 € s datumom, „ograničen broj komada”) dolaze iz službenog opisa; datum je točno formuliran kao otvaranje prvog prozorčića. Dorađene su prva i završna scena kako bi proizvod bio veći i potpuno vidljiv (bez prekrivanja logotipa na pakiranju) te kako bi CTA bio jasan."
+          "summary": "Reel dosljedno koristi tamnozelenu boju s aktualnog pakiranja MERRY FITMAS uz narančastu brenda, izrezi kutije su čisti i s prirodnom sjenom, a svi podaci (24 proizvoda, sadržaj, cijena 81,95 € s datumom, „ograničen broj komada”) dolaze iz službenog opisa; datum je točno formuliran kao otvaranje prvog prozorčića. Dorađene su prva i završna scena kako bi proizvod bio veći i potpuno vidljiv te kako bi CTA bio jasan, a alt tekst usklađen je s natpisima i zvukom."
         },
         {
           "round": 2,
@@ -220,7 +237,7 @@
           "model_issues": [],
           "model_approved": true,
           "spec_changed": false,
-          "summary": "Nakon dorade hero kutija MERRY FITMAS u prvoj sceni je znatno veća, završna scena prikazuje cijelo pakiranje bez prekrivanja logotipa, a CTA „Osigurajte svoj kalendar” je jednoznačan. Donja trećina kadrova namjerno ostaje mirna (zona Instagramova sučelja za reelse). Automatske provjere su čiste – reel je spreman."
+          "summary": "Nakon dorade kutija MERRY FITMAS u prvoj sceni je znatno veća, treća scena ima veliku lifestyle sliku ispod popisa, a završna scena prikazuje cijelo pakiranje bez prekrivanja logotipa uz jednoznačan CTA „Osigurajte svoj kalendar”. Tekst je čist od zvjezdica pozadine, a donja trećina kadrova namjerno ostaje mirna (zona Instagramova sučelja za reelse). Automatske provjere su čiste – reel je spreman."
         }
       ],
       "human_revisions": [],
@@ -239,7 +256,8 @@
           "81,95 (slajd 0, caption)",
           "29 (slajd 0, caption)",
           "11 (slajd 0, caption)",
-          "2026 (slajd 0, caption)"
+          "2026 (slajd 0, caption)",
+          "81,95 (slajd 0, alt_text)"
         ],
         "structural_numbers": [
           "1 (slajd 1, headline)",
@@ -252,6 +270,7 @@
       },
       "final_render_issues": [],
       "final_platform_issues": [],
+      "audio": "AAC stereo 48 kHz, −14,1 LUFS, vršna razina −1,5 dBTP",
       "approval": "automatski: sve provjere prošle (neinteraktivno izvođenje – ljudsko odobrenje preko human_feedback.json)"
     }
   ]

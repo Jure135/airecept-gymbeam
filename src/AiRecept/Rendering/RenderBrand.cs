@@ -102,7 +102,7 @@ public sealed class AssetLibrary : IDisposable
         SKImage img;
         if (useCutout)
         {
-            var cutPath = Path.Combine(_cutoutDir, asset.Id + ".png");
+            var cutPath = Path.Combine(_cutoutDir, $"{asset.Id}.v{ImageOps.CutoutVersion}.png");
             if (!File.Exists(cutPath))
             {
                 var sw = System.Diagnostics.Stopwatch.StartNew();

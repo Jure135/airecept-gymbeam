@@ -12,8 +12,24 @@
       "severity": "minor",
       "slide": 1,
       "category": "layout",
-      "description": "Naslov od šest riječi lomi se u tri reda pa je font manji nego što hook na naslovnom slajdu zaslužuje; donja lijeva trećina ostaje prazna.",
-      "fix": "Skratiti naslov na „Što je u **jednoj mjerici**?” – iste poruke, veća slova i jači „thumb-stop”.",
+      "description": "Naslov od šest riječi puni cijelu širinu pa su slova hooka manja nego što naslovni slajd dopušta.",
+      "fix": "Skratiti na „Što je u **jednoj mjerici**?” – ista poruka, veća slova i jači „thumb-stop”; alt tekst uskladiti s naslovom.",
+      "fixed": true
+    },
+    {
+      "severity": "minor",
+      "slide": 3,
+      "category": "layout",
+      "description": "Slajdovi 3 i 4 nemaju prikaz proizvoda, donja polovica ostaje prazna, a niz slajdova gubi kontinuitet (2, 5, 6 i 7 imaju pakiranje).",
+      "fix": "Dodati službeni packshot A6 (izrez) na slajdove 3 i 4.",
+      "fixed": true
+    },
+    {
+      "severity": "minor",
+      "slide": 6,
+      "category": "language",
+      "description": "Naslov drugog koraka „Dodajte 200–300 ml tekućine” lomi se tako da „tekućine” ostaje sama u retku.",
+      "fix": "Naslov „Dodajte 200–300 ml”, a u tekstu „Vode ili mlijeka – s mlijekom je tekstura kremastija.” (F17).",
       "fixed": true
     },
     {
@@ -21,12 +37,12 @@
       "slide": 7,
       "category": "language",
       "description": "Rečenica „…a od 1000 g 39,95 €, odnosno 1,20 € po mjerici” je dvosmislena – nije jasno odnosi li se 1,20 € na pakiranje od 1000 g.",
-      "fix": "Razdvojiti u dvije rečenice: „Pakiranje od 2000 g stoji 73,95 €. Ono od 1000 g (39,95 €) izlazi 1,20 € po mjerici.”",
+      "fix": "Dvije rečenice: „Pakiranje od 2000 g stoji 73,95 €. Ono od 1000 g (39,95 €) izlazi 1,20 € po mjerici.”",
       "fixed": true
     }
   ],
   "approved": true,
-  "summary": "Karusel je dosljedan brendu (narančasta #FF4100, bijeli logo, Inter, službeni packshotovi Just Whey 2 kg i 500 g), sve brojke su provjerene u činjenicama, a oba izračuna cijene po mjerici su točna. Skraćen je naslov naslovnog slajda radi jačeg hooka i pojašnjena rečenica o cijeni na slajdu 7; blokirajućih ni većih problema nema.",
+  "summary": "Karusel je dosljedan brendu (narančasta #FF4100, bijeli logo, Inter, službeni packshotovi Just Whey 2 kg i 500 g), izrezi su čisti, bilješke čitljive, sve brojke su u činjenicama, a oba izračuna cijene po mjerici su točna. Skraćen je naslov naslovnice, slajdovi 3 i 4 dobili su pakiranje, drugi korak pripreme stane u jedan redak, a rečenica o cijeni na slajdu 7 je jednoznačna. Blokirajućih ni većih problema nema.",
   "spec_changed": true,
   "revised_spec": {
     "post_number": 1,
@@ -91,8 +107,10 @@
         "badge": "",
         "stat_value": "",
         "stat_label": "",
-        "asset_ids": [],
-        "product_style": "none",
+        "asset_ids": [
+          "A6"
+        ],
+        "product_style": "cutout",
         "footnote": "Izvor: gymbeam.hr, opis i FAQ proizvoda",
         "cta": "",
         "duration_seconds": 0
@@ -115,8 +133,10 @@
         "badge": "",
         "stat_value": "",
         "stat_label": "",
-        "asset_ids": [],
-        "product_style": "none",
+        "asset_ids": [
+          "A6"
+        ],
+        "product_style": "cutout",
         "footnote": "Napomena: Just Whey nije proizvod bez laktoze.",
         "cta": "",
         "duration_seconds": 0
@@ -167,8 +187,8 @@
           },
           {
             "label": "2",
-            "title": "Dodajte 200–300 ml tekućine",
-            "text": "Vodu ili mlijeko – s mlijekom je tekstura kremastija.",
+            "title": "Dodajte 200–300 ml",
+            "text": "Vode ili mlijeka – s mlijekom je tekstura kremastija.",
             "asset_id": ""
           },
           {
@@ -242,7 +262,7 @@
       "#whey",
       "#proteini"
     ],
-    "alt_text": "Narančasta grafika GymBeam s naslovom „Što je zapravo u jednoj mjerici?” i pakiranjem Just Whey Grass-Fed Protein od 2 kg (čokoladni milkshake) uz okruglu naljepnicu „22,5 g proteina”.",
+    "alt_text": "Narančasta grafika GymBeam s naslovom „Što je u jednoj mjerici?” i pakiranjem Just Whey Grass-Fed Protein od 2 kg (čokoladni milkshake) uz okruglu naljepnicu „22,5 g proteina”.",
     "calculations": [
       {
         "display": "1,11 €",

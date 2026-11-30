@@ -66,7 +66,7 @@ public sealed class SlideRenderer
         using var bgBitmap = SKBitmap.FromImage(bg);
         using var surface = SKSurface.Create(new SKImageInfo(Width, h, SKColorType.Rgba8888, SKAlphaType.Premul));
         var report = new SlideReport { Slide = slide.Index, Template = slide.Template.ToString(), Width = Width, Height = h };
-        surface.Canvas.DrawImage(bg, 0, 0);
+        surface.Canvas.DrawImage(bg, 0, 0, SKSamplingOptions.Default);
         DrawForeground(surface.Canvas, post, slide, EffectiveBackground(slide, aiPhoto), double.PositiveInfinity, report, bgBitmap);
         ImageOps.SavePng(surface, outPath);
         return report;
@@ -75,7 +75,7 @@ public sealed class SlideRenderer
     /// <summary>Draws all foreground elements of a slide at time t (∞ = final state).</summary>
     public void DrawForeground(SKCanvas canvas, PostSpec post, SlideSpec slide, BackgroundStyle bg, double t, SlideReport? report, SKBitmap? bgBitmap)
     {
-        var scene = new Scene(canvas, _brand, _assets, post, slide, bg, t, report ?? new SlideReport(), bgBitmap);
+        var scene = new Scene(canvas, _brand, _assets, post, slide, bg, t, report, bgBitmap);
         switch (slide.Template)
         {
             case SlideTemplate.Cover: scene.Cover(); break;
@@ -120,6 +120,7 @@ Feed posts are 1080×1350 (4:5). Story/reel frames are 1080×1920 (9:16) and kee
         private readonly BackgroundStyle _bg;
         private readonly double _t;
         private readonly SlideReport _r;
+        private readonly bool _measure;
         private readonly SKBitmap? _bgBitmap;
         private readonly int _w, _h;
         private readonly bool _story;
@@ -131,9 +132,9 @@ Feed posts are 1080×1350 (4:5). Story/reel frames are 1080×1920 (9:16) and kee
         private readonly SKColor? _marker;
         private readonly bool _lightBg;
 
-        public Scene(SKCanvas c, RenderBrand b, AssetLibrary a, PostSpec p, SlideSpec s, BackgroundStyle bg, double t, SlideReport r, SKBitmap? bgBitmap)
+        public Scene(SKCanvas c, RenderBrand b, AssetLibrary a, PostSpec p, SlideSpec s, BackgroundStyle bg, double t, SlideReport? r, SKBitmap? bgBitmap)
         {
-            _c = c; _b = b; _a = a; _p = p; _s = s; _bg = bg; _t = t; _r = r; _bgBitmap = bgBitmap;
+            _c = c; _b = b; _a = a; _p = p; _s = s; _bg = bg; _t = t; _r = r ?? new SlideReport(); _measure = r is not null; _bgBitmap = bgBitmap;
             _w = Width;
             _h = HeightFor(p.Format);
             _story = IsVertical(p.Format);
@@ -199,6 +200,7 @@ Feed posts are 1080×1350 (4:5). Story/reel frames are 1080×1920 (9:16) and kee
             var l = TextLayout.Fit(text, box, style, _b.Fonts);
             var top = vCenter ? box.MidY - l.Height / 2 : box.Top;
             var drawn = TextLayout.Draw(_c, l, box.Left, top, drawWidth ?? box.Width);
+            if (!_measure) return l;
             // WCAG "large text" (≥ 18 pt, or ≥ 14 pt bold) at phone scale: a 1080 px post is shown ~390 pt wide (×0.36).
             var large = style.Large || l.FontSize >= 52 || (style.Weight >= 700 && l.FontSize >= 39);
             var required = large ? 3.0 : 4.5;
@@ -276,7 +278,7 @@ Feed posts are 1080×1350 (4:5). Story/reel frames are 1080×1920 (9:16) and kee
         {
             var logo = _lightBg ? _b.LogoDark : _b.LogoLight;
             var lh = _story ? 50f : 44f;
-            using (Enter(0))
+            using (_s.Index == 1 ? Enter(0) : new Restore(null)) // stays on screen through every cut of a reel
             {
                 var rect = Draw.Logo(_c, logo, _safe.Left, _safe.Top, lh);
                 _r.LogoDrawn = rect != SKRect.Empty;
@@ -302,7 +304,7 @@ Feed posts are 1080×1350 (4:5). Story/reel frames are 1080×1920 (9:16) and kee
         {
             var box = new SKRect(_safe.Left, bottom - 64, _safe.Right - (_story ? 0 : 0), bottom);
             var color = BestOn(box, FootnoteColor);
-            var achievable = _bgBitmap is null ? 21 : ImageOps.MinContrastInRect(_bgBitmap, box, color.WithAlpha(255));
+            var achievable = _bgBitmap is null ? 21 : ImageOps.MinContrastInRect(_bgBitmap, box, color.WithAlpha(255), 0.01);
             using (Enter(9))
             {
                 var style = new TextStyle { Weight = 600, MaxSize = 24, MinSize = 18, Color = color, LineHeight = 1.2f, MaxLines = 2 };
@@ -329,7 +331,7 @@ Feed posts are 1080×1350 (4:5). Story/reel frames are 1080×1920 (9:16) and kee
         {
             float y = ContentTop + (_story ? 40 : 10);
             if (!string.IsNullOrWhiteSpace(_s.Kicker))
-                using (Enter(1)) y = Draw.Pill(_c, _s.Kicker, _safe.Left, y, _story ? 60 : 54, _pillBg, _pillFg, _b.Fonts).Bottom + 30;
+                using (Enter(1)) y = Draw.Pill(_c, _s.Kicker, _safe.Left, y, _story ? 60 : 54, _pillBg, _pillFg, _b.Fonts).Bottom + 48; // room for carons (Š, Č, Ž)
 
             var hasProduct = _s.AssetIds.Count > 0;
             var headBox = new SKRect(_safe.Left, y, _safe.Right, y + (_story ? 560 : (hasProduct ? 420 : 560)));
@@ -438,11 +440,18 @@ Feed posts are 1080×1350 (4:5). Story/reel frames are 1080×1920 (9:16) and kee
             var footReserve = string.IsNullOrWhiteSpace(_s.Footnote) ? 0 : 74;
             var cardBottom = _safe.Bottom - footReserve - (hasProduct ? (_story ? 300 : 120) : 0);
             var card = new SKRect(_safe.Left, y, _safe.Right, Math.Max(y + 200, cardBottom));
-            using (Enter(3)) CardWithBody(card, hasProduct ? 0.30f : 0f);
+            SKRect drawn;
+            using (Enter(3)) drawn = CardWithBody(card, hasProduct && !_story ? 0.30f : 0f);
 
-            if (hasProduct)
+            if (hasProduct && _story)
             {
-                var size = _story ? 420f : 330f;
+                // tall format: the image gets its own centred area under the card
+                var inset = _safe.Width * 0.10f;
+                ProductIn(_s.AssetIds[0], new SKRect(_safe.Left + inset, drawn.Bottom + 56, _safe.Right - inset, _safe.Bottom - footReserve - 20), 5, 0.2f, 3);
+            }
+            else if (hasProduct)
+            {
+                const float size = 330f;
                 var area = new SKRect(_safe.Right - size + 30, card.Bottom - size * 0.72f, _safe.Right + 40, card.Bottom + size * 0.28f);
                 ProductIn(_s.AssetIds[0], area, 5, 1f, 6);
             }

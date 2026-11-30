@@ -16,9 +16,9 @@
         "outside_safe_zone": false,
         "box": [
           76,
-          270,
-          699.38477,
-          674.05237
+          288,
+          723.621,
+          692.05237
         ]
       },
       {
@@ -32,9 +32,9 @@
         "outside_safe_zone": false,
         "box": [
           76,
-          708.05237,
-          499.3507,
-          854.4921
+          726.05237,
+          460.43433,
+          872.4921
         ]
       }
     ],
@@ -79,7 +79,7 @@
         "box": [
           76,
           523.5394,
-          705.82465,
+          703.6771,
           574.4104
         ]
       },
@@ -102,17 +102,17 @@
       {
         "field": "footnote",
         "text": "Izvor: gymbeam.hr (FAQ), 29. 11. 2026.",
-        "font_size": 23.625,
-        "contrast": 4.56,
+        "font_size": 23.148438,
+        "contrast": 14.74,
         "required": 4.5,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          76,
-          1234.8073,
-          522.75244,
-          1257.1929
+          94,
+          1238.6144,
+          531.7406,
+          1260.5485
         ]
       }
     ],
@@ -141,7 +141,7 @@
         "box": [
           76,
           350.23242,
-          925.7018,
+          634.8546,
           492.40356
         ]
       },
@@ -157,29 +157,31 @@
         "box": [
           122,
           578.40356,
-          927.74084,
-          710.37476
+          679.4673,
+          758.5347
         ]
       },
       {
         "field": "footnote",
         "text": "Izvor: gymbeam.hr, opis i FAQ proizvoda",
-        "font_size": 23.625,
-        "contrast": 4.56,
+        "font_size": 23.148438,
+        "contrast": 14.74,
         "required": 4.5,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          76,
-          1234.8073,
-          541.6709,
-          1257.1929
+          94,
+          1238.6144,
+          550.2774,
+          1260.5485
         ]
       }
     ],
     "missing_assets": [],
-    "used_assets": [],
+    "used_assets": [
+      "A6"
+    ],
     "logo_drawn": true,
     "notes": []
   },
@@ -217,7 +219,7 @@
         "box": [
           196,
           504.01108,
-          924.34686,
+          639.10333,
           583.3672
         ]
       },
@@ -256,22 +258,24 @@
       {
         "field": "footnote",
         "text": "Napomena: Just Whey nije proizvod bez laktoze.",
-        "font_size": 23.625,
-        "contrast": 4.54,
+        "font_size": 23.148438,
+        "contrast": 14.74,
         "required": 4.5,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          76,
-          1234.8073,
-          633.7715,
-          1257.1929
+          94,
+          1238.6144,
+          640.52014,
+          1260.5485
         ]
       }
     ],
     "missing_assets": [],
-    "used_assets": [],
+    "used_assets": [
+      "A6"
+    ],
     "logo_drawn": true,
     "notes": []
   },
@@ -309,7 +313,7 @@
         "box": [
           196,
           504.01108,
-          567.73157,
+          450.85443,
           583.3672
         ]
       },
@@ -357,24 +361,24 @@
         "box": [
           196,
           769.3672,
-          663.12585,
+          535.7595,
           848.72327
         ]
       },
       {
         "field": "footnote",
         "text": "Izvor: gymbeam.hr, 29. 11. 2026.",
-        "font_size": 23.625,
-        "contrast": 10.85,
+        "font_size": 23.148438,
+        "contrast": 14.74,
         "required": 4.5,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          76,
-          1234.8073,
-          449.83563,
-          1257.1929
+          94,
+          1238.6144,
+          460.29468,
+          1260.5485
         ]
       }
     ],
@@ -441,7 +445,7 @@
       },
       {
         "field": "step2_title",
-        "text": "Dodajte 200–300 ml tekućine",
+        "text": "Dodajte 200–300 ml",
         "font_size": 39.5625,
         "contrast": 14.74,
         "required": 3,
@@ -452,12 +456,12 @@
           216,
           449.22903,
           613.34424,
-          537.3561
+          486.71606
         ]
       },
       {
         "field": "step2_text",
-        "text": "Vodu ili mlijeko – s mlijekom je tekstura kremastija.",
+        "text": "Vode ili mlijeka – s mlijekom je tekstura kremastija.",
         "font_size": 33.625,
         "contrast": 14.74,
         "required": 4.5,
@@ -466,9 +470,9 @@
         "outside_safe_zone": false,
         "box": [
           216,
-          549.3561,
-          701.65796,
-          624.2571
+          498.71606,
+          662.77905,
+          573.61707
         ]
       },
       {
@@ -482,9 +486,9 @@
         "outside_safe_zone": false,
         "box": [
           216,
-          658.2571,
+          607.61707,
           538.643,
-          695.7441
+          645.10406
         ]
       },
       {
@@ -498,25 +502,25 @@
         "outside_safe_zone": false,
         "box": [
           216,
-          707.7441,
+          657.10406,
           720.3914,
-          739.6051
+          688.9651
         ]
       },
       {
         "field": "footnote",
         "text": "Izvor: gymbeam.hr (FAQ)",
-        "font_size": 23.625,
-        "contrast": 10.92,
+        "font_size": 23.148438,
+        "contrast": 14.74,
         "required": 4.5,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          76,
-          1234.8073,
-          364.81793,
-          1257.1929
+          94,
+          1238.6144,
+          376.99194,
+          1260.5485
         ]
       }
     ],
@@ -561,7 +565,7 @@
         "box": [
           76,
           523.5394,
-          943.56793,
+          575.8474,
           630.2454
         ]
       },
@@ -577,24 +581,24 @@
         "box": [
           122,
           716.2454,
-          568.3743,
+          523.9151,
           896.3766
         ]
       },
       {
         "field": "footnote",
         "text": "Izračun: cijena ÷ broj mjerica od 30 g. Cijene na gymbeam.hr 29. 11. 2026.",
-        "font_size": 23.625,
-        "contrast": 4.52,
+        "font_size": 23.148438,
+        "contrast": 14.74,
         "required": 4.5,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          76,
-          1234.8073,
-          919.1287,
-          1257.1929
+          94,
+          1238.6144,
+          920.1212,
+          1260.5485
         ]
       }
     ],
@@ -631,15 +635,15 @@
         "field": "body",
         "text": "Pošaljite prijatelju koji uvijek pita koji protein uzeti.",
         "font_size": 40,
-        "contrast": 3.23,
+        "contrast": 3.35,
         "required": 3,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          107.01172,
+          265.21484,
           539.56433,
-          972.9883,
+          814.78516,
           628.6659
         ]
       }

@@ -117,9 +117,8 @@ public static class Draw
             if (rotation != 0) c.RotateDegrees(rotation, rect.MidX, rect.MidY);
             Card(c, rect, SKColors.White, Math.Min(w, h) * 0.06f, 0.25f);
             c.Save();
-            using var clip = new SKPath();
-            clip.AddRoundRect(rect, Math.Min(w, h) * 0.06f, Math.Min(w, h) * 0.06f);
-            c.ClipPath(clip, antialias: true);
+            using var clip = new SKRoundRect(rect, Math.Min(w, h) * 0.06f);
+            c.ClipRoundRect(clip, SKClipOperation.Intersect, antialias: true);
             c.DrawImage(img, rect, ImageOps.HighQuality);
             c.Restore();
             c.Restore();
@@ -155,23 +154,29 @@ public static class Draw
 
     // ------------------------------------------------------------------ icons (simple vector shapes)
 
+    private static void DrawShape(SKCanvas c, SKPathBuilder shape, SKPaint paint)
+    {
+        using var path = shape.Detach();
+        c.DrawPath(path, paint);
+    }
+
     public static void IconBookmark(SKCanvas c, SKRect r, SKColor color, float stroke)
     {
         using var p = new SKPaint { IsAntialias = true, Color = color, Style = SKPaintStyle.Stroke, StrokeWidth = stroke, StrokeJoin = SKStrokeJoin.Round };
-        using var path = new SKPath();
+        using var path = new SKPathBuilder();
         path.MoveTo(r.Left, r.Top + stroke);
         path.LineTo(r.Right, r.Top + stroke);
         path.LineTo(r.Right, r.Bottom);
         path.LineTo(r.MidX, r.Bottom - r.Height * 0.28f);
         path.LineTo(r.Left, r.Bottom);
         path.Close();
-        c.DrawPath(path, p);
+        DrawShape(c, path, p);
     }
 
     public static void IconSend(SKCanvas c, SKRect r, SKColor color, float stroke)
     {
         using var p = new SKPaint { IsAntialias = true, Color = color, Style = SKPaintStyle.Stroke, StrokeWidth = stroke, StrokeJoin = SKStrokeJoin.Round };
-        using var path = new SKPath();
+        using var path = new SKPathBuilder();
         path.MoveTo(r.Left, r.Top + r.Height * 0.1f);
         path.LineTo(r.Right, r.Top);
         path.LineTo(r.Left + r.Width * 0.62f, r.Bottom);
@@ -179,21 +184,21 @@ public static class Draw
         path.Close();
         path.MoveTo(r.Left + r.Width * 0.45f, r.Top + r.Height * 0.52f);
         path.LineTo(r.Right, r.Top);
-        c.DrawPath(path, p);
+        DrawShape(c, path, p);
     }
 
     public static void IconComment(SKCanvas c, SKRect r, SKColor color, float stroke)
     {
         using var p = new SKPaint { IsAntialias = true, Color = color, Style = SKPaintStyle.Stroke, StrokeWidth = stroke, StrokeJoin = SKStrokeJoin.Round };
-        using var path = new SKPath();
+        using var path = new SKPathBuilder();
         var body = new SKRect(r.Left, r.Top, r.Right, r.Bottom - r.Height * 0.12f);
         path.AddOval(body);
-        c.DrawPath(path, p);
-        using var tail = new SKPath();
+        DrawShape(c, path, p);
+        using var tail = new SKPathBuilder();
         tail.MoveTo(r.Left + r.Width * 0.18f, body.Bottom - r.Height * 0.14f);
         tail.LineTo(r.Left + r.Width * 0.05f, r.Bottom);
         tail.LineTo(r.Left + r.Width * 0.38f, body.Bottom - r.Height * 0.04f);
-        c.DrawPath(tail, p);
+        DrawShape(c, tail, p);
     }
 
     public static void IconCheck(SKCanvas c, SKPoint center, float size, SKColor bg, SKColor fg)
@@ -201,28 +206,28 @@ public static class Draw
         using var bp = new SKPaint { IsAntialias = true, Color = bg };
         c.DrawCircle(center, size / 2, bp);
         using var p = new SKPaint { IsAntialias = true, Color = fg, Style = SKPaintStyle.Stroke, StrokeWidth = size * 0.12f, StrokeCap = SKStrokeCap.Round, StrokeJoin = SKStrokeJoin.Round };
-        using var path = new SKPath();
+        using var path = new SKPathBuilder();
         path.MoveTo(center.X - size * 0.22f, center.Y + size * 0.02f);
         path.LineTo(center.X - size * 0.05f, center.Y + size * 0.18f);
         path.LineTo(center.X + size * 0.24f, center.Y - size * 0.16f);
-        c.DrawPath(path, p);
+        DrawShape(c, path, p);
     }
 
     public static void Arrow(SKCanvas c, SKPoint from, float length, SKColor color, float stroke)
     {
         using var p = new SKPaint { IsAntialias = true, Color = color, Style = SKPaintStyle.Stroke, StrokeWidth = stroke, StrokeCap = SKStrokeCap.Round, StrokeJoin = SKStrokeJoin.Round };
         c.DrawLine(from.X, from.Y, from.X + length, from.Y, p);
-        using var head = new SKPath();
+        using var head = new SKPathBuilder();
         head.MoveTo(from.X + length - stroke * 3.2f, from.Y - stroke * 3.2f);
         head.LineTo(from.X + length, from.Y);
         head.LineTo(from.X + length - stroke * 3.2f, from.Y + stroke * 3.2f);
-        c.DrawPath(head, p);
+        DrawShape(c, head, p);
     }
 
     public static void Star(SKCanvas c, SKPoint center, float r, SKColor color, float rotation = 0)
     {
         using var p = new SKPaint { IsAntialias = true, Color = color };
-        using var path = new SKPath();
+        using var path = new SKPathBuilder();
         for (int i = 0; i < 8; i++)
         {
             var angle = (Math.PI / 4) * i + rotation * Math.PI / 180;
@@ -231,6 +236,6 @@ public static class Draw
             if (i == 0) path.MoveTo(pt); else path.LineTo(pt);
         }
         path.Close();
-        c.DrawPath(path, p);
+        DrawShape(c, path, p);
     }
 }

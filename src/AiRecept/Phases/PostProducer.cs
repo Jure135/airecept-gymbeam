@@ -34,6 +34,8 @@ public sealed class PostProducer : IDisposable
     }
 
     public static string PostDir(RunContext ctx, int n) => ctx.Dir(Path.Combine("04_create", $"post_{n}"));
+    public static string SlidePath(RunContext ctx, int n, int slide) => Path.Combine(PostDir(ctx, n), $"slide_{slide:00}.png");
+    public static string VideoPath(RunContext ctx, int n) => Path.Combine(PostDir(ctx, n), "reel.mp4");
     public static string SpecPath(RunContext ctx, int n) => Path.Combine(PostDir(ctx, n), "spec.json");
     /// <summary>The spec exactly as produced by the create phase (review always restarts from it → resumable).</summary>
     public static string CreateSpecPath(RunContext ctx, int n) => Path.Combine(PostDir(ctx, n), "spec.create.json");

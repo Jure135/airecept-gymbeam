@@ -289,7 +289,7 @@ internal sealed class DoctorCommand : Command
         Row("ANTHROPIC_API_KEY", !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")), "potreban za --llm anthropic (inače koristite --llm agent)");
         Row("OPENAI_API_KEY", !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OPENAI_API_KEY")), "opcionalno, za --images openai");
         Row("GEMINI_API_KEY", !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GEMINI_API_KEY")), "opcionalno, za --images gemini");
-        Row("ffmpeg", ReelRenderer.FfmpegAvailable(cfg.Video), "potreban za MP4 reel");
+        Row("ffmpeg", ReelRenderer.FfmpegAvailable(cfg.Video), "potreban za MP4 reel (slika i zvuk)");
         try { Row("prompts", true, PromptLibrary.Locate(cfg, root)); }
         catch (Exception ex) { Row("prompts", false, ex.Message); }
         Row("konfiguracija", true, $"LLM {cfg.Llm.Provider}/{cfg.Llm.Model} (effort {cfg.Llm.Effort}), slike {cfg.Images.Provider}");

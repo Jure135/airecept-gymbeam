@@ -9,15 +9,15 @@
         "field": "headline",
         "text": "Koji okus birate?",
         "font_size": 75.75,
-        "contrast": 3.1,
+        "contrast": 3.09,
         "required": 3,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          160.91046,
+          150.30545,
           176,
-          919.08954,
+          929.6946,
           247.7761
         ]
       },
@@ -25,15 +25,15 @@
         "field": "subheadline",
         "text": "Proteinski čips od slanutka i riže – 21 g proteina na 100 g",
         "font_size": 40,
-        "contrast": 3.31,
+        "contrast": 3.34,
         "required": 3,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          167.65625,
+          261.86523,
           269.7761,
-          912.34375,
+          818.13477,
           358.87766
         ]
       },

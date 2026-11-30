@@ -1,6 +1,6 @@
 # LLM zahtjev: `05_review_post3_r2` (faza: review)
 
-- Hash zahtjeva: `55b8cebddb66`
+- Hash zahtjeva: `a97f2ea185a9`
 - Očekivani odgovor: **samo JSON objekt** prema shemi na dnu, spremljen u `llm/05_review_post3_r2.response.json`
 - Agent: pročitajte cijeli zahtjev, otvorite priložene slike (putanje su relativne na mapu izvođenja), zatim zapišite JSON odgovor. Ne mijenjajte druge datoteke.
 
@@ -1091,7 +1091,7 @@ Current spec:
     "#poklon",
     "#christmas"
   ],
-  "alt_text": "Animirani reel: tamnozelena blagdanska pozadina sa zvjezdicama, natpis „Prvi prozorčić otvara se 1. prosinca” i kutija GymBeam adventskog kalendara MERRY FITMAS.",
+  "alt_text": "Animirani reel uz instrumentalnu blagdansku glazbu, bez govora: tamnozelena pozadina sa zvjezdicama, natpis „Prvi prozorčić: 1. prosinca” i kutija GymBeam adventskog kalendara MERRY FITMAS; slijede sadržaj kalendara, cijena 81,95 € i poziv „Osigurajte svoj kalendar”.",
   "calculations": [],
   "fact_ids_used": [
     "F29",
@@ -1100,7 +1100,7 @@ Current spec:
     "F32",
     "F33"
   ],
-  "design_rationale": "Scene 1–4 koriste blagdansku pozadinu u tamnozelenoj boji preuzetoj s aktualnog pakiranja MERRY FITMAS (A18) uz narančaste i ružičasto-bež akcente, a završna scena prelazi na punu narančastu brenda kao jasan potpis i poziv na akciju. Svaka scena nosi jednu ideju s malo teksta i animiranim ulaskom elemenata, a proizvod je uvijek službena slika aktualnog pakiranja (zatvorena kutija A18/A22, otvoreni kalendar A20, lifestyle A21)."
+  "design_rationale": "Scene 1–4 koriste blagdansku pozadinu u tamnozelenoj boji preuzetoj s aktualnog pakiranja MERRY FITMAS (A18) uz narančaste i ružičasto-bež akcente, a završna scena prelazi na punu narančastu brenda kao jasan potpis i poziv na akciju. Svaka scena nosi jednu ideju s malo teksta i animiranim ulaskom elemenata, a proizvod je uvijek službena slika aktualnog pakiranja (zatvorena kutija A18/A22, otvoreni kalendar A20, lifestyle A21). Reel prati instrumentalna blagdanska podloga, a rezovi scena padaju na dobu glazbe; sve važno stoji i u tekstu na slici, pa se razumije i bez zvuka."
 }
 ```
 

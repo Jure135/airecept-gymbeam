@@ -1,6 +1,6 @@
 # LLM zahtjev: `05_review_post1_r1` (faza: review)
 
-- Hash zahtjeva: `716ffcbcd578`
+- Hash zahtjeva: `fa4655c019bb`
 - Očekivani odgovor: **samo JSON objekt** prema shemi na dnu, spremljen u `llm/05_review_post1_r1.response.json`
 - Agent: pročitajte cijeli zahtjev, otvorite priložene slike (putanje su relativne na mapu izvođenja), zatim zapišite JSON odgovor. Ne mijenjajte druge datoteke.
 

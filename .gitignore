@@ -13,6 +13,9 @@ appsettings.local.json
 # runs are reproducible outputs; the demo run is committed on purpose
 runs/*/
 !runs/gymbeam-hr/
+# files that are still being built
+runs/*/06_delivery.new/
+runs/*/04_create/post_*/*.part.*
 # caches and duplicates inside the demo run (re-created by the recipe)
 runs/gymbeam-hr/01_research/raw/
 runs/gymbeam-hr/04_create/_cutouts/

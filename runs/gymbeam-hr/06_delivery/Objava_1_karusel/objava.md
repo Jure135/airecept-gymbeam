@@ -25,16 +25,16 @@ Spremite objavu 🔖 da vam bude pri ruci kod sljedeće kupnje, a Just Whey Gras
 #gymbeamhr #gbfit #justwhey #whey #proteini
 ```
 
-**Alt tekst:** Narančasta grafika GymBeam s naslovom „Što je zapravo u jednoj mjerici?” i pakiranjem Just Whey Grass-Fed Protein od 2 kg (čokoladni milkshake) uz okruglu naljepnicu „22,5 g proteina”.
+**Alt tekst:** Narančasta grafika GymBeam s naslovom „Što je u jednoj mjerici?” i pakiranjem Just Whey Grass-Fed Protein od 2 kg (čokoladni milkshake) uz okruglu naljepnicu „22,5 g proteina”.
 
 ## Slajdovi
 
 1. `Cover` / `BrandSolid` – Vodič za Just Whey · Što je u jednoj mjerici? · Sastav, priprema i cijena po mjerici – na jednom mjestu · slike: A6
 2. `Stat` / `Light` – Po mjerici od 30 g · 22,5 g · proteina u jednoj mjerici · Maksimalna preporučena dnevna doza je 90 g, odnosno tri mjerice. · slike: A6
-3. `Fact` / `Light` – 01 · Tri vrste sirutke u jednoj formuli · Koncentrat, izolat i hidrolizat proteina sirutke iz mlijeka krava s pašne ispaše, obrađeni membranskom ultrafiltracijom.
-4. `Fact` / `Light` – 02 · Što je još u formuli? · DigeZyme® – mješavina od šest probavnih enzima / Cink i magnezij / Vitamini B6 i E
+3. `Fact` / `Light` – 01 · Tri vrste sirutke u jednoj formuli · Koncentrat, izolat i hidrolizat proteina sirutke iz mlijeka krava s pašne ispaše, obrađeni membranskom ultrafiltracijom. · slike: A6
+4. `Fact` / `Light` – 02 · Što je još u formuli? · DigeZyme® – mješavina od šest probavnih enzima / Cink i magnezij / Vitamini B6 i E · slike: A6
 5. `Fact` / `Light` – 03 · Podrijetlo i kontrola · Mlijeko krava s pašne ispaše / Proizveden u Njemačkoj / Laboratorijski ispitan / Ocjena kupaca 4,7/5 (8565 ocjena) · slike: A7
-6. `Steps` / `Light` – Savršen shake u 3 koraka · 1 Odmjerite 30 g / 2 Dodajte 200–300 ml tekućine / 3 Dobro protresite · slike: A6
+6. `Steps` / `Light` – Savršen shake u 3 koraka · 1 Odmjerite 30 g / 2 Dodajte 200–300 ml / 3 Dobro protresite · slike: A6
 7. `Stat` / `Light` – Cijena po mjerici · 1,11 € · za mjericu od 30 g iz pakiranja od 2 kg · Pakiranje od 2000 g stoji 73,95 €. Ono od 1000 g (39,95 €) izlazi 1,20 € po mjerici. · slike: A6
 8. `Cta` / `BrandSolid` – Spremite za sljedeću kupnju · Pošaljite prijatelju koji uvijek pita koji protein uzeti. · slike: A6
 

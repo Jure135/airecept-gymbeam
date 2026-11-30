@@ -1,10 +1,11 @@
 # Objava 3: 24 dana, 24 iznenađenja – adventski kalendar prije 1. prosinca
 
-- **Format:** reel (video) (5 scena, MP4 1080×1920)
+- **Format:** reel (video) (5 scena, MP4 1080×1920 sa zvukom)
 - **Cilj:** interes za kupnju · **metrika uspjeha:** klikovi na link u opisu profila i posjeti profilu
 - **Koncept:** Animirani reel bez osoba (kinetička tipografija + službena pakiranja MERRY FITMAS) u pet scena: hook „Prvi prozorčić otvara se 1. prosinca” → 24 proizvoda marke GymBeam → što se krije iza vratašca → cijena i „ograničen broj komada” → „Idealan dar” s CTA-om na link u opisu profila.
 - **Zašto odgovara brendu:** Reels je dominantan format profila (9 od 12 objava) i adventski kalendar je već u fokusu (unboxing reelsi IG5, IG9), pa reel produžuje temu koju publika upravo gleda [IGN13, IG5, IG9]. Službeni opis daje gotovu priču s jasnim rokom i razlogom za kupnju – 24 proizvoda, sadržaj, „idealan dar, ograničen broj komada” [F30, F31, F32]. Blagdanski zeleno-narančasti vizual preuzet je s aktualnog pakiranja, a CTA prati brendov „link u opisu profila” [A18, IG2].
-- **Art direkcija:** Scene 1–4 koriste blagdansku pozadinu u tamnozelenoj boji preuzetoj s aktualnog pakiranja MERRY FITMAS (A18) uz narančaste i ružičasto-bež akcente, a završna scena prelazi na punu narančastu brenda kao jasan potpis i poziv na akciju. Svaka scena nosi jednu ideju s malo teksta i animiranim ulaskom elemenata, a proizvod je uvijek službena slika aktualnog pakiranja (zatvorena kutija A18/A22, otvoreni kalendar A20, lifestyle A21).
+- **Art direkcija:** Scene 1–4 koriste blagdansku pozadinu u tamnozelenoj boji preuzetoj s aktualnog pakiranja MERRY FITMAS (A18) uz narančaste i ružičasto-bež akcente, a završna scena prelazi na punu narančastu brenda kao jasan potpis i poziv na akciju. Svaka scena nosi jednu ideju s malo teksta i animiranim ulaskom elemenata, a proizvod je uvijek službena slika aktualnog pakiranja (zatvorena kutija A18/A22, otvoreni kalendar A20, lifestyle A21). Reel prati instrumentalna blagdanska podloga, a rezovi scena padaju na dobu glazbe; sve važno stoji i u tekstu na slici, pa se razumije i bez zvuka.
+- **Zvuk:** Instrumentalna podloga bez govora; rezovi scena padaju na dobu glazbe. Zadano je originalna skladba sintetizirana u receptu (bez tuđih snimaka i uzoraka), a umjesto nje može se zadati vlastita (`Video:AudioPath`). Izmjereno: AAC stereo 48 kHz, −14,1 LUFS, vršna razina −1,5 dBTP.
 
 ## Opis objave (caption)
 
@@ -21,7 +22,7 @@ GymBeam adventski kalendar skriva 24 proizvoda marke GymBeam: proteinske pločic
 #gymbeamhr #gbfit #adventskikalendar #poklon #christmas
 ```
 
-**Alt tekst:** Animirani reel: tamnozelena blagdanska pozadina sa zvjezdicama, natpis „Prvi prozorčić otvara se 1. prosinca” i kutija GymBeam adventskog kalendara MERRY FITMAS.
+**Alt tekst:** Animirani reel uz instrumentalnu blagdansku glazbu, bez govora: tamnozelena pozadina sa zvjezdicama, natpis „Prvi prozorčić: 1. prosinca” i kutija GymBeam adventskog kalendara MERRY FITMAS; slijede sadržaj kalendara, cijena 81,95 € i poziv „Osigurajte svoj kalendar”.
 
 ## Slajdovi
 

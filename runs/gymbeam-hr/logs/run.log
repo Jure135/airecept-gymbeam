@@ -430,3 +430,132 @@
 2026-11-29 21:07:48 STEP [6] Faza 6 · Isporuka
 2026-11-29 21:07:49  OK  Isporuka spremna: 06_delivery (otvorite preview.html).
 2026-11-29 21:07:49  OK  Faza 6 · Isporuka gotovo (0.3 s).
+2026-11-30 18:01:50 INFO [0] Faza 0 · Brif i ulazi: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:01:50 INFO [1] Faza 1 · Prikupljanje izvora i činjenica: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:01:50 INFO [2] Faza 2 · Analiza brenda: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:01:50 INFO [3] Faza 3 · Plan sadržaja: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:01:50 INFO [4] Faza 4 · Izrada objava: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:01:50 STEP [5] Faza 5 · Provjera i dorada
+2026-11-30 18:02:01 WARN Zahtjev '05_review_post1_r1' se promijenio – stari odgovor arhiviran kao 05_review_post1_r1.stale-20261130-180201.json.
+2026-11-30 18:02:01 STEP LLM '05_review_post1_r1' → agent (claude-opus-5-5 via Claude Code (agent bridge)) …
+2026-11-30 18:02:01 WARN Recept je pauziran: potreban je odgovor modela (agent način).
+2026-11-30 18:02:01 INFO   1) Pročitajte zahtjev:  llm/05_review_post1_r1.request.md
+2026-11-30 18:02:01 INFO   2) Zapišite JSON odgovor u: llm/05_review_post1_r1.response.json
+2026-11-30 18:02:01 INFO   3) Ponovno pokrenite istu naredbu – recept nastavlja od ove točke.
+2026-11-30 18:02:46 INFO [0] Faza 0 · Brif i ulazi: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:02:46 INFO [1] Faza 1 · Prikupljanje izvora i činjenica: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:02:46 INFO [2] Faza 2 · Analiza brenda: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:02:46 INFO [3] Faza 3 · Plan sadržaja: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:02:46 INFO [4] Faza 4 · Izrada objava: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:02:46 STEP [5] Faza 5 · Provjera i dorada
+2026-11-30 18:02:50  OK  LLM '05_review_post1_r1': odgovor agenta prihvaćen (claude-opus-5-5 via Claude Code (agent bridge)).
+2026-11-30 18:02:50 INFO Objava 1, krug 1: ocjene brend 9/čitljivost 8/proizvod 9/tekst 8/cilj 9; 0 automatskih nalaza, 4 nalaza modela → dorada.
+2026-11-30 18:02:53 WARN Zahtjev '05_review_post1_r2' se promijenio – stari odgovor arhiviran kao 05_review_post1_r2.stale-20261130-180253.json.
+2026-11-30 18:02:53 STEP LLM '05_review_post1_r2' → agent (claude-opus-5-5 via Claude Code (agent bridge)) …
+2026-11-30 18:02:53 WARN Recept je pauziran: potreban je odgovor modela (agent način).
+2026-11-30 18:02:53 INFO   1) Pročitajte zahtjev:  llm/05_review_post1_r2.request.md
+2026-11-30 18:02:53 INFO   2) Zapišite JSON odgovor u: llm/05_review_post1_r2.response.json
+2026-11-30 18:02:53 INFO   3) Ponovno pokrenite istu naredbu – recept nastavlja od ove točke.
+2026-11-30 18:03:07 INFO [0] Faza 0 · Brif i ulazi: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:07 INFO [1] Faza 1 · Prikupljanje izvora i činjenica: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:07 INFO [2] Faza 2 · Analiza brenda: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:07 INFO [3] Faza 3 · Plan sadržaja: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:07 INFO [4] Faza 4 · Izrada objava: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:07 STEP [5] Faza 5 · Provjera i dorada
+2026-11-30 18:03:11 INFO LLM '05_review_post1_r1': korišten spremljeni odgovor (hash fa4655c019bb).
+2026-11-30 18:03:11 INFO Objava 1, krug 1: ocjene brend 9/čitljivost 8/proizvod 9/tekst 8/cilj 9; 0 automatskih nalaza, 4 nalaza modela → dorada.
+2026-11-30 18:03:14  OK  LLM '05_review_post1_r2': odgovor agenta prihvaćen (claude-opus-5-5 via Claude Code (agent bridge)).
+2026-11-30 18:03:14 INFO Objava 1, krug 2: ocjene brend 9/čitljivost 9/proizvod 9/tekst 9/cilj 9; 0 automatskih nalaza, 0 nalaza modela.
+2026-11-30 18:03:27 WARN Zahtjev '05_review_post2_r1' se promijenio – stari odgovor arhiviran kao 05_review_post2_r1.stale-20261130-180327.json.
+2026-11-30 18:03:27 STEP LLM '05_review_post2_r1' → agent (claude-opus-5-5 via Claude Code (agent bridge)) …
+2026-11-30 18:03:27 WARN Recept je pauziran: potreban je odgovor modela (agent način).
+2026-11-30 18:03:27 INFO   1) Pročitajte zahtjev:  llm/05_review_post2_r1.request.md
+2026-11-30 18:03:27 INFO   2) Zapišite JSON odgovor u: llm/05_review_post2_r1.response.json
+2026-11-30 18:03:27 INFO   3) Ponovno pokrenite istu naredbu – recept nastavlja od ove točke.
+2026-11-30 18:03:39 INFO [0] Faza 0 · Brif i ulazi: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:39 INFO [1] Faza 1 · Prikupljanje izvora i činjenica: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:39 INFO [2] Faza 2 · Analiza brenda: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:39 INFO [3] Faza 3 · Plan sadržaja: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:39 INFO [4] Faza 4 · Izrada objava: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:03:39 STEP [5] Faza 5 · Provjera i dorada
+2026-11-30 18:03:42 INFO LLM '05_review_post1_r1': korišten spremljeni odgovor (hash fa4655c019bb).
+2026-11-30 18:03:42 INFO Objava 1, krug 1: ocjene brend 9/čitljivost 8/proizvod 9/tekst 8/cilj 9; 0 automatskih nalaza, 4 nalaza modela → dorada.
+2026-11-30 18:03:45 INFO LLM '05_review_post1_r2': korišten spremljeni odgovor (hash d78e79251dae).
+2026-11-30 18:03:45 INFO Objava 1, krug 2: ocjene brend 9/čitljivost 9/proizvod 9/tekst 9/cilj 9; 0 automatskih nalaza, 0 nalaza modela.
+2026-11-30 18:03:45  OK  LLM '05_review_post2_r1': odgovor agenta prihvaćen (claude-opus-5-5 via Claude Code (agent bridge)).
+2026-11-30 18:03:45 INFO Objava 2, krug 1: ocjene brend 9/čitljivost 9/proizvod 9/tekst 9/cilj 9; 0 automatskih nalaza, 0 nalaza modela.
+2026-11-30 18:04:08 WARN Zahtjev '05_review_post3_r1' se promijenio – stari odgovor arhiviran kao 05_review_post3_r1.stale-20261130-180408.json.
+2026-11-30 18:04:08 STEP LLM '05_review_post3_r1' → agent (claude-opus-5-5 via Claude Code (agent bridge)) …
+2026-11-30 18:04:08 WARN Recept je pauziran: potreban je odgovor modela (agent način).
+2026-11-30 18:04:08 INFO   1) Pročitajte zahtjev:  llm/05_review_post3_r1.request.md
+2026-11-30 18:04:08 INFO   2) Zapišite JSON odgovor u: llm/05_review_post3_r1.response.json
+2026-11-30 18:04:08 INFO   3) Ponovno pokrenite istu naredbu – recept nastavlja od ove točke.
+2026-11-30 18:04:33 INFO [0] Faza 0 · Brif i ulazi: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:33 INFO [1] Faza 1 · Prikupljanje izvora i činjenica: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:33 INFO [2] Faza 2 · Analiza brenda: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:33 INFO [3] Faza 3 · Plan sadržaja: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:33 INFO [4] Faza 4 · Izrada objava: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:33 STEP [5] Faza 5 · Provjera i dorada
+2026-11-30 18:04:36 INFO LLM '05_review_post1_r1': korišten spremljeni odgovor (hash fa4655c019bb).
+2026-11-30 18:04:36 INFO Objava 1, krug 1: ocjene brend 9/čitljivost 8/proizvod 9/tekst 8/cilj 9; 0 automatskih nalaza, 4 nalaza modela → dorada.
+2026-11-30 18:04:39 INFO LLM '05_review_post1_r2': korišten spremljeni odgovor (hash d78e79251dae).
+2026-11-30 18:04:39 INFO Objava 1, krug 2: ocjene brend 9/čitljivost 9/proizvod 9/tekst 9/cilj 9; 0 automatskih nalaza, 0 nalaza modela.
+2026-11-30 18:04:40 INFO LLM '05_review_post2_r1': korišten spremljeni odgovor (hash 88bb9abf4f0f).
+2026-11-30 18:04:40 INFO Objava 2, krug 1: ocjene brend 9/čitljivost 9/proizvod 9/tekst 9/cilj 9; 0 automatskih nalaza, 0 nalaza modela.
+2026-11-30 18:04:44  OK  LLM '05_review_post3_r1': odgovor agenta prihvaćen (claude-opus-5-5 via Claude Code (agent bridge)).
+2026-11-30 18:04:44 INFO Objava 3, krug 1: ocjene brend 9/čitljivost 8/proizvod 7/tekst 8/cilj 8; 0 automatskih nalaza, 4 nalaza modela → dorada.
+2026-11-30 18:04:47 WARN Zahtjev '05_review_post3_r2' se promijenio – stari odgovor arhiviran kao 05_review_post3_r2.stale-20261130-180447.json.
+2026-11-30 18:04:47 STEP LLM '05_review_post3_r2' → agent (claude-opus-5-5 via Claude Code (agent bridge)) …
+2026-11-30 18:04:47 WARN Recept je pauziran: potreban je odgovor modela (agent način).
+2026-11-30 18:04:47 INFO   1) Pročitajte zahtjev:  llm/05_review_post3_r2.request.md
+2026-11-30 18:04:47 INFO   2) Zapišite JSON odgovor u: llm/05_review_post3_r2.response.json
+2026-11-30 18:04:47 INFO   3) Ponovno pokrenite istu naredbu – recept nastavlja od ove točke.
+2026-11-30 18:04:59 INFO [0] Faza 0 · Brif i ulazi: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:59 INFO [1] Faza 1 · Prikupljanje izvora i činjenica: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:59 INFO [2] Faza 2 · Analiza brenda: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:59 INFO [3] Faza 3 · Plan sadržaja: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:59 INFO [4] Faza 4 · Izrada objava: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:04:59 STEP [5] Faza 5 · Provjera i dorada
+2026-11-30 18:05:03 INFO LLM '05_review_post1_r1': korišten spremljeni odgovor (hash fa4655c019bb).
+2026-11-30 18:05:03 INFO Objava 1, krug 1: ocjene brend 9/čitljivost 8/proizvod 9/tekst 8/cilj 9; 0 automatskih nalaza, 4 nalaza modela → dorada.
+2026-11-30 18:05:06 INFO LLM '05_review_post1_r2': korišten spremljeni odgovor (hash d78e79251dae).
+2026-11-30 18:05:06 INFO Objava 1, krug 2: ocjene brend 9/čitljivost 9/proizvod 9/tekst 9/cilj 9; 0 automatskih nalaza, 0 nalaza modela.
+2026-11-30 18:05:06 INFO LLM '05_review_post2_r1': korišten spremljeni odgovor (hash 88bb9abf4f0f).
+2026-11-30 18:05:06 INFO Objava 2, krug 1: ocjene brend 9/čitljivost 9/proizvod 9/tekst 9/cilj 9; 0 automatskih nalaza, 0 nalaza modela.
+2026-11-30 18:05:10 INFO LLM '05_review_post3_r1': korišten spremljeni odgovor (hash 1fc678bead7e).
+2026-11-30 18:05:10 INFO Objava 3, krug 1: ocjene brend 9/čitljivost 8/proizvod 7/tekst 8/cilj 8; 0 automatskih nalaza, 4 nalaza modela → dorada.
+2026-11-30 18:05:14  OK  LLM '05_review_post3_r2': odgovor agenta prihvaćen (claude-opus-5-5 via Claude Code (agent bridge)).
+2026-11-30 18:05:14 INFO Objava 3, krug 2: ocjene brend 9/čitljivost 9/proizvod 9/tekst 9/cilj 9; 0 automatskih nalaza, 0 nalaza modela.
+2026-11-30 18:06:44  OK  Reel: reel.mp4 (16.6 s, 498 kadrova, originalna podloga, 145 BPM, 85.9 s renderiranja).
+2026-11-30 18:06:44 INFO Objava 3, zvuk reela: AAC stereo 48 kHz, −14,1 LUFS, vršna razina −1,5 dBTP.
+2026-11-30 18:06:44  OK  Faza 5 · Provjera i dorada gotovo (104.4 s).
+2026-11-30 18:06:44 STEP [6] Faza 6 · Isporuka
+2026-11-30 18:06:44  OK  Isporuka spremna: 06_delivery (otvorite preview.html).
+2026-11-30 18:06:44  OK  Faza 6 · Isporuka gotovo (0.2 s).
+2026-11-30 18:45:54 INFO [0] Faza 0 · Brif i ulazi: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:45:55 INFO [1] Faza 1 · Prikupljanje izvora i činjenica: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:45:55 INFO [2] Faza 2 · Analiza brenda: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:45:55 INFO [3] Faza 3 · Plan sadržaja: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:45:55 INFO [4] Faza 4 · Izrada objava: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:45:55 INFO [5] Faza 5 · Provjera i dorada: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:45:55 STEP [6] Faza 6 · Isporuka
+2026-11-30 18:45:55  OK  Isporuka spremna: 06_delivery (otvorite preview.html).
+2026-11-30 18:45:55  OK  Faza 6 · Isporuka gotovo (0.4 s).
+2026-11-30 18:52:39 INFO [0] Faza 0 · Brif i ulazi: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:52:39 INFO [1] Faza 1 · Prikupljanje izvora i činjenica: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:52:39 INFO [2] Faza 2 · Analiza brenda: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:52:39 INFO [3] Faza 3 · Plan sadržaja: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:52:39 INFO [4] Faza 4 · Izrada objava: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:52:39 INFO [5] Faza 5 · Provjera i dorada: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 18:52:39 STEP [6] Faza 6 · Isporuka
+2026-11-30 18:52:40  OK  Isporuka spremna: 06_delivery (otvorite preview.html).
+2026-11-30 18:52:40  OK  Faza 6 · Isporuka gotovo (0.4 s).
+2026-11-30 19:38:13 INFO [0] Faza 0 · Brif i ulazi: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 19:38:13 INFO [1] Faza 1 · Prikupljanje izvora i činjenica: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 19:38:13 INFO [2] Faza 2 · Analiza brenda: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 19:38:13 INFO [3] Faza 3 · Plan sadržaja: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 19:38:13 INFO [4] Faza 4 · Izrada objava: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 19:38:13 INFO [5] Faza 5 · Provjera i dorada: već gotovo – nastavljam iz spremljenog stanja.
+2026-11-30 19:38:13 STEP [6] Faza 6 · Isporuka
+2026-11-30 19:38:14  OK  Isporuka spremna: 06_delivery (otvorite preview.html).
+2026-11-30 19:38:14  OK  Faza 6 · Isporuka gotovo (0.9 s).

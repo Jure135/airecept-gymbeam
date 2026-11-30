@@ -7,18 +7,9 @@
     "copy_quality": 9,
     "goal_fit": 9
   },
-  "issues": [
-    {
-      "severity": "minor",
-      "slide": 1,
-      "category": "accuracy",
-      "description": "Na službenoj fotografiji vrećice „čili i limeta” (A11) ostao je svijetlosivi trag sjene s podloge u donjem lijevom kutu; na bijeloj kartici jedva je vidljiv.",
-      "fix": "Nije potrebna izmjena – pakiranje i etiketa su točni; ako želimo savršen izrez, za sljedeće izvođenje koristiti fotografiju bez sjene ili ručno očistiti masku.",
-      "fixed": false
-    }
-  ],
+  "issues": [],
   "approved": true,
-  "summary": "Jedna jasna slika: pitanje „Koji okus birate?” s tamnim markerom, četiri službena pakiranja označena slovima A–D i uputa za komentar jednim slovom. Brojke (21 g proteina na 100 g; cijena u opisu s datumom) su provjerene, bilješka je na tamnoj podlozi čitljiva. Objava je spremna; preostala je samo kozmetička sitnica na fotografiji jednog pakiranja.",
+  "summary": "Jedna jasna slika: pitanje „Koji okus birate?” s tamnim markerom, četiri službena pakiranja označena slovima A–D i uputa za komentar jednim slovom. Marker više ne dodiruje susjednu riječ ni upitnik, a pakiranje „čili i limeta” centrirano je i bez sivog traga sjene s fotografije. Brojke (21 g proteina na 100 g; cijena u opisu s datumom) su provjerene, bilješka je čitljiva. Objava je spremna.",
   "spec_changed": false,
   "revised_spec": {
     "post_number": 2,

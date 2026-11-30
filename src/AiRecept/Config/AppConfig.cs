@@ -99,4 +99,10 @@ public sealed class VideoConfig
     public string FfmpegPath { get; set; } = "ffmpeg";
     public int Fps { get; set; } = 30;
     public int Crf { get; set; } = 18;
+    /// <summary>Reel sound on/off (AAC stereo).</summary>
+    public bool Audio { get; set; } = true;
+    /// <summary>Own licensed track (wav/mp3/m4a). Empty = original track composed in code (Audio/Soundtrack.cs), cuts on the beat.</summary>
+    public string AudioPath { get; set; } = "";
+    /// <summary>Integrated loudness of the finished reel.</summary>
+    public double LoudnessLufs { get; set; } = -14;
 }

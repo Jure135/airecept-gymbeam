@@ -57,6 +57,9 @@ public sealed class TextLayoutResult
 /// </summary>
 public static class TextLayout
 {
+    /// <summary>Horizontal padding of the marker box (em).</summary>
+    private const float MarkerPad = 0.16f;
+
     private static readonly CultureInfo Hr = CultureInfo.GetCultureInfo("hr-HR");
 
     public static TextLayoutResult Fit(string text, SKRect box, TextStyle style, FontSet fonts)
@@ -77,7 +80,22 @@ public static class TextLayout
             else hi = mid;
             if (hi - lo < 0.5f) break;
         }
-        return best;
+        return Balanced(best, text, box.Width, style, tf);
+    }
+
+    /// <summary>Same size and number of lines, but as narrow as possible: even lines, no single word left on the last one.</summary>
+    private static TextLayoutResult Balanced(TextLayoutResult layout, string text, float width, TextStyle style, SKTypeface tf)
+    {
+        if (layout.Lines.Count is < 2 or > 4) return layout;
+        float lo = width * 0.4f, hi = width;
+        for (int i = 0; i < 12; i++)
+        {
+            var mid = (lo + hi) / 2;
+            var narrower = LayoutAt(text, layout.FontSize, mid, style, tf);
+            if (!narrower.Overflow && narrower.Lines.Count <= layout.Lines.Count) (layout, hi) = (narrower, mid);
+            else lo = mid;
+        }
+        return layout;
     }
 
     public static TextLayoutResult LayoutAt(string text, float size, float maxWidth, TextStyle style, SKTypeface tf)
@@ -97,7 +115,9 @@ public static class TextLayout
             {
                 var w = Measure(font, word, style.Tracking * size);
                 if (w > maxWidth) result.Overflow = true;
-                var gap = glue ? 0 : space;
+                // the marker box reaches beyond its word: keep glued punctuation and neighbouring words clear of it
+                var markerEdge = style.Marker is not null && line.Runs.Count > 0 && line.Runs[^1].Highlight != hl;
+                var gap = glue ? (markerEdge ? size * MarkerPad * 1.15f : 0) : markerEdge ? space + size * MarkerPad * 0.6f : space;
                 var needed = line.Runs.Count == 0 ? w : line.Width + gap + w;
                 if (needed > maxWidth && line.Runs.Count > 0)
                 {
@@ -118,7 +138,7 @@ public static class TextLayout
                         prev.X = 0;
                         line.Runs.Add(prev);
                         line.Width = prev.Width;
-                        needed = prev.Width + w;
+                        needed = prev.Width + gap + w;
                     }
                     else result.Overflow = true;
                 }
@@ -187,7 +207,7 @@ public static class TextLayout
                     var start = line.Runs[j];
                     var end = start;
                     while (j + 1 < line.Runs.Count && line.Runs[j + 1].Highlight) end = line.Runs[++j];
-                    var padX = l.FontSize * 0.16f;
+                    var padX = l.FontSize * MarkerPad;
                     var rect = new SKRect(x + offset + start.X - padX, baseline - l.CapHeight - l.FontSize * 0.10f,
                         x + offset + end.X + end.Width + padX, baseline + l.FontSize * 0.14f);
                     canvas.DrawRoundRect(rect, l.FontSize * 0.14f, l.FontSize * 0.14f, markerPaint);
@@ -250,8 +270,15 @@ public static class TextLayout
     private static readonly System.Text.RegularExpressions.Regex NumberUnitRx =
         new(@"(?<=\d) (?=(g|kg|mg|ml|l|%|€|EUR|kcal|kJ|IU|mjeric\w*|kom)\b|€)", System.Text.RegularExpressions.RegexOptions.Compiled | System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
-    /// <summary>Non-breaking space between a number and its unit ("2 kg" never splits across lines).</summary>
-    public static string KeepUnitsTogether(string s) => NumberUnitRx.Replace(s ?? "", " ");
+    private static readonly System.Text.RegularExpressions.Regex OneLetterWordRx =
+        new(@"(?<=(?:^|\s))([aiouks]) (?=[^\s*])", System.Text.RegularExpressions.RegexOptions.Compiled | System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    /// <summary>
+    /// Non-breaking spaces: between a number and its unit ("2 kg" never splits across lines) and after one-letter
+    /// words (Croatian typography does not leave "i", "u", "s"… at the end of a line).
+    /// </summary>
+    public static string KeepUnitsTogether(string s) =>
+        OneLetterWordRx.Replace(NumberUnitRx.Replace(s ?? "", " "), "$1 ");
 
     private static string UpperKeepMarkup(string s) => UpperSmart(s);
 

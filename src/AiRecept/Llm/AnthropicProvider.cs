@@ -86,7 +86,7 @@ public sealed class AnthropicProvider : ILlmProvider
                 Format = new BetaJsonOutputFormat { Schema = schema },
             },
             Betas = _cfg.ServerSideFallback ? ["server-side-fallback-2026-07-01"] : null,
-            Fallbacks = _cfg.ServerSideFallback ? new Default() : null,
+            Fallbacks = _cfg.ServerSideFallback ? (BetaFallbacksParam)new Default() : null,
         };
 
         var sw = Stopwatch.StartNew();

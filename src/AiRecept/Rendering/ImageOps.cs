@@ -5,6 +5,9 @@ namespace AiRecept.Rendering;
 /// <summary>Pixel-level helpers: decoding, product cut-outs, colour analysis, contrast, LLM image prep.</summary>
 public static class ImageOps
 {
+    /// <summary>Bump when the cut-out algorithm changes – cached cut-outs of older versions are then ignored.</summary>
+    public const int CutoutVersion = 2;
+
     public static readonly SKSamplingOptions HighQuality = new(SKCubicResampler.Mitchell);
 
     public static SKBitmap Load(string path)
@@ -21,29 +24,27 @@ public static class ImageOps
 
     public static void SavePng(SKBitmap bmp, string path)
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         using var img = SKImage.FromBitmap(bmp);
-        using var data = img.Encode(SKEncodedImageFormat.Png, 100);
-        using var fs = File.Create(path);
-        data.SaveTo(fs);
+        Save(img, SKEncodedImageFormat.Png, 100, path);
     }
 
     public static void SavePng(SKSurface surface, string path)
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         using var img = surface.Snapshot();
-        using var data = img.Encode(SKEncodedImageFormat.Png, 100);
-        using var fs = File.Create(path);
-        data.SaveTo(fs);
+        Save(img, SKEncodedImageFormat.Png, 100, path);
     }
 
     public static void SaveJpeg(SKBitmap bmp, string path, int quality = 90)
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         using var img = SKImage.FromBitmap(bmp);
-        using var data = img.Encode(SKEncodedImageFormat.Jpeg, quality);
-        using var fs = File.Create(path);
-        data.SaveTo(fs);
+        Save(img, SKEncodedImageFormat.Jpeg, quality, path);
+    }
+
+    /// <summary>The file appears only when it is complete (slides and cut-outs are reused by later runs).</summary>
+    private static void Save(SKImage img, SKEncodedImageFormat format, int quality, string path)
+    {
+        using var data = img.Encode(format, quality);
+        Core.Files.WriteBytesAtomic(path, data.ToArray());
     }
 
     public static SKBitmap Resize(SKBitmap src, int width, int height)
@@ -101,8 +102,9 @@ public static class ImageOps
     ///    so light-grey labels are never eaten; JPEGs: a little more tolerance);
     /// 2) lenient pass that also reaches light floor shadows/reflections – such regions are removed only if
     ///    they sit at the bottom of the object (a floor shadow), otherwise they are kept (e.g. a white label).
-    /// Rim pixels get a matte-style alpha with colour decontamination. Product pixels are never repainted,
-    /// so packaging, label and logo stay exactly as on the official image.
+    /// Then JPEG halos and specks are cleaned and the grey floor shadow under coloured packaging becomes a
+    /// translucent shadow. Rim pixels get a matte-style alpha with colour decontamination. Product pixels are
+    /// never repainted, so packaging, label and logo stay exactly as on the official image.
     /// </summary>
     public static SKBitmap CutOutWhiteBackground(SKBitmap src, int feather = 2)
     {
@@ -176,6 +178,9 @@ public static class ImageOps
             if (solidBottom[x] < 0 || y > solidBottom[x]) bg[i] = true;
         }
 
+        RemoveJpegHalo(bg, Flood(Math.Min(strict + 8, 20), bg), dist, w, h, lenient);
+        RemoveSpecks(bg, w);
+
         // despeckle: tiny foreground islands/slivers touching the background (JPEG noise, reflections)
         for (int pass = 0; pass < 2; pass++)
         {
@@ -196,11 +201,13 @@ public static class ImageOps
             foreach (var i in remove) bg[i] = true;
         }
 
+        var shadow = FloorShadow(px, bg, w, h);
+
         // distance (in px) from each foreground pixel to the background, capped at feather+1
         var edge = new int[w * h];
         Array.Fill(edge, int.MaxValue);
         var q2 = new Queue<int>();
-        for (int i = 0; i < bg.Length; i++) if (bg[i]) { edge[i] = 0; q2.Enqueue(i); }
+        for (int i = 0; i < bg.Length; i++) if (bg[i] || shadow[i]) { edge[i] = 0; q2.Enqueue(i); }
         while (q2.Count > 0)
         {
             int i = q2.Dequeue();
@@ -222,6 +229,7 @@ public static class ImageOps
             int i = y * w + x;
             var c = px[i];
             if (bg[i]) { dst.SetPixel(x, y, SKColors.Transparent); continue; }
+            if (shadow[i]) { dst.SetPixel(x, y, new SKColor(0, 0, 0, (byte)(255 - (c.Red + c.Green + c.Blue) / 3))); continue; }
             double a = c.Alpha / 255.0;
             if (edge[i] <= feather)
             {
@@ -266,12 +274,155 @@ public static class ImageOps
         var pad = 4;
         var rect = SKRectI.Create(Math.Max(0, minX - pad), Math.Max(0, minY - pad),
             Math.Min(w, maxX + pad + 1) - Math.Max(0, minX - pad), Math.Min(h, maxY + pad + 1) - Math.Max(0, minY - pad));
+        // the crop follows the product; a shadow that reaches its edge fades out instead of being cut off
+        for (int y = rect.Top; y < rect.Bottom; y++)
+        for (int x = rect.Left; x < rect.Right; x++)
+        {
+            if (!shadow[y * w + x]) continue;
+            var fade = Math.Clamp(Math.Min(rect.Bottom - 1 - y, Math.Min(x - rect.Left, rect.Right - 1 - x)) / 16.0, 0, 1);
+            var c = dst.GetPixel(x, y);
+            dst.SetPixel(x, y, c.WithAlpha((byte)(c.Alpha * fade)));
+        }
         var cropped = new SKBitmap(new SKImageInfo(rect.Width, rect.Height, SKColorType.Rgba8888, SKAlphaType.Unpremul));
         dst.ExtractSubset(cropped, rect);
         var copy = cropped.Copy();
         dst.Dispose();
         cropped.Dispose();
         return copy;
+    }
+
+    /// <summary>
+    /// Near-white JPEG noise above the dark or coloured top edge of a product (box tops). Above a light edge (a silver
+    /// lid) or between solid pixels of the same row (a specular highlight) it belongs to the product and stays.
+    /// </summary>
+    private static void RemoveJpegHalo(bool[] bg, bool[] halo, byte[] dist, int w, int h, int solid)
+    {
+        const int reach = 120;
+        var top = new int[w];
+        Array.Fill(top, h);
+        for (int i = bg.Length - 1; i >= 0; i--)
+            if (!bg[i] && dist[i] > solid) top[i % w] = i / w;
+        var strong = new bool[w];
+        for (int x = 0; x < w; x++)
+            for (int y = top[x]; y < Math.Min(h, top[x] + 8) && !strong[x]; y++)
+                strong[x] = dist[y * w + x] >= 110;
+        var right = new int[w];
+        for (int y = 0; y < h; y++)
+        {
+            int row = y * w, next = w + reach, last = -reach - 1;
+            for (int x = w - 1; x >= 0; x--)
+            {
+                if (!bg[row + x] && dist[row + x] > solid) next = x;
+                right[x] = next;
+            }
+            for (int x = 0; x < w; x++)
+            {
+                int i = row + x;
+                if (!bg[i] && dist[i] > solid) last = x;
+                if (halo[i] && strong[x] && y < top[x] && (x - last > reach || right[x] - x > reach)) bg[i] = true;
+            }
+        }
+    }
+
+    /// <summary>Drops detached specks: foreground islands smaller than 0.05 % of the largest one.</summary>
+    private static void RemoveSpecks(bool[] bg, int w)
+    {
+        var label = new int[bg.Length];
+        var sizes = new List<int> { 0 };
+        var q = new Queue<int>();
+        for (int start = 0; start < bg.Length; start++)
+        {
+            if (bg[start] || label[start] != 0) continue;
+            int id = sizes.Count, size = 0;
+            void Visit(int j)
+            {
+                if (bg[j] || label[j] != 0) return;
+                label[j] = id;
+                q.Enqueue(j);
+            }
+            Visit(start);
+            while (q.Count > 0)
+            {
+                int i = q.Dequeue(), x = i % w;
+                size++;
+                if (x > 0) Visit(i - 1);
+                if (x < w - 1) Visit(i + 1);
+                if (i >= w) Visit(i - w);
+                if (i + w < bg.Length) Visit(i + w);
+            }
+            sizes.Add(size);
+        }
+        var min = sizes.Max() * 0.0005;
+        for (int i = 0; i < bg.Length; i++)
+            if (!bg[i] && sizes[label[i]] < min) bg[i] = true;
+    }
+
+    /// <summary>
+    /// Grey floor shadow under packaging whose lower part is clearly coloured: neutral pixels in the bottom fifth,
+    /// connected to the background, either with no coloured pixel below them or wedged beside a coloured edge with
+    /// none above. Neutral packaging (a white jar) is left alone – there a shadow cannot be told from the product.
+    /// </summary>
+    private static bool[] FloorShadow(SKColor[] px, bool[] bg, int w, int h)
+    {
+        static int Chroma(SKColor c) => Math.Max(c.Red, Math.Max(c.Green, c.Blue)) - Math.Min(c.Red, Math.Min(c.Green, c.Blue));
+
+        var shadow = new bool[px.Length];
+        int first = Array.IndexOf(bg, false), last = Array.LastIndexOf(bg, false);
+        if (first < 0) return shadow;
+        int bottom = last / w, band = bottom - (int)((bottom - first / w) * 0.22);
+
+        int product = 0, coloured = 0;
+        int[] highest = new int[w], lowest = new int[w]; // coloured pixels of each column
+        Array.Fill(highest, int.MaxValue);
+        Array.Fill(lowest, -1);
+        for (int i = first; i <= last; i++)
+            if (!bg[i] && highest[i % w] == int.MaxValue && Chroma(px[i]) >= 30) highest[i % w] = i / w;
+        for (int y = band; y <= bottom; y++)
+        for (int x = 0; x < w; x++)
+        {
+            int i = y * w + x;
+            if (bg[i]) continue;
+            var chroma = Chroma(px[i]);
+            product++;
+            if (chroma >= 45) coloured++;
+            if (chroma >= 30) lowest[x] = y;
+        }
+        if (coloured < product * 0.3) return shadow;
+
+        bool BesideColour(int x, int y)
+        {
+            for (int d = 1; d <= 40; d++)
+                if (x - d >= 0 && Chroma(px[y * w + x - d]) >= 30 || x + d < w && Chroma(px[y * w + x + d]) >= 30) return true;
+            return false;
+        }
+
+        var q = new Queue<int>();
+        void Visit(int x, int y)
+        {
+            if (x < 0 || x >= w || y < band || y > bottom) return;
+            int i = y * w + x;
+            if (bg[i] || shadow[i] || Chroma(px[i]) > 8) return;
+            if (y <= lowest[x] && (highest[x] < y || !BesideColour(x, y))) return;
+            shadow[i] = true;
+            q.Enqueue(i);
+        }
+        for (int y = band; y <= Math.Min(h - 1, bottom + 1); y++)
+        for (int x = 0; x < w; x++)
+        {
+            if (!bg[y * w + x]) continue;
+            Visit(x - 1, y);
+            Visit(x + 1, y);
+            Visit(x, y - 1);
+        }
+        while (q.Count > 0)
+        {
+            int i = q.Dequeue(), x = i % w, y = i / w;
+            Visit(x - 1, y);
+            Visit(x + 1, y);
+            Visit(x, y - 1);
+            Visit(x, y + 1);
+        }
+        return shadow;
     }
 
     /// <summary>k-means (k=5) on a downsampled image → dominant colours as hex, most frequent first.</summary>
@@ -350,7 +501,7 @@ public static class ImageOps
     }
 
     /// <summary>Worst-case (minimum) contrast of a text colour against the pixels inside a rectangle.</summary>
-    public static double MinContrastInRect(SKBitmap bmp, SKRect rect, SKColor text)
+    public static double MinContrastInRect(SKBitmap bmp, SKRect rect, SKColor text, double percentile = 0.10)
     {
         var r = SKRectI.Round(rect);
         r.Intersect(new SKRectI(0, 0, bmp.Width, bmp.Height));
@@ -363,6 +514,6 @@ public static class ImageOps
         if (lums.Count == 0) return 21;
         lums.Sort();
         // 10th percentile – robust against single noisy pixels
-        return lums[(int)(lums.Count * 0.10)];
+        return lums[(int)(lums.Count * percentile)];
     }
 }

@@ -123,17 +123,24 @@ public static class Backgrounds
             };
             c.DrawCircle((float)(rnd.NextDouble() * w), (float)(rnd.NextDouble() * h), r, p);
         }
-        // sparkle stars
+        // sharp stars and snow stay out of the copy area – next to letters they read as dots and diacritics
+        var copy = new SKRect(w * 0.05f, h * 0.12f, w * 0.93f, h * 0.58f);
         for (int i = 0; i < 12; i++)
         {
             var col = i % 3 == 0 ? b.Primary : (i % 3 == 1 ? b.SeasonalAccent : SKColors.White);
-            Draw.Star(c, new SKPoint((float)(rnd.NextDouble() * w), (float)(rnd.NextDouble() * h)),
-                (float)(w * (0.008 + rnd.NextDouble() * 0.018)), col.WithAlpha((byte)rnd.Next(120, 230)), rnd.Next(0, 45));
+            var at = new SKPoint((float)(rnd.NextDouble() * w), (float)(rnd.NextDouble() * h));
+            var r = (float)(w * (0.008 + rnd.NextDouble() * 0.018));
+            var alpha = (byte)rnd.Next(120, 230);
+            var turn = rnd.Next(0, 45);
+            if (!copy.Contains(at)) Draw.Star(c, at, r, col.WithAlpha(alpha), turn);
         }
-        // tiny snow dots
         using (var sp = new SKPaint { IsAntialias = true, Color = SKColors.White.WithAlpha(110) })
             for (int i = 0; i < 140; i++)
-                c.DrawCircle((float)(rnd.NextDouble() * w), (float)(rnd.NextDouble() * h), (float)(1.5 + rnd.NextDouble() * 3.2), sp);
+            {
+                var at = new SKPoint((float)(rnd.NextDouble() * w), (float)(rnd.NextDouble() * h));
+                var r = (float)(1.5 + rnd.NextDouble() * 3.2);
+                if (!copy.Contains(at)) c.DrawCircle(at, r, sp);
+            }
         Watermark(c, w, h, b, SKColors.White, 10, seed);
     }
 

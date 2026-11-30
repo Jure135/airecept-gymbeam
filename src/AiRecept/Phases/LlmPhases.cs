@@ -220,7 +220,7 @@ public sealed class CreatePhase : IPhase
     public string Name => "create";
     public string Title => "Faza 4 · Izrada objava";
     public string Input => "content_plan.json + brand_analysis.json + činjenice + asseti (službene slike proizvoda, logo, font).";
-    public string Work => "Za svaku objavu model piše konačne tekstove slajdova, opis, hashtagove, alt tekst i art direkciju (predložak, pozadina, slike proizvoda); kod renderira PNG slajdove (1080×1350 / 1080×1920) i MP4 za reel.";
+    public string Work => "Za svaku objavu model piše konačne tekstove slajdova, opis, hashtagove, alt tekst i art direkciju (predložak, pozadina, slike proizvoda); kod renderira PNG slajdove (1080×1350 / 1080×1920) i MP4 sa zvukom za reel.";
     public string Output => "04_create/post_N/spec.json, slide_XX.png, reel.mp4, caption.txt, alt_text.txt, render_report.json";
 
     public IEnumerable<string> OutputFiles(RunContext ctx)

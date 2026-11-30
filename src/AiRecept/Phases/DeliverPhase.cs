@@ -1,12 +1,13 @@
-using System.Net;
 using System.Text;
+using AiRecept.Audio;
 using AiRecept.Core;
 using AiRecept.Models;
+using AiRecept.Rendering;
 
 namespace AiRecept.Phases;
 
 /// <summary>Phase 6 – delivery: packages the three posts, an Instagram-style preview, the report and the full prompt trace.</summary>
-public sealed class DeliverPhase : IPhase
+public sealed partial class DeliverPhase : IPhase
 {
     private readonly IReadOnlyList<IPhase> _allPhases;
     public DeliverPhase(IReadOnlyList<IPhase> allPhases) => _allPhases = allPhases;
@@ -14,78 +15,173 @@ public sealed class DeliverPhase : IPhase
     public string Name => "deliver";
     public string Title => "Faza 6 · Isporuka";
     public string Input => "Sve prethodne faze.";
-    public string Work => "Slaže Objava_1..3 (mediji + opis + alt tekst + obrazloženje), preview.html (izgled kao na Instagramu), REPORT.md, izvore, promptove i trag svih LLM poziva.";
+    public string Work => "Slaže Objava_1..3 (mediji + opis + alt tekst + obrazloženje), preview.html (izgled kao na Instagramu), REPORT.md, izvore, promptove i trag svih LLM poziva. Renderi koji nedostaju prvo se ponovno izrade, a prethodna isporuka zamjenjuje se tek potpunom novom.";
     public string Output => "06_delivery/ (spremno za predaju)";
 
     public static string ManifestPath(RunContext ctx) => Path.Combine(ctx.DeliveryDir, "manifest.json");
     public IEnumerable<string> OutputFiles(RunContext ctx) => new[] { ManifestPath(ctx), Path.Combine(ctx.DeliveryDir, "preview.html") };
 
-    public Task RunAsync(RunContext ctx, PhaseServices sv, CancellationToken ct)
+    public async Task RunAsync(RunContext ctx, PhaseServices sv, CancellationToken ct)
     {
         var brief = Json.Load<Brief>(BriefPhase.BriefPath(ctx));
         var research = Json.Load<ResearchResult>(ResearchPhase.ResultPath(ctx));
         var analysis = Json.Load<BrandAnalysis>(AnalysisPhase.ResultPath(ctx));
         var plan = Json.Load<ContentPlan>(PlanPhase.ResultPath(ctx));
         var review = Json.Load<ReviewReport>(ReviewPhase.ResultPath(ctx));
-        var outDir = ctx.DeliveryDir;
+        var rebuilt = await RebuildMissingMediaAsync(ctx, sv, research, analysis, plan, ct);
 
-        // clean previous deliveries (keep the folder)
-        foreach (var d in Directory.GetDirectories(outDir)) Directory.Delete(d, recursive: true);
-        foreach (var f in Directory.GetFiles(outDir)) File.Delete(f);
-
-        var posts = new List<DeliveredPost>();
-        foreach (var concept in plan.Posts)
+        // The package is built next to the old delivery and swapped in only when it is complete: whatever goes
+        // wrong on the way, the previous delivery (and its media) is still there.
+        var outDir = Path.Combine(ctx.RunDir, "06_delivery.new");
+        if (Directory.Exists(outDir)) Directory.Delete(outDir, recursive: true);
+        try
         {
-            var spec = Json.Load<PostSpec>(PostProducer.SpecPath(ctx, concept.Number));
-            var srcDir = PostProducer.PostDir(ctx, concept.Number);
-            var folder = $"Objava_{concept.Number}_{Files.SafeName(PlanPhase.FormatHr(concept.Format))}";
-            var dst = Path.Combine(outDir, folder);
-            Directory.CreateDirectory(dst);
-            var dp = new DeliveredPost { Concept = concept, Spec = spec, Folder = folder, Review = review.Posts.FirstOrDefault(p => p.PostNumber == concept.Number) };
+            var posts = new List<DeliveredPost>();
+            foreach (var concept in plan.Posts)
+                posts.Add(await PackAsync(ctx, research, review, concept, rebuilt.Contains(concept.Number), outDir, ct));
 
-            var isReel = concept.Format == PostFormat.Reel;
-            foreach (var s in spec.Slides)
-            {
-                var from = Path.Combine(srcDir, $"slide_{s.Index:00}.png");
-                if (!File.Exists(from)) continue;
-                var name = isReel ? $"kadar_{s.Index:00}.png" : $"objava{concept.Number}_slajd_{s.Index:00}.png";
-                File.Copy(from, Path.Combine(dst, name), true);
-                dp.Media.Add($"{folder}/{name}");
-            }
-            var video = Path.Combine(srcDir, "reel.mp4");
-            if (isReel && File.Exists(video))
-            {
-                File.Copy(video, Path.Combine(dst, $"objava{concept.Number}_reel.mp4"), true);
-                dp.Video = $"{folder}/objava{concept.Number}_reel.mp4";
-                if (dp.Media.Count > 0)
-                {
-                    File.Copy(Path.Combine(dst, Path.GetFileName(dp.Media[0])), Path.Combine(dst, "naslovnica_reela.png"), true);
-                    dp.Cover = $"{folder}/naslovnica_reela.png";
-                }
-            }
-            Files.WriteAtomic(Path.Combine(dst, "opis_objave.txt"), PostProducer.CaptionWithHashtags(spec));
-            Files.WriteAtomic(Path.Combine(dst, "alt_tekst.txt"), spec.AltText);
-            Files.WriteAtomic(Path.Combine(dst, "objava.md"), PostMarkdown(dp, research));
-            posts.Add(dp);
+            // supporting documents
+            Copy(Path.Combine(ctx.ResearchDir, "facts.md"), Path.Combine(outDir, "izvori_i_cinjenice.md"));
+            Copy(Path.Combine(ctx.AnalysisDir, "brand_analysis.md"), Path.Combine(outDir, "analiza_brenda.md"));
+            Copy(Path.Combine(ctx.PlanDir, "content_plan.md"), Path.Combine(outDir, "plan_sadrzaja.md"));
+            Copy(Path.Combine(ctx.ReviewDir, "review.md"), Path.Combine(outDir, "provjera_i_dorada.md"));
+            sv.Prompts.Snapshot(Path.Combine(outDir, "promptovi"));
+            var trace = Path.Combine(outDir, "llm_trace");
+            Directory.CreateDirectory(trace);
+            foreach (var f in Directory.GetFiles(ctx.LlmDir).Where(f => f.EndsWith(".request.md") || f.EndsWith(".response.json") || f.EndsWith(".meta.json")))
+                File.Copy(f, Path.Combine(trace, Path.GetFileName(f)), true);
+
+            Json.Save(Path.Combine(outDir, Path.GetFileName(ManifestPath(ctx))), Manifest(ctx, sv, brief, posts));
+            Files.WriteAtomic(Path.Combine(outDir, "preview.html"), PreviewHtml(brief, research, analysis, plan, posts, ctx));
+            Files.WriteAtomic(Path.Combine(outDir, "REPORT.md"), Report(ctx, sv, brief, research, analysis, plan, posts));
+            Publish(outDir, ctx.DeliveryDir);
         }
+        finally
+        {
+            if (Directory.Exists(outDir)) Directory.Delete(outDir, recursive: true);
+        }
+        ctx.Log.Ok($"Isporuka spremna: {ctx.Rel(ctx.DeliveryDir)} (otvorite preview.html).");
+    }
 
-        // supporting documents
-        Copy(Path.Combine(ctx.ResearchDir, "facts.md"), Path.Combine(outDir, "izvori_i_cinjenice.md"));
-        Copy(Path.Combine(ctx.AnalysisDir, "brand_analysis.md"), Path.Combine(outDir, "analiza_brenda.md"));
-        Copy(Path.Combine(ctx.PlanDir, "content_plan.md"), Path.Combine(outDir, "plan_sadrzaja.md"));
-        Copy(Path.Combine(ctx.ReviewDir, "review.md"), Path.Combine(outDir, "provjera_i_dorada.md"));
-        sv.Prompts.Snapshot(Path.Combine(outDir, "promptovi"));
-        var trace = Path.Combine(outDir, "llm_trace");
-        Directory.CreateDirectory(trace);
-        foreach (var f in Directory.GetFiles(ctx.LlmDir).Where(f => f.EndsWith(".request.md") || f.EndsWith(".response.json") || f.EndsWith(".meta.json")))
-            File.Copy(f, Path.Combine(trace, Path.GetFileName(f)), true);
+    /// <summary>
+    /// Slides and reels in 04_create are not stored in the repository/ZIP, so a fresh copy of a finished run has none.
+    /// They are rendered again from spec.json. Returns the numbers of the posts that were rendered.
+    /// </summary>
+    private static async Task<HashSet<int>> RebuildMissingMediaAsync(RunContext ctx, PhaseServices sv, ResearchResult research,
+        BrandAnalysis analysis, ContentPlan plan, CancellationToken ct)
+    {
+        var rebuilt = new HashSet<int>();
+        PostProducer? producer = null;
+        try
+        {
+            foreach (var concept in plan.Posts)
+            {
+                var spec = Json.Load<PostSpec>(PostProducer.SpecPath(ctx, concept.Number));
+                var noSlides = spec.Slides.Any(s => !File.Exists(PostProducer.SlidePath(ctx, concept.Number, s.Index)));
+                var noReel = concept.Format == PostFormat.Reel && ctx.Config.Video.Enabled
+                             && !File.Exists(PostProducer.VideoPath(ctx, concept.Number)) && ReelRenderer.FfmpegAvailable(ctx.Config.Video);
+                if (!noSlides && !noReel) continue;
+                ctx.Log.Info($"Objava {concept.Number}: renderi nedostaju – ponovno ih izrađujem iz spec.json{(noReel ? " (reel traje minutu-dvije)" : "")}.");
+                producer ??= new PostProducer(ctx, research, analysis, sv.Images);
+                await producer.RenderAsync(spec, ct, withVideo: noReel);
+                rebuilt.Add(concept.Number);
+            }
+        }
+        finally
+        {
+            producer?.Dispose();
+        }
+        return rebuilt;
+    }
 
-        var manifest = Manifest(ctx, sv, brief, posts);
-        Json.Save(ManifestPath(ctx), manifest);
-        Files.WriteAtomic(Path.Combine(outDir, "preview.html"), PreviewHtml(brief, research, analysis, plan, posts, ctx));
-        Files.WriteAtomic(Path.Combine(outDir, "REPORT.md"), Report(ctx, sv, brief, research, analysis, plan, posts));
-        ctx.Log.Ok($"Isporuka spremna: {ctx.Rel(outDir)} (otvorite preview.html).");
-        return Task.CompletedTask;
+    /// <summary>Puts one post into the package. Throws when a slide is missing – a delivery without media is never "done".</summary>
+    private static async Task<DeliveredPost> PackAsync(RunContext ctx, ResearchResult research, ReviewReport review, PostConcept concept,
+        bool rebuilt, string outDir, CancellationToken ct)
+    {
+        var n = concept.Number;
+        var spec = Json.Load<PostSpec>(PostProducer.SpecPath(ctx, n));
+        var folder = $"Objava_{n}_{Files.SafeName(PlanPhase.FormatHr(concept.Format))}";
+        var dst = Path.Combine(outDir, folder);
+        Directory.CreateDirectory(dst);
+        var log = review.Posts.FirstOrDefault(p => p.PostNumber == n);
+        var dp = new DeliveredPost
+        {
+            Concept = concept, Spec = spec, Folder = folder, Review = log, OwnTrack = ReelRenderer.UsesOwnTrack(ctx.Config.Video),
+            Sound = log is null || log.Audio == AudioReport.None.Summary ? "" : log.Audio,
+        };
+
+        var isReel = concept.Format == PostFormat.Reel;
+        foreach (var s in spec.Slides)
+        {
+            var from = PostProducer.SlidePath(ctx, n, s.Index);
+            if (!File.Exists(from)) throw new InvalidOperationException($"Objava {n}: nedostaje slajd {s.Index}. Prethodna isporuka nije mijenjana.");
+            var name = isReel ? $"kadar_{s.Index:00}.png" : $"objava{n}_slajd_{s.Index:00}.png";
+            File.Copy(from, Path.Combine(dst, name), true);
+            dp.Media.Add($"{folder}/{name}");
+        }
+        if (dp.Media.Count == 0) throw new InvalidOperationException($"Objava {n} nema nijedan slajd. Prethodna isporuka nije mijenjana.");
+
+        if (isReel)
+        {
+            var name = $"objava{n}_reel.mp4";
+            var video = PostProducer.VideoPath(ctx, n);
+            var previous = Path.Combine(ctx.DeliveryDir, folder, name);
+            if (rebuilt && File.Exists(video))
+            {
+                var sound = await AudioProbe.MeasureAsync(video, ctx.Config.Video, ct);
+                if (AudioProbe.Check(sound, ctx.Config.Video).FirstOrDefault(i => i.Severity == "blocker") is { } blocker)
+                    throw new InvalidOperationException($"Objava {n}: {blocker.Message} Prethodna isporuka nije mijenjana.");
+                dp.Sound = sound.HasAudio ? sound.Summary : "";
+            }
+            else if (!File.Exists(video) && ctx.Config.Video.Enabled)
+            {
+                var keep = File.Exists(previous);
+                ctx.Log.Warn($"Objava {n}: bez ffmpega se reel ne može izraditi – {(keep ? "zadržan je MP4 iz prethodne isporuke" : "isporučen je samo niz kadrova (PNG)")}.");
+                if (keep) video = previous;
+            }
+            if (File.Exists(video))
+            {
+                File.Copy(video, Path.Combine(dst, name), true);
+                dp.Video = $"{folder}/{name}";
+                File.Copy(Path.Combine(dst, Path.GetFileName(dp.Media[0])), Path.Combine(dst, "naslovnica_reela.png"), true);
+                dp.Cover = $"{folder}/naslovnica_reela.png";
+            }
+        }
+        Files.WriteAtomic(Path.Combine(dst, "opis_objave.txt"), PostProducer.CaptionWithHashtags(spec));
+        Files.WriteAtomic(Path.Combine(dst, "alt_tekst.txt"), spec.AltText);
+        Files.WriteAtomic(Path.Combine(dst, "objava.md"), PostMarkdown(dp, research));
+        return dp;
+    }
+
+    /// <summary>
+    /// Swaps the finished package in: new and changed files first, leftovers of the old delivery last, so nothing is
+    /// ever missing in between. Unchanged files are left alone (they may be open in a viewer or player).
+    /// </summary>
+    private static void Publish(string from, string to)
+    {
+        var files = Directory.GetFiles(from, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(from, f)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var f in files)
+        {
+            string source = Path.Combine(from, f), target = Path.Combine(to, f);
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            Unlocked(f, () =>
+            {
+                if (!File.Exists(target) || Hashing.Sha256File(source) != Hashing.Sha256File(target)) File.Move(source, target, overwrite: true);
+            });
+        }
+        foreach (var old in Directory.GetFiles(to, "*", SearchOption.AllDirectories).Where(o => !files.Contains(Path.GetRelativePath(to, o))))
+            Unlocked(Path.GetRelativePath(to, old), () => File.Delete(old));
+        foreach (var dir in Directory.GetDirectories(to, "*", SearchOption.AllDirectories).OrderByDescending(d => d.Length))
+            if (!Directory.EnumerateFileSystemEntries(dir).Any()) Directory.Delete(dir);
+    }
+
+    private static void Unlocked(string file, Action action)
+    {
+        try { action(); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new InvalidOperationException($"Datoteka {file} otvorena je u drugom programu. Zatvorite je i ponovite naredbu – ništa nije izgubljeno. ({ex.Message})", ex);
+        }
     }
 
     private sealed class DeliveredPost
@@ -97,7 +193,17 @@ public sealed class DeliverPhase : IPhase
         public List<string> Media { get; } = new();
         public string? Video { get; set; }
         public string? Cover { get; set; }
+        /// <summary>Measured sound of the delivered reel (empty = silent).</summary>
+        public string Sound { get; set; } = "";
+        /// <summary>The reel uses the user's own track (Video:AudioPath) instead of the composed one.</summary>
+        public bool OwnTrack { get; init; }
     }
+
+    private const string SoundNote = "Instrumentalna podloga bez govora; rezovi scena padaju na dobu glazbe. Zadano je originalna skladba sintetizirana u receptu (bez tuđih snimaka i uzoraka), a umjesto nje može se zadati vlastita (`Video:AudioPath`).";
+
+    private const string OwnTrackNote = "Vlastita podloga zadana preko `Video:AudioPath`.";
+
+    private static string Audio(DeliveredPost p) => p.Video is null ? "" : p.Sound;
 
     private static void Copy(string from, string to)
     {
@@ -111,11 +217,12 @@ public sealed class DeliverPhase : IPhase
         var sb = new StringBuilder();
         sb.AppendLine($"# Objava {c.Number}: {c.WorkingTitle}");
         sb.AppendLine();
-        sb.AppendLine($"- **Format:** {PlanPhase.FormatHr(c.Format)} ({s.Slides.Count} {(c.Format == PostFormat.Reel ? "scena" : "slajd(ova)")}{(p.Video is not null ? ", MP4 1080×1920" : c.Format is PostFormat.StorySequence ? ", 1080×1920" : ", 1080×1350")})");
+        sb.AppendLine($"- **Format:** {PlanPhase.FormatHr(c.Format)} ({s.Slides.Count} {(c.Format == PostFormat.Reel ? "scena" : "slajd(ova)")}{(p.Video is not null ? $", MP4 1080×1920{(Audio(p).Length > 0 ? " sa zvukom" : "")}" : c.Format is PostFormat.StorySequence ? ", 1080×1920" : ", 1080×1350")})");
         sb.AppendLine($"- **Cilj:** {PlanPhase.GoalHr(c.Goal)} · **metrika uspjeha:** {c.PrimaryMetric}");
         sb.AppendLine($"- **Koncept:** {c.Concept}");
         sb.AppendLine($"- **Zašto odgovara brendu:** {c.WhyItFitsBrand}");
         sb.AppendLine($"- **Art direkcija:** {s.DesignRationale}");
+        if (Audio(p).Length > 0) sb.AppendLine($"- **Zvuk:** {(p.OwnTrack ? OwnTrackNote : SoundNote)} Izmjereno: {Audio(p)}.");
         sb.AppendLine();
         sb.AppendLine("## Opis objave (caption)");
         sb.AppendLine();
@@ -175,123 +282,8 @@ public sealed class DeliverPhase : IPhase
         phases = ctx.State.Phases.Select(p => new { p.Name, status = p.Status.ToString(), duration_ms = p.DurationMs, wait_ms = p.WaitMs, p.Executions }),
         llm_calls = ctx.State.LlmCalls.Where(c => c.Status != "superseded"),
         generations = ctx.State.Generations,
-        posts = posts.Select(p => new { number = p.Concept.Number, format = p.Concept.Format.ToString(), goal = p.Concept.Goal.ToString(), folder = p.Folder, media = p.Media, video = p.Video }),
+        posts = posts.Select(p => new { number = p.Concept.Number, format = p.Concept.Format.ToString(), goal = p.Concept.Goal.ToString(), folder = p.Folder, media = p.Media, video = p.Video, audio = Audio(p) }),
     };
-
-    // ------------------------------------------------------------------ preview.html
-
-    private static string H(string s) => WebUtility.HtmlEncode(s ?? "");
-
-    private static string CaptionHtml(string caption, IEnumerable<string> tags)
-    {
-        var body = H(caption).Replace("\n", "<br>");
-        var t = string.Join(" ", tags.Select(x => $"<span class=\"tag\">{H(x)}</span>"));
-        return body + (t.Length > 0 ? "<br><br>" + t : "");
-    }
-
-    private static string PreviewHtml(Brief brief, ResearchResult r, BrandAnalysis a, ContentPlan plan, List<DeliveredPost> posts, RunContext ctx)
-    {
-        var k = r.BrandKit;
-        var avatar = "";
-        var mark = string.IsNullOrEmpty(k.FaviconPng) ? "" : ctx.Abs(k.FaviconPng);
-        if (File.Exists(mark)) avatar = "data:image/png;base64," + Convert.ToBase64String(File.ReadAllBytes(mark));
-
-        var sb = new StringBuilder();
-        sb.Append($$"""
-<!doctype html>
-<html lang="hr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{H(brief.BrandName)}} – tri objave (AI recept)</title>
-<style>
-:root{--brand:{{k.Primary}};--brand2:{{k.Secondary}};--dark:{{k.Dark}};--bg:#fafafa;--card:#fff;--text:#111;--muted:#737373;--line:#dbdbdb}
-@media (prefers-color-scheme: dark){:root{--bg:#0b0b0b;--card:#161616;--text:#f2f2f2;--muted:#a3a3a3;--line:#2a2a2a} }
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
-header.top{max-width:1320px;margin:0 auto;padding:28px 16px 8px}
-header.top h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}header.top p{margin:4px 0;color:var(--muted)}
-.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sw{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}.sw i{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid var(--line)}
-main{max-width:1320px;margin:0 auto;padding:8px 16px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px;align-items:start}
-.post{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.label{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--brand);color:#fff;font-weight:800;letter-spacing:.02em}
-.label small{font-weight:600;opacity:.9}
-.ighead{display:flex;align-items:center;gap:10px;padding:10px 12px}.ighead img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--brand)}
-.ighead b{font-size:14px}.ighead span{color:var(--muted);font-size:12px;display:block}
-.media{position:relative;background:#000}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
-.track img{width:100%;flex:0 0 100%;scroll-snap-align:start;display:block}
-.media video{width:100%;display:block;aspect-ratio:9/16;background:#000}
-.dots{display:flex;justify-content:center;gap:5px;padding:8px 0 2px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--brand)}
-.nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;font-size:18px;cursor:pointer}
-.nav.l{left:8px}.nav.r{right:8px}
-.actions{display:flex;gap:14px;padding:8px 12px 2px}.actions svg{width:24px;height:24px;stroke:var(--text);fill:none;stroke-width:1.8}.actions .save{margin-left:auto}
-.caption{padding:6px 12px 12px;font-size:14px;white-space:normal}.caption b{margin-right:4px}.tag{color:#4a7bd0}
-.meta{border-top:1px solid var(--line);padding:12px 14px;font-size:13px;color:var(--text)}.meta dt{font-weight:700;margin-top:8px}.meta dd{margin:2px 0 0;color:var(--muted)}
-.files{padding:0 14px 14px;font-size:12px;color:var(--muted)}.files a{color:inherit}
-footer{max-width:1320px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
-</style>
-</head>
-<body>
-<header class="top">
-<h1>{{H(brief.BrandName)}} · @{{H(brief.InstagramHandle)}} – tri gotove objave</h1>
-<p>{{H(plan.StrategyNote)}}</p>
-<p>Demonstracija (nije objavljeno). Generirano receptom <b>AiRecept {{RunContext.ToolVersion}}</b> · run <code>{{H(ctx.RunId)}}</code> · {{DateTimeOffset.Now:dd. MM. yyyy.}}</p>
-<div class="swatches">
-""");
-        foreach (var (hex, role) in new[] { (k.Primary, "primarna"), (k.Secondary, "sekundarna"), (k.Dark, "tamna"), (k.Light, "svijetla") }
-                     .Concat(a.Palette.Where(p => p.Role == "seasonal").Select(p => (p.Hex, "sezonska"))))
-            sb.Append($"<span class=\"sw\"><i style=\"background:{H(hex)}\"></i>{H(hex)} {H(role)}</span>");
-        sb.Append("</div></header>\n<main>\n");
-
-        foreach (var p in posts)
-        {
-            var c = p.Concept;
-            sb.Append($"<article class=\"post\" id=\"objava{c.Number}\">\n<div class=\"label\">OBJAVA {c.Number}<small>{H(PlanPhase.FormatHr(c.Format))} · {H(PlanPhase.GoalHr(c.Goal))}</small></div>\n");
-            sb.Append($"<div class=\"ighead\">{(avatar.Length > 0 ? $"<img src=\"{avatar}\" alt=\"\">" : "")}<div><b>{H(brief.InstagramHandle)}</b><span>{H(brief.BrandName)} · demo</span></div></div>\n");
-            sb.Append("<div class=\"media\">");
-            if (p.Video is not null)
-                sb.Append($"<video src=\"{H(p.Video)}\" poster=\"{H(p.Cover ?? "")}\" controls muted loop playsinline preload=\"metadata\"></video>");
-            else
-            {
-                sb.Append($"<div class=\"track\" data-track>");
-                foreach (var m in p.Media) sb.Append($"<img src=\"{H(m)}\" alt=\"{H(p.Spec.AltText)}\" loading=\"lazy\">");
-                sb.Append("</div>");
-                if (p.Media.Count > 1) sb.Append("<button class=\"nav l\" data-prev aria-label=\"prethodni\">‹</button><button class=\"nav r\" data-next aria-label=\"sljedeći\">›</button>");
-            }
-            sb.Append("</div>");
-            if (p.Video is null && p.Media.Count > 1)
-                sb.Append("<div class=\"dots\" data-dots>" + string.Concat(p.Media.Select((_, i) => i == 0 ? "<i class=\"on\"></i>" : "<i></i>")) + "</div>");
-            sb.Append("""
-<div class="actions"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24"><path d="M22 3 9.5 13.5M22 3l-7 18-4-8-8-4z"/></svg><svg class="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></div>
-""");
-            sb.Append($"<div class=\"caption\"><b>{H(brief.InstagramHandle)}</b>{CaptionHtml(p.Spec.Caption, p.Spec.Hashtags)}</div>\n");
-            sb.Append("<dl class=\"meta\">");
-            sb.Append($"<dt>Cilj i metrika</dt><dd>{H(PlanPhase.GoalHr(c.Goal))} – {H(c.PrimaryMetric)}</dd>");
-            sb.Append($"<dt>Koncept</dt><dd>{H(c.Concept)}</dd>");
-            sb.Append($"<dt>Zašto odgovara brendu</dt><dd>{H(c.WhyItFitsBrand)}</dd>");
-            if (p.Review?.Iterations.LastOrDefault() is { } last)
-                sb.Append($"<dt>Provjera</dt><dd>Brend {last.Scores.BrandConsistency}/10 · čitljivost {last.Scores.Legibility}/10 · proizvod {last.Scores.ProductAccuracy}/10 · tekst {last.Scores.CopyQuality}/10 · cilj {last.Scores.GoalFit}/10 · {H(p.Review.Approval)}</dd>");
-            sb.Append("</dl>");
-            sb.Append($"<div class=\"files\">Datoteke: <a href=\"{H(p.Folder)}/\">{H(p.Folder)}/</a> · <a href=\"{H(p.Folder)}/objava.md\">objava.md</a> · <a href=\"{H(p.Folder)}/opis_objave.txt\">opis_objave.txt</a></div>\n</article>\n");
-        }
-
-        sb.Append("""
-</main>
-<footer>Proizvodi, pakiranja i logo su službene slike brenda (komponirane, nikad generirane). Cijene i tvrdnje dolaze isključivo iz provjerenih izvora navedenih u izvori_i_cinjenice.md. Brojke reakcija namjerno nisu prikazane (demo).</footer>
-<script>
-document.querySelectorAll('.post').forEach(function(post){
-  var track=post.querySelector('[data-track]'); if(!track) return;
-  var dots=post.querySelectorAll('[data-dots] i');
-  function go(d){ track.scrollBy({left:d*track.clientWidth,behavior:'smooth'}); }
-  var p=post.querySelector('[data-prev]'), n=post.querySelector('[data-next]');
-  if(p) p.addEventListener('click',function(){go(-1)}); if(n) n.addEventListener('click',function(){go(1)});
-  track.addEventListener('scroll',function(){ var i=Math.round(track.scrollLeft/track.clientWidth); dots.forEach(function(d,j){d.classList.toggle('on',i===j)}); });
-});
-</script>
-</body>
-</html>
-""");
-        return sb.ToString();
-    }
 
     // ------------------------------------------------------------------ REPORT.md
 
@@ -308,7 +300,7 @@ document.querySelectorAll('.post').forEach(function(post){
         sb.AppendLine();
         sb.AppendLine($"- LLM: **{sv.Llm.ProviderName}** · model `{sv.Llm.Model}` · effort `{ctx.Config.Llm.Effort}` · strukturirani JSON izlaz (shema iz C# modela)");
         sb.AppendLine($"- Slike: **{sv.Images.Name}** (proizvodi, logo i tekst se uvijek komponiraju iz službenih asseta)");
-        sb.AppendLine($"- Render: SkiaSharp (C#), font `{r.BrandKit.FontFamily}` · video: ffmpeg (H.264) · .NET {Environment.Version}");
+        sb.AppendLine($"- Render: SkiaSharp (C#), font `{r.BrandKit.FontFamily}` · video: ffmpeg (H.264 + AAC) · zvuk: {(!ctx.Config.Video.Audio ? "isključen" : ReelRenderer.UsesOwnTrack(ctx.Config.Video) ? "vlastita podloga (`Video:AudioPath`)" : "podloga složena u kodu (`Audio/Soundtrack.cs`)")} · .NET {Environment.Version}");
         sb.AppendLine();
         sb.AppendLine("## Faze recepta (ulaz → rad → izlaz) i vrijeme");
         sb.AppendLine();
@@ -358,7 +350,7 @@ document.querySelectorAll('.post').forEach(function(post){
             sb.AppendLine();
             sb.AppendLine($"- Format: **{PlanPhase.FormatHr(c.Format)}** · cilj: **{PlanPhase.GoalHr(c.Goal)}** · metrika: {c.PrimaryMetric}");
             sb.AppendLine($"- Obrazloženje: {c.WhyItFitsBrand}");
-            sb.AppendLine($"- Datoteke: `{p.Folder}/` ({p.Media.Count} slika{(p.Video is not null ? " + MP4" : "")})");
+            sb.AppendLine($"- Datoteke: `{p.Folder}/` ({p.Media.Count} slika{(p.Video is not null ? " + MP4" : "")}){(Audio(p).Length > 0 ? $" · zvuk: {Audio(p)}" : "")}");
             if (p.Review?.Iterations.LastOrDefault() is { } last)
                 sb.AppendLine($"- Provjera: brend {last.Scores.BrandConsistency}/10, čitljivost {last.Scores.Legibility}/10, proizvod {last.Scores.ProductAccuracy}/10, tekst {last.Scores.CopyQuality}/10, cilj {last.Scores.GoalFit}/10 · {p.Review.Approval}");
             sb.AppendLine();

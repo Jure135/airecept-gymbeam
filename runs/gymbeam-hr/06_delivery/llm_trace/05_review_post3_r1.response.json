@@ -20,7 +20,7 @@
       "severity": "major",
       "slide": 1,
       "category": "layout",
-      "description": "Naslov „Prvi prozorčić otvara se 1. prosinca” zauzima četiri reda pa je hero proizvod u prvoj sekundi malen u donjem dijelu kadra – slabiji „thumb-stop” za kupovni cilj.",
+      "description": "Naslov „Prvi prozorčić otvara se 1. prosinca” zauzima četiri reda pa je proizvod u prvoj sekundi malen u donjem dijelu kadra – slabiji „thumb-stop” za kupovni cilj.",
       "fix": "Skratiti na „Prvi prozorčić: **1. prosinca**” – poruka i datum ostaju, a kutija dobiva znatno više prostora.",
       "fixed": true
     },
@@ -31,10 +31,18 @@
       "description": "„Osigurajte svoj na vrijeme” bez imenice zvuči nedovršeno izvan konteksta.",
       "fix": "„Osigurajte **svoj kalendar**” – jasan poziv na akciju uz pill „Link u opisu profila”.",
       "fixed": true
+    },
+    {
+      "severity": "minor",
+      "slide": 0,
+      "category": "other",
+      "description": "Alt tekst navodi naslov koji se skraćuje i ne spominje da reel ima zvuk.",
+      "fix": "Uskladiti alt tekst sa završnim natpisima i navesti da je podloga instrumentalna, bez govora.",
+      "fixed": true
     }
   ],
   "approved": true,
-  "summary": "Reel dosljedno koristi tamnozelenu boju s aktualnog pakiranja MERRY FITMAS uz narančastu brenda, a svi podaci (24 proizvoda, sadržaj, cijena 81,95 € s datumom, „ograničen broj komada”) dolaze iz službenog opisa; datum je točno formuliran kao otvaranje prvog prozorčića. Dorađene su prva i završna scena kako bi proizvod bio veći i potpuno vidljiv (bez prekrivanja logotipa na pakiranju) te kako bi CTA bio jasan.",
+  "summary": "Reel dosljedno koristi tamnozelenu boju s aktualnog pakiranja MERRY FITMAS uz narančastu brenda, izrezi kutije su čisti i s prirodnom sjenom, a svi podaci (24 proizvoda, sadržaj, cijena 81,95 € s datumom, „ograničen broj komada”) dolaze iz službenog opisa; datum je točno formuliran kao otvaranje prvog prozorčića. Dorađene su prva i završna scena kako bi proizvod bio veći i potpuno vidljiv te kako bi CTA bio jasan, a alt tekst usklađen je s natpisima i zvukom.",
   "spec_changed": true,
   "revised_spec": {
     "post_number": 3,
@@ -164,7 +172,7 @@
       "#poklon",
       "#christmas"
     ],
-    "alt_text": "Animirani reel: tamnozelena blagdanska pozadina sa zvjezdicama, natpis „Prvi prozorčić otvara se 1. prosinca” i kutija GymBeam adventskog kalendara MERRY FITMAS.",
+    "alt_text": "Animirani reel uz instrumentalnu blagdansku glazbu, bez govora: tamnozelena pozadina sa zvjezdicama, natpis „Prvi prozorčić: 1. prosinca” i kutija GymBeam adventskog kalendara MERRY FITMAS; slijede sadržaj kalendara, cijena 81,95 € i poziv „Osigurajte svoj kalendar”.",
     "calculations": [],
     "fact_ids_used": [
       "F29",
@@ -173,6 +181,6 @@
       "F32",
       "F33"
     ],
-    "design_rationale": "Scene 1–4 koriste blagdansku pozadinu u tamnozelenoj boji preuzetoj s aktualnog pakiranja MERRY FITMAS (A18) uz narančaste i ružičasto-bež akcente, a završna scena prelazi na punu narančastu brenda kao jasan potpis i poziv na akciju. Svaka scena nosi jednu ideju s malo teksta i animiranim ulaskom elemenata, a proizvod je uvijek službena slika aktualnog pakiranja (zatvorena kutija A18/A22, otvoreni kalendar A20, lifestyle A21)."
+    "design_rationale": "Scene 1–4 koriste blagdansku pozadinu u tamnozelenoj boji preuzetoj s aktualnog pakiranja MERRY FITMAS (A18) uz narančaste i ružičasto-bež akcente, a završna scena prelazi na punu narančastu brenda kao jasan potpis i poziv na akciju. Svaka scena nosi jednu ideju s malo teksta i animiranim ulaskom elemenata, a proizvod je uvijek službena slika aktualnog pakiranja (zatvorena kutija A18/A22, otvoreni kalendar A20, lifestyle A21). Reel prati instrumentalna blagdanska podloga, a rezovi scena padaju na dobu glazbe; sve važno stoji i u tekstu na slici, pa se razumije i bez zvuka."
   }
 }

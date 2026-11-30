@@ -1,4 +1,5 @@
 using System.Text;
+using AiRecept.Audio;
 using AiRecept.Core;
 using AiRecept.Llm;
 using AiRecept.Models;
@@ -36,6 +37,8 @@ public sealed class PostReviewLog
     public CheckResult FinalChecks { get; set; } = new();
     public List<CheckIssue> FinalRenderIssues { get; set; } = new();
     public List<CheckIssue> FinalPlatformIssues { get; set; } = new();
+    /// <summary>Measured sound of the finished reel (empty for posts without video).</summary>
+    public string Audio { get; set; } = "";
     public string Approval { get; set; } = "";
 }
 
@@ -48,14 +51,15 @@ public sealed class ReviewReport
 /// <summary>
 /// Phase 5 – verification &amp; refinement. Per post: deterministic checks (fact guard, Instagram rules,
 /// contrast/overflow/safe zones) → vision review by the model (scores, issues, corrected spec) → re-render →
-/// re-check (max N rounds) → human feedback / approval. Everything is logged for later learning.
+/// re-check (max N rounds) → human feedback / approval → final reel with a measured soundtrack. Everything is
+/// logged for later learning.
 /// </summary>
 public sealed class ReviewPhase : IPhase
 {
     public string Name => "review";
     public string Title => "Faza 5 · Provjera i dorada";
     public string Input => "spec.json + renderirani slajdovi + činjenice + analiza; opcionalno 05_review/human_feedback.json";
-    public string Work => "Kod provjerava brojeve/cijene naspram činjenica, pravila Instagrama, kontrast, prelijevanje teksta i sigurne zone; model vizualno ocjenjuje slajdove i vraća ispravljenu specifikaciju; ponovno renderiranje; ljudsko odobrenje ili komentar.";
+    public string Work => "Kod provjerava brojeve/cijene naspram činjenica, pravila Instagrama, kontrast, prelijevanje teksta i sigurne zone; model vizualno ocjenjuje slajdove i vraća ispravljenu specifikaciju; ponovno renderiranje; ljudsko odobrenje ili komentar; završni reel i mjerenje njegova zvuka.";
     public string Output => "05_review/review.json + review.md (ocjene, problemi, popravci, odobrenja)";
 
     public static string ResultPath(RunContext ctx) => Path.Combine(ctx.ReviewDir, "review.json");
@@ -151,15 +155,25 @@ public sealed class ReviewPhase : IPhase
         // interactive approval gate
         if (ctx.Interactive && !ctx.AutoApprove && cfg.RequireHumanApproval)
             await InteractiveApprovalAsync(ctx, sv, context, plan, report, feedback, research, brief, producer, ct);
-        else
-            foreach (var p in report.Posts)
-                p.Approval = p.FinalChecks.Passed && p.FinalRenderIssues.All(i => i.Severity is "minor") && p.FinalPlatformIssues.All(i => i.Severity is "minor")
-                    ? "automatski: sve provjere prošle (neinteraktivno izvođenje – ljudsko odobrenje preko human_feedback.json)"
-                    : "TREBA PAŽNJU: ostali su nalazi (vidi review.md)";
 
         // final media: review rounds render PNGs only; reels get their MP4 once, from the approved spec
         foreach (var concept in plan.Posts.Where(p => p.Format == PostFormat.Reel))
-            await producer.RenderAsync(Json.Load<PostSpec>(PostProducer.SpecPath(ctx, concept.Number)), ct);
+        {
+            var video = (await producer.RenderAsync(Json.Load<PostSpec>(PostProducer.SpecPath(ctx, concept.Number)), ct)).VideoPath;
+            if (video is null) continue;
+            var log = report.Posts.First(p => p.PostNumber == concept.Number);
+            var sound = await AudioProbe.MeasureAsync(video, ctx.Config.Video, ct);
+            log.Audio = sound.HasAudio ? sound.Summary : "";
+            log.FinalRenderIssues.AddRange(AudioProbe.Check(sound, ctx.Config.Video));
+            ctx.Log.Info($"Objava {concept.Number}, zvuk reela: {sound.Summary}.");
+        }
+
+        foreach (var p in report.Posts)
+        {
+            var passed = p.FinalChecks.Passed && p.FinalRenderIssues.All(i => i.Severity is "minor") && p.FinalPlatformIssues.All(i => i.Severity is "minor");
+            if (!passed) p.Approval = $"TREBA PAŽNJU: ostali su nalazi (vidi review.md){(p.Approval.Length > 0 ? $"; prije toga: {p.Approval}" : "")}";
+            else if (p.Approval.Length == 0) p.Approval = "automatski: sve provjere prošle (neinteraktivno izvođenje – ljudsko odobrenje preko human_feedback.json)";
+        }
 
         if (feedback.Count > 0) Json.Save(FeedbackPath(ctx), feedback);
         Json.Save(ResultPath(ctx), report);
@@ -300,6 +314,7 @@ public sealed class ReviewPhase : IPhase
             foreach (var i in open) sb.AppendLine($"- [{i.Severity}] {i.Message}");
             sb.AppendLine($"- Provjereni brojevi: {(p.FinalChecks.VerifiedNumbers.Count == 0 ? "—" : string.Join(", ", p.FinalChecks.VerifiedNumbers))}");
             if (p.FinalChecks.StructuralNumbers.Count > 0) sb.AppendLine($"- Strukturni brojevi (redni brojevi/datumi): {string.Join(", ", p.FinalChecks.StructuralNumbers)}");
+            if (p.Audio.Length > 0) sb.AppendLine($"- Zvuk reela (izmjereno u gotovom MP4-u): {p.Audio}");
             sb.AppendLine($"- **Odobrenje:** {p.Approval}");
             sb.AppendLine();
         }

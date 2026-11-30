@@ -1,6 +1,6 @@
 # LLM zahtjev: `05_review_post1_r2` (faza: review)
 
-- Hash zahtjeva: `bbc913efb28f`
+- Hash zahtjeva: `d78e79251dae`
 - Očekivani odgovor: **samo JSON objekt** prema shemi na dnu, spremljen u `llm/05_review_post1_r2.response.json`
 - Agent: pročitajte cijeli zahtjev, otvorite priložene slike (putanje su relativne na mapu izvođenja), zatim zapišite JSON odgovor. Ne mijenjajte druge datoteke.
 
@@ -1029,8 +1029,10 @@ Current spec:
       "badge": "",
       "stat_value": "",
       "stat_label": "",
-      "asset_ids": [],
-      "product_style": "none",
+      "asset_ids": [
+        "A6"
+      ],
+      "product_style": "cutout",
       "footnote": "Izvor: gymbeam.hr, opis i FAQ proizvoda",
       "cta": "",
       "duration_seconds": 0
@@ -1053,8 +1055,10 @@ Current spec:
       "badge": "",
       "stat_value": "",
       "stat_label": "",
-      "asset_ids": [],
-      "product_style": "none",
+      "asset_ids": [
+        "A6"
+      ],
+      "product_style": "cutout",
       "footnote": "Napomena: Just Whey nije proizvod bez laktoze.",
       "cta": "",
       "duration_seconds": 0
@@ -1105,8 +1109,8 @@ Current spec:
         },
         {
           "label": "2",
-          "title": "Dodajte 200–300 ml tekućine",
-          "text": "Vodu ili mlijeko – s mlijekom je tekstura kremastija.",
+          "title": "Dodajte 200–300 ml",
+          "text": "Vode ili mlijeka – s mlijekom je tekstura kremastija.",
           "asset_id": ""
         },
         {
@@ -1180,7 +1184,7 @@ Current spec:
     "#whey",
     "#proteini"
   ],
-  "alt_text": "Narančasta grafika GymBeam s naslovom „Što je zapravo u jednoj mjerici?” i pakiranjem Just Whey Grass-Fed Protein od 2 kg (čokoladni milkshake) uz okruglu naljepnicu „22,5 g proteina”.",
+  "alt_text": "Narančasta grafika GymBeam s naslovom „Što je u jednoj mjerici?” i pakiranjem Just Whey Grass-Fed Protein od 2 kg (čokoladni milkshake) uz okruglu naljepnicu „22,5 g proteina”.",
   "calculations": [
     {
       "display": "1,11 €",

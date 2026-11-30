@@ -9,7 +9,7 @@
   },
   "issues": [],
   "approved": true,
-  "summary": "Skraćeni naslov sada stoji u tri reda većim slovima, naljepnica „22,5 g proteina” sjedi na ramenu pakiranja ispod naslova, a rečenica o cijeni na slajdu 7 je jednoznačna. Automatske provjere su čiste; karusel je spreman za objavu.",
+  "summary": "Skraćeni naslov stoji u tri reda velikim slovima i ne dodiruje oznaku iznad sebe, naljepnica „22,5 g proteina” sjedi na ramenu pakiranja ispod naslova i ne prekriva etiketu. Pakiranje Just Whey sada je na svakom slajdu pa karusel djeluje kao cjelina, redci su ujednačeni, a rečenica o cijeni na slajdu 7 je jednoznačna. Automatske provjere su čiste; karusel je spreman za objavu.",
   "spec_changed": false,
   "revised_spec": {
     "post_number": 1,
@@ -74,8 +74,10 @@
         "badge": "",
         "stat_value": "",
         "stat_label": "",
-        "asset_ids": [],
-        "product_style": "none",
+        "asset_ids": [
+          "A6"
+        ],
+        "product_style": "cutout",
         "footnote": "Izvor: gymbeam.hr, opis i FAQ proizvoda",
         "cta": "",
         "duration_seconds": 0
@@ -98,8 +100,10 @@
         "badge": "",
         "stat_value": "",
         "stat_label": "",
-        "asset_ids": [],
-        "product_style": "none",
+        "asset_ids": [
+          "A6"
+        ],
+        "product_style": "cutout",
         "footnote": "Napomena: Just Whey nije proizvod bez laktoze.",
         "cta": "",
         "duration_seconds": 0
@@ -150,8 +154,8 @@
           },
           {
             "label": "2",
-            "title": "Dodajte 200–300 ml tekućine",
-            "text": "Vodu ili mlijeko – s mlijekom je tekstura kremastija.",
+            "title": "Dodajte 200–300 ml",
+            "text": "Vode ili mlijeka – s mlijekom je tekstura kremastija.",
             "asset_id": ""
           },
           {
@@ -225,7 +229,7 @@
       "#whey",
       "#proteini"
     ],
-    "alt_text": "Narančasta grafika GymBeam s naslovom „Što je zapravo u jednoj mjerici?” i pakiranjem Just Whey Grass-Fed Protein od 2 kg (čokoladni milkshake) uz okruglu naljepnicu „22,5 g proteina”.",
+    "alt_text": "Narančasta grafika GymBeam s naslovom „Što je u jednoj mjerici?” i pakiranjem Just Whey Grass-Fed Protein od 2 kg (čokoladni milkshake) uz okruglu naljepnicu „22,5 g proteina”.",
     "calculations": [
       {
         "display": "1,11 €",

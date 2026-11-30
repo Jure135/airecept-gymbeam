@@ -9,32 +9,32 @@
         "field": "headline",
         "text": "Prvi prozorčić: 1. prosinca",
         "font_size": 133.82812,
-        "contrast": 7.2,
+        "contrast": 7.32,
         "required": 3,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
           84,
-          500,
+          518,
           934.219,
-          910.523
+          928.523
         ]
       },
       {
         "field": "subheadline",
         "text": "24 dana, 24 iznenađenja",
         "font_size": 47.75,
-        "contrast": 7.15,
+        "contrast": 7.26,
         "required": 3,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
           84,
-          944.523,
+          962.523,
           658.72534,
-          989.768
+          1007.768
         ]
       }
     ],
@@ -55,7 +55,7 @@
         "field": "stat_value",
         "text": "24",
         "font_size": 299.6289,
-        "contrast": 6.98,
+        "contrast": 6.99,
         "required": 3,
         "overflow": false,
         "truncated": false,
@@ -95,7 +95,7 @@
         "box": [
           136,
           969.2634,
-          868.9081,
+          616.7355,
           1066.6487
         ]
       }
@@ -117,7 +117,7 @@
         "field": "headline",
         "text": "Što se krije iza vratašca?",
         "font_size": 83.671875,
-        "contrast": 6.89,
+        "contrast": 6.9,
         "required": 3,
         "overflow": false,
         "truncated": false,
@@ -125,7 +125,7 @@
         "box": [
           84,
           370,
-          671.638,
+          647.2813,
           542.9949
         ]
       },
@@ -141,8 +141,8 @@
         "box": [
           210,
           634.9949,
-          604.5355,
-          727.925
+          811.43854,
+          674.525
         ]
       },
       {
@@ -156,9 +156,9 @@
         "outside_safe_zone": false,
         "box": [
           210,
-          757.925,
+          712.9949,
           532.4444,
-          797.45514
+          752.525
         ]
       },
       {
@@ -172,9 +172,9 @@
         "outside_safe_zone": false,
         "box": [
           210,
-          835.925,
+          790.9949,
           532.9536,
-          875.45514
+          830.525
         ]
       }
     ],
@@ -195,7 +195,7 @@
         "field": "stat_value",
         "text": "81,95 €",
         "font_size": 242.10938,
-        "contrast": 6.79,
+        "contrast": 6.81,
         "required": 3,
         "overflow": false,
         "truncated": false,
@@ -211,7 +211,7 @@
         "field": "stat_label",
         "text": "za 24 proizvoda u jednom pakiranju",
         "font_size": 63.53125,
-        "contrast": 7.31,
+        "contrast": 7.22,
         "required": 3,
         "overflow": false,
         "truncated": false,
@@ -219,7 +219,7 @@
         "box": [
           84,
           691.4081,
-          880.4237,
+          673.7611,
           822.7614
         ]
       },
@@ -289,15 +289,15 @@
         "field": "body",
         "text": "Idealan dar za svakoga tko trenira.",
         "font_size": 47.75,
-        "contrast": 3.37,
+        "contrast": 3.38,
         "required": 3,
         "overflow": false,
         "truncated": false,
         "outside_safe_zone": false,
         "box": [
-          199.96307,
+          276.89233,
           831.26587,
-          820.0369,
+          743.10767,
           937.63086
         ]
       }
