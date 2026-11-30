@@ -48,7 +48,7 @@ Svaki zahtjev iz PDF-a zadatka i gdje je ispunjen (putanje relativno na repozito
 |---|---|---|
 | Stvarno dostupni AI alati/modeli | ✅ Claude Opus 5.5 (Anthropic C# SDK ili Claude Code); opcionalno gpt-image-1 / Gemini | `Llm/`, `Images/` |
 | Izvršiv kod koji poziva AI; može se pokrenuti postupak (ne samo rezultati) | ✅ `dotnet run --project src/AiRecept -- run <run>` | `README.md`, `AGENT.md` |
-| GitHub kod ili ZIP | ✅ privatni repozitorij https://github.com/Jure135/airecept-gymbeam (pristup na zahtjev) + `AiRecept.zip` | `README.md`, PDF |
+| GitHub kod ili ZIP | ✅ javni repozitorij https://github.com/Jure135/airecept-gymbeam + `AiRecept.zip` | `README.md`, PDF |
 | Faze: brif/ulazi, analiza, plan, izrada, provjera i isporuka | ✅ 7 faza | `airecept phases`, `README.md`, PDF §2 |
 | Za svaku fazu ulaz, rad i rezultat | ✅ | `IPhase.Input/Work/Output`, `D/REPORT.md` |
 | Ključni međurezultati (analiza, plan, promptovi) | ✅ + specifikacije, render izvještaji, cijeli LLM trag | `runs/gymbeam-hr/0*_*/`, `D/llm_trace/`, `D/promptovi/` |
