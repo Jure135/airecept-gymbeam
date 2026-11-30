@@ -374,7 +374,7 @@ public sealed class ResearchPhase : IPhase
         var mark = Path.Combine(brandDir, "mark_from_icon.png");
         // Only a fallback: a vector glyph from the logo (if any) is sharper at watermark size.
         if (LogoTools.ExtractMarkFromIcon(file, mark) && string.IsNullOrEmpty(r.BrandKit.MarkPng)) r.BrandKit.MarkPng = ctx.Rel(mark);
-        AddSource(r, "logo", iconUrl, SourceStatus.Ok).Notes = "Favicon / app ikona (rezervni izvor znaka za vodeni žig)";
+        AddSource(r, "logo", iconUrl, SourceStatus.Ok).Notes = "Favicon / app ikona (izvor znaka za vodeni žig)";
     }
 
     private async Task ProbeInstagramAsync(RunContext ctx, ResearchResult r, WebFetcher web, Brief brief, CancellationToken ct)
